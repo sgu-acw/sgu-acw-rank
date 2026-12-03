@@ -215,6 +215,10 @@ function profileDiffs(item: ReviewRequestRecord): Array<{ label: string; before:
       after: a.display_name,
     })
   }
+  if (typeof a.enroll_year === 'number') {
+    const beforeYear = typeof b.enroll_year === 'number' && b.enroll_year > 0 ? `${b.enroll_year} 级` : '（未设置）'
+    rows.push({ label: '年级', before: beforeYear, after: `${a.enroll_year} 级` })
+  }
   if ('college_name' in a || 'college_override' in a) {
     rows.push({
       label: '学院',

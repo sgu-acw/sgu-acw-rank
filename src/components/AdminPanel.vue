@@ -100,6 +100,7 @@ const editingSignatureLength = computed(() =>
 const editingCollege = ref<Record<number, string>>({})
 const editingMajor = ref<Record<number, string>>({})
 const editingClassNo = ref<Record<number, string>>({})
+const editingEnrollYear = ref<Record<number, string>>({})
 const savingNote = ref<number | null>(null)
 const copiedCode = ref<string | null>(null)
 
@@ -314,6 +315,7 @@ function startEditMember(target: AdminUser) {
   editingCollege.value[target.id] = target.college_name ?? ''
   editingMajor.value[target.id] = target.major_name ?? ''
   editingClassNo.value[target.id] = target.class_no ? String(target.class_no) : ''
+  editingEnrollYear.value[target.id] = target.enroll_year ? String(target.enroll_year) : ''
 }
 
 function cancelEditMember(target: AdminUser) {
@@ -324,6 +326,7 @@ function cancelEditMember(target: AdminUser) {
   delete editingCollege.value[target.id]
   delete editingMajor.value[target.id]
   delete editingClassNo.value[target.id]
+  delete editingEnrollYear.value[target.id]
   editingMemberId.value = null
 }
 
@@ -338,6 +341,7 @@ async function saveNote(target: AdminUser) {
     major_override?: string
     can_post?: boolean
     class_no?: number
+    enroll_year?: number
   } = {}
   if (editingNote.value[target.id] !== undefined) payload.admin_note = editingNote.value[target.id]
   if (editingCanPost.value[target.id] !== undefined) payload.can_post = editingCanPost.value[target.id]
@@ -347,15 +351,32 @@ async function saveNote(target: AdminUser) {
   }
   const signature = editingSignature.value[target.id]?.trim()
   if (signature !== undefined && signature !== (target.signature ?? '')) payload.signature = signature
-  if (editingCollege.value[target.id] !== undefined) {
-    payload.college_override = editingCollege.value[target.id]
-  }
-  if (editingMajor.value[target.id] !== undefined) {
-    payload.major_override = editingMajor.value[target.id]
-  }
-  if (editingClassNo.value[target.id] !== undefined) {
-    const n = parseInt(editingClassNo.value[target.id], 10)
-    payload.class_no = Number.isFinite(n) ? n : 0
+  if (target.role !== 'external') {
+    if (editingCollege.value[target.id] !== undefined) {
+      payload.college_override = editingCollege.value[target.id]
+    }
+    if (editingMajor.value[target.id] !== undefined) {
+      payload.major_override = editingMajor.value[target.id]
+    }
+    if (editingClassNo.value[target.id] !== undefined) {
+      const n = parseInt(editingClassNo.value[target.id], 10)
+      payload.class_no = Number.isFinite(n) ? n : 0
+    }
+    if (editingEnrollYear.value[target.id] !== undefined) {
+      const rawYear = editingEnrollYear.value[target.id].trim()
+      if (!rawYear) {
+        payload.enroll_year = 0
+      } else {
+        const y = Number(rawYear)
+        if (!Number.isInteger(y) || y < 2000 || y > 2099) {
+          error.value = '年级请输入 4 位入学年份，如 2025（留空则按学号识别）'
+          return
+        }
+        if (y !== target.enroll_year) {
+          payload.enroll_year = y
+        }
+      }
+    }
   }
   if (!Object.keys(payload).length) return
 
@@ -369,18 +390,25 @@ async function saveNote(target: AdminUser) {
     target.admin_note = updated.admin_note
     target.display_name = updated.display_name
     target.signature = updated.signature
-    if (target.id === user.value?.id) patchUser({ signature: updated.signature })
+    if (target.id === user.value?.id) {
+      patchUser({ signature: updated.signature, enroll_year: updated.enroll_year })
+    }
     target.former_names = updated.former_names
     target.can_post = updated.can_post
+    target.enroll_year = updated.enroll_year
     target.college_name = updated.college_name
     target.major_name = updated.major_name
     target.class_no = updated.class_no
+    if (page.value && updated.enroll_year && !page.value.enroll_years.includes(updated.enroll_year)) {
+      page.value.enroll_years = [...page.value.enroll_years, updated.enroll_year].sort((a, b) => b - a)
+    }
     delete editingNote.value[target.id]
     delete editingName.value[target.id]
     delete editingSignature.value[target.id]
     delete editingCollege.value[target.id]
     delete editingMajor.value[target.id]
     delete editingClassNo.value[target.id]
+    delete editingEnrollYear.value[target.id]
     editingMemberId.value = null
     flash('已保存')
   } catch (err) {
@@ -816,7 +844,7 @@ onMounted(async () => {
               <Button variant="ghost" size="sm" @click="showCreate = false">取消</Button>
             </div>
             <p class="text-xs text-muted-foreground">
-              年级、学院、专业由学号解析得出。只有 root 能创建管理员。
+              年级、学院、专业默认由学号解析得出，可在编辑成员中按需覆盖。只有 root 能创建管理员。
             </p>
           </div>
         </CardContent>
@@ -981,6 +1009,19 @@ onMounted(async () => {
                     />
                   </label>
                   <template v-if="member.role !== 'external'">
+                    <label class="space-y-1 text-xs font-medium text-muted-foreground">
+                      年级（入学年份）
+                      <Input
+                        :model-value="editingEnrollYear[member.id] ?? (member.enroll_year ? String(member.enroll_year) : '')"
+                        type="number"
+                        min="2000"
+                        max="2099"
+                        inputmode="numeric"
+                        placeholder="如 2025，留空按学号识别"
+                        class="text-foreground"
+                        @update:model-value="(v: string) => (editingEnrollYear[member.id] = v)"
+                      />
+                    </label>
                     <label class="space-y-1 text-xs font-medium text-muted-foreground">
                       学院名称
                       <Input

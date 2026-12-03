@@ -246,6 +246,7 @@ export const authApi = {
   /** 提交改名或更改学籍资料申请，需经管理员审核。 */
   submitChangeRequest: (payload: {
     display_name?: string
+    enroll_year?: number
     college_override?: string
     major_override?: string
     class_no?: number
@@ -744,6 +745,8 @@ export const adminApi = {
       can_post?: boolean
       /** 班级序号，0 = 未分班。 */
       class_no?: number
+      /** 入学年级（如 2025）；0 表示恢复成按学号解析。 */
+      enroll_year?: number
     },
   ) => api.patch<AdminUser>(`/admin/users/${id}`, payload),
 
@@ -1550,6 +1553,7 @@ export interface SignupEntry {
   display_name: string
   signature?: string
   student_id: string
+  enroll_year: number
   class_label: string | null
   answers: Record<string, SignupAnswer>
   created_at: string

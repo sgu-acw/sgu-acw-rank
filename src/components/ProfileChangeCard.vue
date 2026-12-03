@@ -2,7 +2,7 @@
 /**
  * 成员个人资料 / 改名修改申请卡片。
  *
- * 成员与校外账号修改姓名或学籍信息（学院、专业、班级）统一提交管理员审核，
+ * 成员与校外账号修改姓名或学籍信息统一提交管理员审核，
  * 审核通过后生效并自动留存曾用名。当前已有待审核申请时，展示进度并支持撤回。
  */
 import MemberName from './MemberName.vue'
@@ -43,6 +43,7 @@ const requests = ref<ReviewRequestRecord[]>([])
 const academics = ref<AcademicOptions | null>(null)
 
 const draftName = ref('')
+const draftEnrollYear = ref('')
 const draftCollege = ref('')
 const draftMajor = ref('')
 const draftClassNo = ref('')
@@ -65,6 +66,7 @@ function resetDraftFromUser() {
   const u = user.value
   if (!u) return
   draftName.value = u.display_name
+  draftEnrollYear.value = u.enroll_year ? String(u.enroll_year) : ''
   draftCollege.value = u.college_name ?? ''
   draftMajor.value = u.major_name ?? ''
   draftClassNo.value = String(u.class_no ?? 0)
@@ -127,6 +129,7 @@ const changedPayload = computed(() => {
 
   const payload: {
     display_name?: string
+    enroll_year?: number
     college_override?: string
     major_override?: string
     class_no?: number
@@ -139,6 +142,14 @@ const changedPayload = computed(() => {
   }
 
   if (!isExternal.value) {
+    const rawYear = draftEnrollYear.value.trim()
+    if (rawYear) {
+      const parsedYear = Number(rawYear)
+      if (Number.isInteger(parsedYear) && parsedYear >= 2000 && parsedYear <= 2099 && parsedYear !== u.enroll_year) {
+        payload.enroll_year = parsedYear
+      }
+    }
+
     const nextCollege = draftCollege.value.trim()
     const currentCollege = (u.college_name ?? '').trim()
     if (nextCollege !== currentCollege) {
@@ -162,6 +173,14 @@ const changedPayload = computed(() => {
 
 const hasChanges = computed(() => Object.keys(changedPayload.value).length > 0)
 
+const enrollYearInvalid = computed(() => {
+  if (isExternal.value) return false
+  const raw = draftEnrollYear.value.trim()
+  if (!raw) return Boolean(user.value?.enroll_year)
+  const y = Number(raw)
+  return !Number.isInteger(y) || y < 2000 || y > 2099
+})
+
 const classNoInvalid = computed(() => {
   if (isExternal.value) return false
   const raw = draftClassNo.value.trim()
@@ -171,7 +190,7 @@ const classNoInvalid = computed(() => {
 })
 
 async function submitRequest() {
-  if (submitting.value || !hasChanges.value || classNoInvalid.value) return
+  if (submitting.value || !hasChanges.value || classNoInvalid.value || enrollYearInvalid.value) return
   submitting.value = true
   error.value = ''
   try {
@@ -213,6 +232,10 @@ function formatDiffLines(item: ReviewRequestRecord): string[] {
   const a = item.after ?? {}
   if (typeof a.display_name === 'string') {
     lines.push(`${isExternal.value ? '昵称' : '姓名'}：${String(b.display_name ?? '—')} → ${a.display_name}`)
+  }
+  if (typeof a.enroll_year === 'number') {
+    const beforeYear = typeof b.enroll_year === 'number' && b.enroll_year > 0 ? `${b.enroll_year} 级` : '—'
+    lines.push(`年级：${beforeYear} → ${a.enroll_year} 级`)
   }
   if ('college_name' in a || 'college_override' in a) {
     const next = String(a.college_name || a.college_override || '（按学号识别）')
@@ -268,7 +291,7 @@ function formatTime(iso: string | null): string {
             修改昵称需提交管理员审核，通过后自动更新并留存曾用名记录。
           </template>
           <template v-else>
-            修改姓名或转专业/更正学院、班级需提交管理员审核，通过后生效并自动归档曾用名。
+            姓名、年级、学院、专业和班级的修改须经审核后生效。改名后会保留曾用名。
           </template>
         </p>
       </div>
@@ -355,6 +378,22 @@ function formatTime(iso: string | null): string {
             </div>
 
             <div v-if="!isExternal" class="space-y-1">
+              <label for="change-enroll-year" class="text-xs font-medium">年级（入学年份）</label>
+              <Input
+                id="change-enroll-year"
+                v-model="draftEnrollYear"
+                type="number"
+                min="2000"
+                max="2099"
+                inputmode="numeric"
+                placeholder="例如 2025"
+              />
+              <p v-if="enrollYearInvalid" class="text-[11px] text-destructive">
+                请输入 4 位入学年份，例如 2025
+              </p>
+            </div>
+
+            <div v-if="!isExternal" class="space-y-1">
               <label for="change-class-no" class="text-xs font-medium">班级序号</label>
               <Input
                 id="change-class-no"
@@ -413,7 +452,7 @@ function formatTime(iso: string | null): string {
           </div>
 
           <div class="flex flex-wrap items-center gap-2 pt-1">
-            <Button type="submit" size="sm" :disabled="submitting || !hasChanges || classNoInvalid">
+            <Button type="submit" size="sm" :disabled="submitting || !hasChanges || classNoInvalid || enrollYearInvalid">
               <Loader2 v-if="submitting" class="mr-1.5 h-3.5 w-3.5 animate-spin" />
               提交审核
             </Button>
