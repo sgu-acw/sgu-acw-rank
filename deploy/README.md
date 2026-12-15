@@ -44,6 +44,11 @@
 CLOUDFLARE_API_TOKEN=... ./deploy/migrate-to-server.sh --dns   # 切 DNS
 ```
 
+启用公告附件时，需要同步更新后端和 OpenResty 配置。上传路径允许 11 MiB 请求体，
+后端校验单文件 10 MiB。附件存放在数据库同目录下的 `data/post-attachments/`。
+备份或恢复时，将数据库快照与同名的 `.attachments.zip` 一起保存。恢复时将
+附件归档解包到上述目录，保留文件名。
+
 `--dns` 需要 token 具备 `Zone.DNS:Edit`、`Zone:Read`。切完建议把
 Cloudflare SSL 模式设为 **Full (strict)**，源站证书用 Origin CA（覆盖
 `sgu-acw.zh314.xyz`），否则 CDN→源站是明文。

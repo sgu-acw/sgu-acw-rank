@@ -1,0 +1,1300 @@
+{
+  "records": [
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14339110",
+      "event": {
+        "key": "lanqiao-2023-preliminary-cpp-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · C/C++程序设计大学B组"
+      },
+      "award": "一等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第15页，准考证号14339110，原行：广东 14339110 韶关学院 康丁魁 C/C++程序设计大学 B组 一等奖 是。是否进入决赛：是。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "康丁魁"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14339125",
+      "event": {
+        "key": "lanqiao-2023-preliminary-cpp-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · C/C++程序设计大学B组"
+      },
+      "award": "一等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第17页，准考证号14339125，原行：广东 14339125 韶关学院 周俊颖 C/C++程序设计大学 B组 一等奖 是。是否进入决赛：是。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "周俊颖"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14433376",
+      "event": {
+        "key": "lanqiao-2023-preliminary-cpp-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · C/C++程序设计大学B组"
+      },
+      "award": "一等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第21页，准考证号14433376，原行：广东 14433376 韶关学院 罗程 C/C++程序设计大学 B组 一等奖 是。是否进入决赛：是。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "罗程"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14340504",
+      "event": {
+        "key": "lanqiao-2023-preliminary-cpp-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · C/C++程序设计大学B组"
+      },
+      "award": "二等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第23页，准考证号14340504，原行：广东 14340504 韶关学院 周亚男 C/C++程序设计大学 B组 二等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "周亚男"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14433784",
+      "event": {
+        "key": "lanqiao-2023-preliminary-cpp-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · C/C++程序设计大学B组"
+      },
+      "award": "二等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第28页，准考证号14433784，原行：广东 14433784 韶关学院 吴史焜 C/C++程序设计大学 B组 二等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "吴史焜"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14433409",
+      "event": {
+        "key": "lanqiao-2023-preliminary-cpp-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · C/C++程序设计大学B组"
+      },
+      "award": "二等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第29页，准考证号14433409，原行：广东 14433409 韶关学院 司恩兴 C/C++程序设计大学 B组 二等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "司恩兴"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14433386",
+      "event": {
+        "key": "lanqiao-2023-preliminary-cpp-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · C/C++程序设计大学B组"
+      },
+      "award": "二等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第30页，准考证号14433386，原行：广东 14433386 韶关学院 庄宏楠 C/C++程序设计大学 B组 二等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "庄宏楠"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14433424",
+      "event": {
+        "key": "lanqiao-2023-preliminary-cpp-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · C/C++程序设计大学B组"
+      },
+      "award": "二等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第32页，准考证号14433424，原行：广东 14433424 韶关学院 徐振振 C/C++程序设计大学 B组 二等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "徐振振"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14338970",
+      "event": {
+        "key": "lanqiao-2023-preliminary-cpp-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · C/C++程序设计大学B组"
+      },
+      "award": "二等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第33页，准考证号14338970，原行：广东 14338970 韶关学院 汪浪峰 C/C++程序设计大学 B组 二等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "汪浪峰"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14339854",
+      "event": {
+        "key": "lanqiao-2023-preliminary-cpp-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · C/C++程序设计大学B组"
+      },
+      "award": "二等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第34页，准考证号14339854，原行：广东 14339854 韶关学院 李树亮 C/C++程序设计大学 B组 二等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "李树亮"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14338242",
+      "event": {
+        "key": "lanqiao-2023-preliminary-cpp-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · C/C++程序设计大学B组"
+      },
+      "award": "二等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第35页，准考证号14338242，原行：广东 14338242 韶关学院 吴浩颖 C/C++程序设计大学 B组 二等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "吴浩颖"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14433402",
+      "event": {
+        "key": "lanqiao-2023-preliminary-cpp-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · C/C++程序设计大学B组"
+      },
+      "award": "二等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第38页，准考证号14433402，原行：广东 14433402 韶关学院 彭季雨 C/C++程序设计大学 B组 二等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "彭季雨"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14338523",
+      "event": {
+        "key": "lanqiao-2023-preliminary-cpp-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · C/C++程序设计大学B组"
+      },
+      "award": "三等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第41页，准考证号14338523，原行：广东 14338523 韶关学院 董滨豪 C/C++程序设计大学 B组 三等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "董滨豪"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14338880",
+      "event": {
+        "key": "lanqiao-2023-preliminary-cpp-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · C/C++程序设计大学B组"
+      },
+      "award": "三等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第41页，准考证号14338880，原行：广东 14338880 韶关学院 童浩轩 C/C++程序设计大学 B组 三等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "童浩轩"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14401864",
+      "event": {
+        "key": "lanqiao-2023-preliminary-cpp-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · C/C++程序设计大学B组"
+      },
+      "award": "三等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第43页，准考证号14401864，原行：广东 14401864 韶关学院 肖炳明 C/C++程序设计大学 B组 三等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "肖炳明"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14440160",
+      "event": {
+        "key": "lanqiao-2023-preliminary-cpp-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · C/C++程序设计大学B组"
+      },
+      "award": "三等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第44页，准考证号14440160，原行：广东 14440160 韶关学院 黄凯文 C/C++程序设计大学 B组 三等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "黄凯文"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14433454",
+      "event": {
+        "key": "lanqiao-2023-preliminary-cpp-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · C/C++程序设计大学B组"
+      },
+      "award": "三等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第45页，准考证号14433454，原行：广东 14433454 韶关学院 利俊勇 C/C++程序设计大学 B组 三等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "利俊勇"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14340495",
+      "event": {
+        "key": "lanqiao-2023-preliminary-cpp-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · C/C++程序设计大学B组"
+      },
+      "award": "三等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第48页，准考证号14340495，原行：广东 14340495 韶关学院 郭晓伟 C/C++程序设计大学 B组 三等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "郭晓伟"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14345262",
+      "event": {
+        "key": "lanqiao-2023-preliminary-cpp-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · C/C++程序设计大学B组"
+      },
+      "award": "三等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第48页，准考证号14345262，原行：广东 14345262 韶关学院 熊若宸 C/C++程序设计大学 B组 三等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "熊若宸"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14433312",
+      "event": {
+        "key": "lanqiao-2023-preliminary-cpp-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · C/C++程序设计大学B组"
+      },
+      "award": "三等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第52页，准考证号14433312，原行：广东 14433312 韶关学院 陆庆柔 C/C++程序设计大学 B组 三等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "陆庆柔"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14440222",
+      "event": {
+        "key": "lanqiao-2023-preliminary-cpp-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · C/C++程序设计大学B组"
+      },
+      "award": "三等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第54页，准考证号14440222，原行：广东 14440222 韶关学院 王桂成 C/C++程序设计大学 B组 三等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "王桂成"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14434296",
+      "event": {
+        "key": "lanqiao-2023-preliminary-cpp-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · C/C++程序设计大学B组"
+      },
+      "award": "三等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第58页，准考证号14434296，原行：广东 14434296 韶关学院 林佳壕 C/C++程序设计大学 B组 三等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "林佳壕"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14338441",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "一等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第62页，准考证号14338441，原行：广东 14338441 韶关学院 林日清 Java软件开发大学 B 组 一等奖 是。是否进入决赛：是。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "林日清"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14338693",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "一等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第64页，准考证号14338693，原行：广东 14338693 韶关学院 陈锦程 Java软件开发大学 B 组 一等奖 是。是否进入决赛：是。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "陈锦程"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14360155",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "一等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第64页，准考证号14360155，原行：广东 14360155 韶关学院 梁文广 Java软件开发大学 B 组 一等奖 是。是否进入决赛：是。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "梁文广"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14433539",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "一等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第64页，准考证号14433539，原行：广东 14433539 韶关学院 何滨 Java软件开发大学 B 组 一等奖 是。是否进入决赛：是。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "何滨"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14338434",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "一等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第65页，准考证号14338434，原行：广东 14338434 韶关学院 冯明高 Java软件开发大学 B 组 一等奖 是。是否进入决赛：是。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "冯明高"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14338726",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "一等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第65页，准考证号14338726，原行：广东 14338726 韶关学院 蔡振棋 Java软件开发大学 B 组 一等奖 是。是否进入决赛：是。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "蔡振棋"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14338650",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "一等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第66页，准考证号14338650，原行：广东 14338650 韶关学院 彭宇轩 Java软件开发大学 B 组 一等奖 是。是否进入决赛：是。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "彭宇轩"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14433415",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "一等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第66页，准考证号14433415，原行：广东 14433415 韶关学院 罗罡 Java软件开发大学 B 组 一等奖 是。是否进入决赛：是。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "罗罡"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14433347",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "一等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第67页，准考证号14433347，原行：广东 14433347 韶关学院 黄宇豪 Java软件开发大学 B 组 一等奖 是。是否进入决赛：是。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "黄宇豪"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14345006",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "二等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第68页，准考证号14345006，原行：广东 14345006 韶关学院 孔海军 Java软件开发大学 B 组 二等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "孔海军"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14433410",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "二等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第68页，准考证号14433410，原行：广东 14433410 韶关学院 刘浩杰 Java软件开发大学 B 组 二等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "刘浩杰"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14419486",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "二等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第69页，准考证号14419486，原行：广东 14419486 韶关学院 王广振 Java软件开发大学 B 组 二等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "王广振"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14433328",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "二等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第69页，准考证号14433328，原行：广东 14433328 韶关学院 梁继业 Java软件开发大学 B 组 二等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "梁继业"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14433692",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "二等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第69页，准考证号14433692，原行：广东 14433692 韶关学院 贝坤龙 Java软件开发大学 B 组 二等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "贝坤龙"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14438621",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "二等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第70页，准考证号14438621，原行：广东 14438621 韶关学院 余智杭 Java软件开发大学 B 组 二等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "余智杭"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14338639",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "二等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第73页，准考证号14338639，原行：广东 14338639 韶关学院 黎国雄 Java软件开发大学 B 组 二等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "黎国雄"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14341333",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "二等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第74页，准考证号14341333，原行：广东 14341333 韶关学院 吴永烨 Java软件开发大学 B 组 二等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "吴永烨"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14421959",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "二等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第74页，准考证号14421959，原行：广东 14421959 韶关学院 刘泽民 Java软件开发大学 B 组 二等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "刘泽民"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14433384",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "二等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第74页，准考证号14433384，原行：广东 14433384 韶关学院 龙家明 Java软件开发大学 B 组 二等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "龙家明"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14433397",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "二等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第74页，准考证号14433397，原行：广东 14433397 韶关学院 郑凯豪 Java软件开发大学 B 组 二等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "郑凯豪"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14338528",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "二等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第75页，准考证号14338528，原行：广东 14338528 韶关学院 盘炫铭 Java软件开发大学 B 组 二等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "盘炫铭"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14338661",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "二等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第75页，准考证号14338661，原行：广东 14338661 韶关学院 温惟杭 Java软件开发大学 B 组 二等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "温惟杭"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14433511",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "二等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第75页，准考证号14433511，原行：广东 14433511 韶关学院 陈周欢 Java软件开发大学 B 组 二等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "陈周欢"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14338104",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "二等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第75页，准考证号14338104，原行：广东 14338104 韶关学院 刘庭权 Java软件开发大学 B 组 二等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "刘庭权"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14431341",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "二等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第77页，准考证号14431341，原行：广东 14431341 韶关学院 麦志轩 Java软件开发大学 B 组 二等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "麦志轩"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14338112",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "二等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第77页，准考证号14338112，原行：广东 14338112 韶关学院 罗凯鑫 Java软件开发大学 B 组 二等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "罗凯鑫"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14341531",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "二等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第77页，准考证号14341531，原行：广东 14341531 韶关学院 曾小钧 Java软件开发大学 B 组 二等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "曾小钧"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14433305",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "二等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第77页，准考证号14433305，原行：广东 14433305 韶关学院 王丹丹 Java软件开发大学 B 组 二等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "王丹丹"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14439111",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "二等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第77页，准考证号14439111，原行：广东 14439111 韶关学院 郭勋弘 Java软件开发大学 B 组 二等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "郭勋弘"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14338073",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "三等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第77页，准考证号14338073，原行：广东 14338073 韶关学院 张梓楷 Java软件开发大学 B 组 三等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "张梓楷"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14346571",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "三等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第78页，准考证号14346571，原行：广东 14346571 韶关学院 罗光武 Java软件开发大学 B 组 三等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "罗光武"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14347577",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "三等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第78页，准考证号14347577，原行：广东 14347577 韶关学院 欧润丰 Java软件开发大学 B 组 三等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "欧润丰"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14433283",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "三等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第79页，准考证号14433283，原行：广东 14433283 韶关学院 卢新君 Java软件开发大学 B 组 三等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "卢新君"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14433400",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "三等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第79页，准考证号14433400，原行：广东 14433400 韶关学院 许统朝 Java软件开发大学 B 组 三等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "许统朝"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14433465",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "三等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第79页，准考证号14433465，原行：广东 14433465 韶关学院 张泽坚 Java软件开发大学 B 组 三等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "张泽坚"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14340681",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "三等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第80页，准考证号14340681，原行：广东 14340681 韶关学院 陈伟鑫 Java软件开发大学 B 组 三等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "陈伟鑫"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14420153",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "三等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第81页，准考证号14420153，原行：广东 14420153 韶关学院 梁志文 Java软件开发大学 B 组 三等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "梁志文"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14433340",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "三等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第81页，准考证号14433340，原行：广东 14433340 韶关学院 林鸿森 Java软件开发大学 B 组 三等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "林鸿森"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14433378",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "三等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第81页，准考证号14433378，原行：广东 14433378 韶关学院 李柏坚 Java软件开发大学 B 组 三等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "李柏坚"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14341095",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "三等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第82页，准考证号14341095，原行：广东 14341095 韶关学院 张泽烽 Java软件开发大学 B 组 三等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "张泽烽"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14338894",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "三等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第82页，准考证号14338894，原行：广东 14338894 韶关学院 杨扬 Java软件开发大学 B 组 三等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "杨扬"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14338062",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "三等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第83页，准考证号14338062，原行：广东 14338062 韶关学院 蔡信勇 Java软件开发大学 B 组 三等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "蔡信勇"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14341101",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "三等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第83页，准考证号14341101，原行：广东 14341101 韶关学院 陈冬君 Java软件开发大学 B 组 三等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "陈冬君"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14396623",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "三等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第84页，准考证号14396623，原行：广东 14396623 韶关学院 何世民 Java软件开发大学 B 组 三等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "何世民"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14420613",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "三等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第85页，准考证号14420613，原行：广东 14420613 韶关学院 王一鸣 Java软件开发大学 B 组 三等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "王一鸣"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14433682",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "三等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第85页，准考证号14433682，原行：广东 14433682 韶关学院 朱星烨 Java软件开发大学 B 组 三等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "朱星烨"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14433716",
+      "event": {
+        "key": "lanqiao-2023-preliminary-java-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Java软件开发大学B组"
+      },
+      "award": "三等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第85页，准考证号14433716，原行：广东 14433716 韶关学院 陈镇波 Java软件开发大学 B 组 三等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "陈镇波"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14338772",
+      "event": {
+        "key": "lanqiao-2023-preliminary-python-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Python程序设计大学B组"
+      },
+      "award": "一等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第91页，准考证号14338772，原行：广东 14338772 韶关学院 郑梓澄 Python程序设计大学 B组 一等奖 是。是否进入决赛：是。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "郑梓澄"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14433488",
+      "event": {
+        "key": "lanqiao-2023-preliminary-python-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Python程序设计大学B组"
+      },
+      "award": "三等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第95页，准考证号14433488，原行：广东 14433488 韶关学院 童保鑫 Python程序设计大学 B组 三等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "童保鑫"
+      ]
+    },
+    {
+      "source_key": "official:lanqiao14-preliminary-guangdong:14433523",
+      "event": {
+        "key": "lanqiao-2023-preliminary-python-b",
+        "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛",
+        "family": "lanqiao",
+        "occurred_on": "2023-04-08",
+        "date_precision": "day",
+        "category": "广东省赛 · Python程序设计大学B组"
+      },
+      "award": "三等奖",
+      "team": "",
+      "source_url": "https://lanqiao-exam.oss-cn-hangzhou.aliyuncs.com/lq_exam/trade/xinwen/xw/%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%8A%E9%A2%84%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.zip",
+      "evidence": "官方获奖压缩包 SHA-256 5cbad67368f9093aa915da1a37517ceebd0b90e4ab991b4699674d4d9c1ad86a；第十四届蓝桥杯大赛省赛软件类个人赛获奖名单/个人赛省赛（软件类）广东赛区获奖名单.pdf 第97页，准考证号14433523，原行：广东 14433523 韶关学院 李敏儿 Python程序设计大学 B组 三等奖。是否进入决赛：否。比赛日按https://dasai.lanqiao.cn/notices/1405正文第一段核实为2023-04-08。身份及在校时间待核实。",
+      "recipients": [
+        "李敏儿"
+      ]
+    }
+  ]
+}

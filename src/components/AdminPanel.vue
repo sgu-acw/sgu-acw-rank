@@ -886,6 +886,12 @@ onMounted(async () => {
                 </span>
 
                 <div class="ml-auto flex shrink-0 items-center gap-1">
+                  <a
+                    :href="`/member?id=${member.id}`"
+                    class="inline-flex h-11 items-center justify-center rounded-md border border-input bg-card px-3 text-xs font-medium transition-colors hover:bg-accent hover:text-accent-foreground sm:h-9"
+                  >
+                    资料
+                  </a>
                   <Button
                     variant="outline"
                     size="sm"

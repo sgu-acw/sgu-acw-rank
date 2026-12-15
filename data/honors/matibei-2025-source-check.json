@@ -1,0 +1,36 @@
+{
+  "retrieved_on": "2026-11-06",
+  "school": "韶关学院",
+  "edition": "2025年第七届码蹄杯全国大学生程序设计大赛",
+  "search": {
+    "method": "逐页提取 PDF 文本并检索“韶关”及“韶关学院”",
+    "match_count": 0,
+    "boundary": "未检出本校姓名；不据此推定学校无人参赛或无其他赛道、撤回或更正记录"
+  },
+  "files": [
+    {
+      "stage": "省赛第一场",
+      "url": "https://scdn.matiji.net/download/2025%E5%B9%B4%E7%AC%AC%E4%B8%83%E5%B1%8A%E7%A0%81%E8%B9%84%E6%9D%AF%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E7%A8%8B%E5%BA%8F%E8%AE%BE%E8%AE%A1%E5%A4%A7%E8%B5%9B%E7%9C%81%E8%B5%9B%E7%AC%AC%E4%B8%80%E5%9C%BA%E8%8E%B7%E5%A5%96%26%E6%99%8B%E7%BA%A7%E5%90%8D%E5%8D%95%E5%85%AC%E7%A4%BA.pdf?response-content-type=application/octet-stream",
+      "pages": 60,
+      "sha256": "48452dd42237af7bdcf73c5b549523c9688887872b9adeba2add74fc87a90094"
+    },
+    {
+      "stage": "省赛第二场",
+      "url": "https://scdn.matiji.net/download/2025%E5%B9%B4%E7%AC%AC%E4%B8%83%E5%B1%8A%E7%A0%81%E8%B9%84%E6%9D%AF%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E7%A8%8B%E5%BA%8F%E8%AE%BE%E8%AE%A1%E5%A4%A7%E8%B5%9B%E7%9C%81%E8%B5%9B%E7%AC%AC%E4%BA%8C%E5%9C%BA%E8%8E%B7%E5%A5%96%26%E6%99%8B%E7%BA%A7%E5%90%8D%E5%8D%95%E5%85%AC%E7%A4%BA.pdf?response-content-type=application/octet-stream",
+      "pages": 61,
+      "sha256": "24737856d6c541d2f86849bd3c182ecc257ae1cfb0e29e51268070df53f10650"
+    },
+    {
+      "stage": "省赛第三场",
+      "url": "https://scdn.matiji.net/download/2025%E5%B9%B4%E7%AC%AC%E4%B8%83%E5%B1%8A%E7%A0%81%E8%B9%84%E6%9D%AF%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E7%A8%8B%E5%BA%8F%E8%AE%BE%E8%AE%A1%E5%A4%A7%E8%B5%9B%E7%9C%81%E8%B5%9B%E7%AC%AC%E4%B8%89%E5%9C%BA%E8%8E%B7%E5%A5%96%26%E6%99%8B%E7%BA%A7%E5%90%8D%E5%8D%95%E5%85%AC%E7%A4%BA.pdf?response-content-type=application/octet-stream",
+      "pages": 71,
+      "sha256": "4449211b3a7252dcb1626201b8072cb84018cd0a19ba55266984700e60236cfa"
+    },
+    {
+      "stage": "国赛",
+      "url": "https://scdn.matiji.net/download/2025%E5%B9%B4%E7%AC%AC%E4%B8%83%E5%B1%8A%E7%A0%81%E8%B9%84%E6%9D%AF%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E7%A8%8B%E5%BA%8F%E8%AE%BE%E8%AE%A1%E5%A4%A7%E8%B5%9B%E5%9B%BD%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95%E5%85%AC%E7%A4%BA.pdf?response-content-type=application/octet-stream",
+      "pages": 88,
+      "sha256": "fca5e0050224dd9ebe41a4fd90c1491a6930dfd71f0d74371d0f3375b7f48e6e"
+    }
+  ]
+}

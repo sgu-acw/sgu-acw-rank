@@ -1,0 +1,141 @@
+{
+  "retrieved_on": "2026-11-06",
+  "school": "韶关学院",
+  "official_index": "https://gplt.patest.cn/notification",
+  "official_api": "https://gplt.pintia.cn/api/cached/notifications",
+  "boundary": "本表记录 2016–2022 年官方获奖名单原件、文本层和 OCR 核验结果。可读文本或逐页 OCR 未检出“韶关学院”，表示本校未出现在该份公开发布的获奖名单中；不扩大为其他赛道、撤回或后续更正名单的结论。",
+  "files": [
+    {
+      "year": 2016,
+      "stage": "全国总决赛",
+      "url": "https://gpltprod.ptausercontent.com/GPLT8ca0036a8251a8a0.pdf",
+      "bytes": 884016,
+      "pages": 11,
+      "sha256": "8eb5144d0ae989ef6a8c454af5449d0ce0e79635a7661c021a8645138e1827f7",
+      "text_layer": "readable",
+      "school_text_matches": 0,
+      "note": "逐页提取文本，未检出“韶关学院”。"
+    },
+    {
+      "year": 2017,
+      "stage": "全国总决赛",
+      "url": "https://gpltprod.ptausercontent.com/GPLT4d84ea1d1427f21b.pdf",
+      "bytes": 310399,
+      "pages": 8,
+      "sha256": "0fb633fb84300b97ba2859cfb872db7387ac51aba3444735b570c2883b4ede29",
+      "text_layer": "readable",
+      "school_text_matches": 0,
+      "note": "逐页提取文本，未检出“韶关学院”；官方名单以高校奖及其所属队伍、队员呈现。"
+    },
+    {
+      "year": 2018,
+      "stage": "全国总决赛",
+      "url": "https://gpltprod.ptausercontent.com/GPLTe8302493757f6545.pdf",
+      "bytes": 1111698,
+      "pages": 35,
+      "sha256": "48ac7b01a13c802f6a517e10a92d9dc4093e50ee7b31900cb94dd590ea1185b6",
+      "text_layer": "readable",
+      "school_text_matches": 0,
+      "note": "逐页提取文本，未检出“韶关学院”；名单同时包含全国和分省高校奖、团队奖章节。"
+    },
+    {
+      "year": 2019,
+      "stage": "全国总决赛",
+      "url": "https://gpltprod.ptausercontent.com/GPLT62d83c20d1e28509.pdf",
+      "bytes": 690786,
+      "pages": 56,
+      "sha256": "e41b5d55fdec96f3a1c436d205266b5073655546aec44810f1e2fc1c07a31e5f",
+      "text_layer": "readable",
+      "school_text_matches": 0,
+      "note": "逐页提取文本，未检出“韶关学院”；名单包含全国和分省高校奖、团队奖及个人奖章节。"
+    },
+    {
+      "year": 2020,
+      "stage": "全国总决赛",
+      "url": "https://gpltprod.ptausercontent.com/GPLT30e7d8cfa3103921.pdf",
+      "bytes": 4564782,
+      "pages": 113,
+      "sha256": "99e3dceffceeb349132daba990c2847648ba375830cd4188a7cae5b07e239143",
+      "text_layer": "garbled",
+      "school_text_matches": 0,
+      "ocr": {
+        "engine": "macOS Vision",
+        "languages": [
+          "zh-Hans",
+          "zh-Hant",
+          "en-US"
+        ],
+        "dpi": 150,
+        "pages": 113,
+        "school_text_matches": 0
+      },
+      "note": "PDF 文本层编码乱码；113 页已逐页 OCR，未检出“韶关”或“韶关学院”。"
+    },
+    {
+      "year": 2021,
+      "stage": "全国总决赛获奖名单",
+      "url": "https://gpltprod.ptausercontent.com/GPLT93d6702af87403d9.zip",
+      "bytes": 4370980,
+      "pages": 93,
+      "sha256": "b0db195138bc478d64dbec37ae66dba4d389a784a9d9e50b5aed89170f2d2bc9",
+      "text_layer": "garbled",
+      "school_text_matches": 0,
+      "ocr": {
+        "engine": "macOS Vision",
+        "languages": [
+          "zh-Hans",
+          "zh-Hant",
+          "en-US"
+        ],
+        "dpi": 150,
+        "pages": 93,
+        "school_text_matches": 0
+      },
+      "note": "PDF 文本层编码乱码；93 页已逐页 OCR，未检出“韶关”或“韶关学院”。"
+    },
+    {
+      "year": 2021,
+      "stage": "全国总决赛分省获奖名单",
+      "url": "https://gpltprod.ptausercontent.com/GPLT93d6702af87403d9.zip",
+      "bytes": 1752320,
+      "pages": 25,
+      "sha256": "47befcdd57757ba0f43759240c3822b1b1169538291d123fd5a0eea8997073dd",
+      "text_layer": "garbled",
+      "school_text_matches": 0,
+      "ocr": {
+        "engine": "macOS Vision",
+        "languages": [
+          "zh-Hans",
+          "zh-Hant",
+          "en-US"
+        ],
+        "dpi": 150,
+        "pages": 25,
+        "school_text_matches": 0
+      },
+      "note": "PDF 文本层编码乱码；25 页已逐页 OCR，未检出“韶关”或“韶关学院”。"
+    },
+    {
+      "year": 2022,
+      "stage": "全国总决赛获奖名单",
+      "url": "https://gpltprod.ptausercontent.com/GPLT4b923a41b5f8b58d.zip",
+      "bytes": 5177429,
+      "pages": 73,
+      "sha256": "79c3fd250d90e7543e2f730c6958f9699e94dbeeb5d66fcfc3254d9e0f7d5e66",
+      "text_layer": "readable",
+      "school_text_matches": 0,
+      "note": "逐页提取文本，未检出“韶关学院”；名单包含全国高校奖、团队奖和个人奖章节。"
+    },
+    {
+      "year": 2022,
+      "stage": "全国总决赛分省获奖名单",
+      "url": "https://gpltprod.ptausercontent.com/GPLT4b923a41b5f8b58d.zip",
+      "bytes": 1951677,
+      "pages": 33,
+      "sha256": "9e0509f7f40aa98b4e380fb1e55d3a32a9ffa9cc849c3b2772fe149342f24fea",
+      "text_layer": "readable",
+      "school_text_matches": 0,
+      "note": "逐页提取文本，未检出“韶关学院”；名单包含分省高校奖和团队奖章节。"
+    }
+  ]
+}

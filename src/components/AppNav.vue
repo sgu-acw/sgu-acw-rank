@@ -8,7 +8,9 @@ import {
   Home,
   User,
   Activity,
+  ChevronRight,
   Compass,
+  Download,
   LogIn,
   BarChart3,
   CalendarCheck,
@@ -18,7 +20,9 @@ import {
   BookOpen,
   Trophy,
   Terminal,
+  Users,
   SquareTerminal,
+  Wrench,
 } from 'lucide-vue-next'
 import { useAuth } from '../lib/auth'
 import { LEARN_LOCAL } from '../lib/api'
@@ -44,17 +48,27 @@ const mounted = ref(false)
 // 侧边栏底部的登录入口。未登录时显示「登录」，已登录时显示姓名并链到个人中心。
 const { user, isExternal, isCampusMember, isAdmin, canPost, ensureLoaded } = useAuth()
 
-interface NavItem {
+interface NavChildItem {
   title: string
   route: string
   icon: unknown
   campusOnly?: boolean
 }
 
+interface NavItem {
+  title: string
+  route?: string
+  icon: unknown
+  campusOnly?: boolean
+  children?: NavChildItem[]
+}
+
 interface NavGroup {
   label: string
   items: NavItem[]
 }
+
+const expandedMenus = ref<Record<string, boolean>>({})
 
 const rawNavGroups: NavGroup[] = [
   {
@@ -74,6 +88,7 @@ const rawNavGroups: NavGroup[] = [
           ]
         : []),
       { title: '练习数据', route: '/practice', icon: BarChart3, campusOnly: true },
+      { title: '成员名录', route: '/members', icon: Users, campusOnly: true },
       { title: '集训', route: '/camps', icon: Trophy, campusOnly: true },
     ],
   },
@@ -86,6 +101,13 @@ const rawNavGroups: NavGroup[] = [
       { title: '博客', route: '/blog', icon: BookOpen },
       { title: '导航与资源', route: '/nav', icon: Compass },
       { title: 'Codeforces 资料', route: '/codeforces/profile', icon: User },
+      {
+        title: '赛事工具',
+        icon: Wrench,
+        children: [
+          { title: '竞赛客户端下载', route: '/contest-client', icon: Download },
+        ],
+      },
     ],
   },
 ]
@@ -100,13 +122,45 @@ const navGroups = computed(() =>
   rawNavGroups
     .map((group) => ({
       ...group,
-      items: group.items.filter((item) => !item.campusOnly || showCampus.value),
+      items: group.items
+        .filter((item) => !item.campusOnly || showCampus.value)
+        .map((item) =>
+          item.children
+            ? {
+                ...item,
+                children: item.children.filter((child) => !child.campusOnly || showCampus.value),
+              }
+            : item,
+        )
+        .filter((item) => !item.children || item.children.length > 0),
     }))
     .filter((group) => group.items.length > 0),
 )
 
+function hasActiveChild(item: NavItem): boolean {
+  return Boolean(item.children?.some((child) => isActive(child.route)))
+}
+
+function isMenuOpen(item: NavItem): boolean {
+  return Boolean(expandedMenus.value[item.title])
+}
+
+function toggleMenu(title: string) {
+  expandedMenus.value = {
+    ...expandedMenus.value,
+    [title]: !expandedMenus.value[title],
+  }
+}
+
 function syncPath() {
   currentPath.value = window.location.pathname
+  for (const group of rawNavGroups) {
+    for (const item of group.items) {
+      if (item.children?.some((child) => isActive(child.route))) {
+        expandedMenus.value = { ...expandedMenus.value, [item.title]: true }
+      }
+    }
+  }
 }
 
 onMounted(() => {
@@ -165,18 +219,64 @@ function isActive(route: string): boolean {
           <p class="px-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground/55">
             {{ group.label }}
           </p>
-          <a
-            v-for="item in group.items"
-            :key="item.route"
-            :href="item.route"
-            :aria-current="isActive(item.route) ? 'page' : undefined"
-            class="group flex min-h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors duration-150 ease-[var(--ease-out)] active:scale-[0.99]"
-            :class="isActive(item.route) ? 'bg-accent text-accent-foreground' : 'text-muted-foreground hover:bg-accent/70 hover:text-foreground'"
-          >
-            <component :is="item.icon" class="h-4 w-4 shrink-0 transition-colors" :class="isActive(item.route) ? 'text-foreground' : 'text-muted-foreground/80 group-hover:text-foreground'" />
-            <span class="truncate">{{ item.title }}</span>
-            <span v-if="isActive(item.route)" class="ml-auto h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
-          </a>
+          <template v-for="item in group.items" :key="item.route || item.title">
+            <div v-if="item.children">
+              <button
+                type="button"
+                :aria-expanded="isMenuOpen(item)"
+                class="group flex min-h-10 w-full items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors duration-150 ease-[var(--ease-out)] active:scale-[0.99]"
+                :class="
+                  hasActiveChild(item)
+                    ? 'text-foreground hover:bg-accent/70'
+                    : 'text-muted-foreground hover:bg-accent/70 hover:text-foreground'
+                "
+                @click="toggleMenu(item.title)"
+              >
+                <component
+                  :is="item.icon"
+                  class="h-4 w-4 shrink-0 transition-colors"
+                  :class="hasActiveChild(item) ? 'text-foreground' : 'text-muted-foreground/80 group-hover:text-foreground'"
+                />
+                <span class="truncate">{{ item.title }}</span>
+                <ChevronRight
+                  class="ml-auto h-3.5 w-3.5 shrink-0 text-muted-foreground/70 transition-transform duration-150"
+                  :class="isMenuOpen(item) && 'rotate-90'"
+                />
+              </button>
+              <div
+                v-if="isMenuOpen(item)"
+                class="ml-4 mt-1 space-y-0.5 border-l border-border/60 pl-2.5"
+              >
+                <a
+                  v-for="child in item.children"
+                  :key="child.route"
+                  :href="child.route"
+                  :aria-current="isActive(child.route) ? 'page' : undefined"
+                  class="group flex min-h-9 items-center gap-2.5 rounded-lg px-2.5 text-xs font-medium transition-colors duration-150 ease-[var(--ease-out)] active:scale-[0.99]"
+                  :class="isActive(child.route) ? 'bg-accent text-accent-foreground' : 'text-muted-foreground hover:bg-accent/70 hover:text-foreground'"
+                >
+                  <component
+                    :is="child.icon"
+                    class="h-3.5 w-3.5 shrink-0 transition-colors"
+                    :class="isActive(child.route) ? 'text-foreground' : 'text-muted-foreground/80 group-hover:text-foreground'"
+                  />
+                  <span class="truncate">{{ child.title }}</span>
+                  <span v-if="isActive(child.route)" class="ml-auto h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+            <a
+              v-else-if="item.route"
+              :href="item.route"
+              :aria-current="isActive(item.route) ? 'page' : undefined"
+              class="group flex min-h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors duration-150 ease-[var(--ease-out)] active:scale-[0.99]"
+              :class="isActive(item.route) ? 'bg-accent text-accent-foreground' : 'text-muted-foreground hover:bg-accent/70 hover:text-foreground'"
+            >
+              <component :is="item.icon" class="h-4 w-4 shrink-0 transition-colors" :class="isActive(item.route) ? 'text-foreground' : 'text-muted-foreground/80 group-hover:text-foreground'" />
+              <span class="truncate">{{ item.title }}</span>
+              <span v-if="isActive(item.route)" class="ml-auto h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
+            </a>
+          </template>
         </section>
       </div>
 

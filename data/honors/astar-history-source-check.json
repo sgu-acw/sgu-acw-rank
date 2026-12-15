@@ -1,0 +1,419 @@
+{
+  "retrieved_on": "2026-11-06",
+  "school": "韶关学院",
+  "official_index": "https://astar.baidu.com/#/news?t=2&tab=3",
+  "official_api": "https://astar.baidu.com/web/getArticlesByClassId.do?classId=14&start=0&limit=100",
+  "boundary": "只把获奖名单中明确写有学校、姓名和金银铜奖的行作为个人候选；参赛、晋级和学校优秀组织奖不转成个人奖。2023 三场初赛另外发布综合榜，导入使用综合榜避免重复；2024、2025 没有同类综合榜时按逐场保留。比赛日期在获奖附件中未注明，故保持年份精度。",
+  "files": [
+    {
+      "key": "2023-pre1",
+      "title": "2023年百度之星程序设计大赛第一场初赛（省赛）获奖名单公示",
+      "published_on": "2023-08-12",
+      "page_url": "https://astar.baidu.com/#/news-info?tab=3&id=5024F31272B633EFE02E8ACC471846B6",
+      "url": "https://kzbase.bj.bcebos.com/2023astarp.pdf",
+      "bytes": 1040685,
+      "sha256": "020b0216c468e5b09af1146f8db7c8b43c2b7af82b893b2e0c715fa38ade49f1",
+      "pages": 24,
+      "school_text_matches": 1,
+      "school_pages": [
+        6
+      ]
+    },
+    {
+      "key": "2023-pre2",
+      "title": "2023年百度之星程序设计大赛第二场初赛（省赛）获奖名单公示",
+      "published_on": "2023-08-20",
+      "page_url": "https://astar.baidu.com/#/news-info?tab=3&id=F8DC9DB4BF15DD867C58BCB91D7614B3",
+      "url": "https://kzbase.bj.bcebos.com/2023astar2pgongshi.pdf",
+      "bytes": 1394796,
+      "sha256": "79dadb0932092bd970f4853381e90345800df89acb36ba43497f260695a624b0",
+      "pages": 34,
+      "school_text_matches": 1,
+      "school_pages": [
+        9
+      ]
+    },
+    {
+      "key": "2023-pre3",
+      "title": "2023年百度之星程序设计大赛第三场初赛（省赛）获奖名单公示",
+      "published_on": "2023-09-28",
+      "page_url": "https://astar.baidu.com/#/news-info?tab=3&id=B09A6D9FC10CC8DE394BA5DD2E32DE00",
+      "url": "https://kzbase.bj.bcebos.com/2023shengtop.pdf",
+      "bytes": 1707437,
+      "sha256": "1c311264a805cd874a34ad679cf34a0eb3eb25120afcf85245980281ac29136f",
+      "pages": 38,
+      "school_text_matches": 3,
+      "school_pages": [
+        7,
+        8
+      ]
+    },
+    {
+      "key": "2023-pre",
+      "title": "2023年百度之星程序设计大赛初赛（省赛）获奖名单公示",
+      "published_on": "2023-10-19",
+      "page_url": "https://astar.baidu.com/#/news-info?tab=3&id=FF3985FA06ED01284FA90BE7587E7D6D",
+      "url": "https://kzbase.bj.bcebos.com/20231019_nonickname.pdf",
+      "bytes": 2659789,
+      "sha256": "58caddbd1c97a14c3b0192db7d35af9f55f4ccf9ccf31229507514edffad5ac1",
+      "pages": 83,
+      "school_text_matches": 4,
+      "school_pages": [
+        17,
+        19,
+        22
+      ]
+    },
+    {
+      "key": "2023-final",
+      "title": "2023年第19届百度之星程序设计大赛决赛获奖名单",
+      "published_on": "2024-01-04",
+      "page_url": "https://astar.baidu.com/#/news-info?tab=3&id=C1CB9F488B56E52C50A31B18A4C21C0E",
+      "url": "https://kzbase.bj.bcebos.com/2023astarPDF1.pdf",
+      "bytes": 959154,
+      "sha256": "27b7daed58694b0bdb47c9c74de5e0d64ad54b60c77b1effb5569b24e03e296f",
+      "pages": 16,
+      "school_text_matches": 2,
+      "school_pages": [
+        11,
+        15
+      ]
+    },
+    {
+      "key": "2024-pre1",
+      "title": "2024年百度之星程序设计大赛第一场初赛（省赛）获奖名单公示",
+      "published_on": "2024-06-12",
+      "page_url": "https://astar.baidu.com/#/news-info?tab=3&id=575DD647DAC9C57BF60032283C21B01C",
+      "url": "https://kzbase.bj.bcebos.com/2024_astar_%20awards_user.pdf",
+      "bytes": 1995370,
+      "sha256": "55aecb2f42806a70022fe95cf6cab2ec54f8607cff7da029eeb9fa909ebbc8fd",
+      "pages": 30,
+      "school_text_matches": 3,
+      "school_pages": [
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "key": "2024-pre2",
+      "title": "2024年百度之星程序设计大赛第二场初赛（省赛）获奖名单公示",
+      "published_on": "2024-06-23",
+      "page_url": "https://astar.baidu.com/#/news-info?tab=3&id=A917051EF718B50356A668B3863E5128",
+      "url": "https://kzbase.bj.bcebos.com/2024_astar_2_p_huojiang.pdf",
+      "bytes": 2021038,
+      "sha256": "881707085ce5c6e2ccc9db08f775e8b3c5cc005ec46b61a10b296b0d692bef93",
+      "pages": 31,
+      "school_text_matches": 0,
+      "school_pages": []
+    },
+    {
+      "key": "2024-pre3",
+      "title": "2024年百度之星程序设计大赛第三场初赛（省赛）获奖名单公示",
+      "published_on": "2024-07-14",
+      "page_url": "https://astar.baidu.com/#/news-info?tab=3&id=423D8C122EE553E401B9CC6C537352FA",
+      "url": "https://kzbase.bj.bcebos.com/2024_astar_3_winner_list.pdf",
+      "bytes": 2438447,
+      "sha256": "82f573178b31110a6ddeddb85f4a958fd0f2ea1cd5a631e86ff651726b1fdb4b",
+      "pages": 45,
+      "school_text_matches": 0,
+      "school_pages": []
+    },
+    {
+      "key": "2024-final",
+      "title": "2024年第20届百度之星程序设计大赛决赛获奖名单公示",
+      "published_on": "2024-08-22",
+      "page_url": "https://astar.baidu.com/#/news-info?tab=3&id=319D70D77FB69C98F540E96D253A277F",
+      "url": "https://kzbase.bj.bcebos.com/2024_astar_final_award_list.pdf",
+      "bytes": 855986,
+      "sha256": "298dcb08dd9f40c0a5ee89109ce9f955a672dc2d4e48eb4eff542825afa7d838",
+      "pages": 19,
+      "school_text_matches": 1,
+      "school_pages": [
+        18
+      ]
+    },
+    {
+      "key": "2025-pre1",
+      "title": "2025年百度之星程序设计大赛第一场初赛获奖名单公示",
+      "published_on": "2025-07-18",
+      "page_url": "https://astar.baidu.com/#/news-info?tab=3&id=C127C85D6665AC5556ABD47E627B27FF",
+      "url": "https://kzbase.bj.bcebos.com/2025astarAwardwin.pdf",
+      "bytes": 1049971,
+      "sha256": "6d4036fd091136e097bd186d1ab12c42fccf4993a59042972106fcf2dfb2834f",
+      "pages": 33,
+      "school_text_matches": 1,
+      "school_pages": [
+        17
+      ]
+    },
+    {
+      "key": "2025-pre2",
+      "title": "2025年百度之星程序设计大赛第二场初赛获奖名单公示",
+      "published_on": "2025-08-25",
+      "page_url": "https://astar.baidu.com/#/news-info?tab=3&id=9D11B652824208E8BC33CDA61AF863DB",
+      "url": "https://astar.cdn.bcebos.com/2025_astar_2_winners_list.pdf",
+      "bytes": 1130082,
+      "sha256": "9ed0a4667d85113b680b9e3c48d0a7f472028d93e7448e03a5af5f8c0d5845c3",
+      "pages": 47,
+      "school_text_matches": 4,
+      "school_pages": [
+        32,
+        36,
+        37,
+        44
+      ]
+    },
+    {
+      "key": "2025-final",
+      "title": "2025第21届百度之星程序设计大赛决赛获奖名单",
+      "published_on": "2025-12-10",
+      "page_url": "https://astar.baidu.com/#/news-info?tab=3&id=2EE80BBA2FFCE1C71E967300FDD474A5",
+      "url": "https://astar.cdn.bcebos.com/2025_21_Winners_list.pdf",
+      "bytes": 897612,
+      "sha256": "d28f44c4bcfd8109378218cb4b8d100ed61c4050b5df89026ab675469cb2be90",
+      "pages": 19,
+      "school_text_matches": 0,
+      "school_pages": []
+    },
+    {
+      "key": "2026-pre1",
+      "title": "2026年百度之星程序设计大赛第一场初赛获奖名单公示",
+      "published_on": "2026-09-03",
+      "page_url": "https://astar.baidu.com/#/news-info?tab=3&id=BD77376602C1554CA87580681A558B7C",
+      "url": "https://base.cdn.bcebos.com/2026_astar_firt_huojiang.pdf",
+      "bytes": 1474268,
+      "sha256": "1fbd656f27d670f30e39959789f9f761ed457b9afc0f2409fc8e84fabb3bfaaa",
+      "pages": 62,
+      "school_text_matches": 1,
+      "school_pages": [
+        46
+      ]
+    },
+    {
+      "key": "2026-pre2",
+      "title": "2026年百度之星程序设计大赛第二场初赛获奖名单公示",
+      "published_on": "2026-09-30",
+      "page_url": "https://astar.baidu.com/#/news-info?tab=3&id=807608869C8B28E42BF022BFDDEAB401",
+      "url": "https://base.cdn.bcebos.com/2026_astar_second_huojiang_new.pdf",
+      "bytes": 936388,
+      "sha256": "7cc706f08da2bdabb94118cafc728cbdaa6ae022b30e2d07e6ecc28fde96ffde",
+      "pages": 32,
+      "school_text_matches": 5,
+      "school_pages": [
+        7,
+        8,
+        27,
+        29,
+        30
+      ]
+    },
+    {
+      "key": "2026-final",
+      "title": "2026年百度之星程序设计大赛决赛获奖名单公示",
+      "published_on": "2026-10-22",
+      "page_url": "https://astar.baidu.com/#/news-info?tab=3&id=A5FB5152F0C65E0B2B1E885E4F0BB407",
+      "url": "https://base.cdn.bcebos.com/2026_astar_juesai_huojiang.pdf",
+      "bytes": 872840,
+      "sha256": "9b15aa3a72028c3a6d180a1aecc987f44015514a410b1656937347a66b537bb7",
+      "pages": 21,
+      "school_text_matches": 0,
+      "school_pages": []
+    }
+  ],
+  "individual_school_rows": [
+    {
+      "year": 2023,
+      "stage": "初赛（省赛）综合榜",
+      "name": "康丁魁",
+      "award": "银奖",
+      "page": 17,
+      "row": 44
+    },
+    {
+      "year": 2023,
+      "stage": "初赛（省赛）综合榜",
+      "name": "刘庭权",
+      "award": "铜奖",
+      "page": 19,
+      "row": 106
+    },
+    {
+      "year": 2023,
+      "stage": "初赛（省赛）综合榜",
+      "name": "林日清",
+      "award": "铜奖",
+      "page": 19,
+      "row": 109
+    },
+    {
+      "year": 2023,
+      "stage": "初赛（省赛）综合榜",
+      "name": "肖炳明",
+      "award": "铜奖",
+      "page": 22,
+      "row": 204
+    },
+    {
+      "year": 2023,
+      "stage": "全国总决赛 · 大学组",
+      "name": "康丁魁",
+      "award": "铜奖",
+      "page": 11,
+      "row": 334
+    },
+    {
+      "year": 2024,
+      "stage": "初赛第一场（省赛）",
+      "name": "康丁魁",
+      "award": "银奖",
+      "page": 6,
+      "row": 31
+    },
+    {
+      "year": 2024,
+      "stage": "初赛第一场（省赛）",
+      "name": "黄家宝",
+      "award": "铜奖",
+      "page": 7,
+      "row": 74
+    },
+    {
+      "year": 2024,
+      "stage": "初赛第一场（省赛）",
+      "name": "来文升",
+      "award": "铜奖",
+      "page": 8,
+      "row": 82
+    },
+    {
+      "year": 2025,
+      "stage": "初赛第一场",
+      "name": "谢泽栩",
+      "award": "铜奖",
+      "page": 17,
+      "row": 13
+    },
+    {
+      "year": 2025,
+      "stage": "初赛第二场",
+      "name": "李镔彬",
+      "award": "铜奖",
+      "page": 32,
+      "row": 270
+    },
+    {
+      "year": 2025,
+      "stage": "初赛第二场",
+      "name": "王鹏凯",
+      "award": "铜奖",
+      "page": 36,
+      "row": 440
+    },
+    {
+      "year": 2025,
+      "stage": "初赛第二场",
+      "name": "谢泽栩",
+      "award": "铜奖",
+      "page": 37,
+      "row": 474
+    },
+    {
+      "year": 2025,
+      "stage": "初赛第二场",
+      "name": "陈俊东",
+      "award": "铜奖",
+      "page": 44,
+      "row": 700
+    },
+    {
+      "year": 2026,
+      "stage": "初赛第一场",
+      "name": "陈俊东",
+      "award": "铜奖",
+      "page": 46,
+      "row": 940
+    },
+    {
+      "year": 2026,
+      "stage": "初赛第二场",
+      "name": "卢成洋",
+      "award": "金奖",
+      "page": 7,
+      "row": 109
+    },
+    {
+      "year": 2026,
+      "stage": "初赛第二场",
+      "name": "陈俊东",
+      "award": "金奖",
+      "page": 8,
+      "row": 125
+    },
+    {
+      "year": 2026,
+      "stage": "初赛第二场",
+      "name": "叶宇轩",
+      "award": "铜奖",
+      "page": 27,
+      "row": 515
+    },
+    {
+      "year": 2026,
+      "stage": "初赛第二场",
+      "name": "黄恒炫",
+      "award": "铜奖",
+      "page": 29,
+      "row": 552
+    },
+    {
+      "year": 2026,
+      "stage": "初赛第二场",
+      "name": "林浩荣",
+      "award": "铜奖",
+      "page": 30,
+      "row": 581
+    }
+  ],
+  "image_checks": [
+    {
+      "key": "2022-final",
+      "title": "2022年百度之星程序设计大赛总决赛排名及获奖名单公示",
+      "published_on": "2022-11-30",
+      "page_url": "https://astar.baidu.com/#/news-info?tab=3&id=7ADAB8DE0E6065E9973F5702AFED2D53",
+      "url": "http://bj.bcebos.com/v1/kzdata/20221130/a23f376f90f6dd1c51cff4775c309b02.png",
+      "bytes": 419623,
+      "width": 904,
+      "height": 3907,
+      "sha256": "f286de386aead7815bd754886c4906d155df13eaa588b773f45166084b42bc31",
+      "ocr": {
+        "engine": "macOS Vision",
+        "languages": [
+          "zh-Hans",
+          "zh-Hant",
+          "en-US"
+        ],
+        "school_text_matches": 0
+      },
+      "note": "官方公告把获奖名单作为长图发布；完整长图 OCR 后未检出“韶关”或“韶关学院”。"
+    }
+  ],
+  "organization_awards": [
+    {
+      "year": 2023,
+      "award": "优秀组织奖",
+      "school": "韶关学院",
+      "page": 15,
+      "row": 8,
+      "note": "学校层面荣誉，不进入个人历史；是否在荣誉殿堂单列待产品口径确认。"
+    },
+    {
+      "year": 2024,
+      "award": "优秀组织奖",
+      "school": "韶关学院",
+      "page": 18,
+      "row": 67,
+      "note": "学校层面荣誉，不进入个人历史；是否在荣誉殿堂单列待产品口径确认。"
+    }
+  ]
+}

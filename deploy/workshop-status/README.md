@@ -12,7 +12,7 @@ some device in the room still beating? Nothing else is measured.
                                ▲
                                │
               OpenResty ── sgu-acw.hsn8086.com (proxied) ── browser
-                       └── hb.hsn8086.com (DNS only)     ── microcontroller
+                       └── hb.hsn8086.com (proxied)      ── microcontroller
 ```
 
 `open` is not a stored flag. It is recomputed on every request: at least one
@@ -72,17 +72,12 @@ installed once and reused by both vhosts. SSL mode is Full, not Full (strict).
 | Record | Proxy | Purpose |
 | --- | --- | --- |
 | `sgu-acw` | proxied | the browser-facing API; Cloudflare terminates TLS |
-| `hb` | **DNS only** | the device-facing ingest; clients reach the origin directly |
+| `hb` | proxied | the device-facing HTTPS ingest |
 
-`hb` is DNS-only on purpose. The proxied hostname is served an **ECDSA**
-certificate by the Cloudflare edge, and BearSSL on an ESP8266 cannot validate
-ECDSA. Pointing straight at the origin gets the **RSA** origin certificate, so
-`USE_TLS` in the firmware can actually work.
-
-It also matters that port 80 on `hb` does **not** redirect to https. The main
-vhost does, and nginx evaluates that redirect before location matching, so it
-cannot be carved out with a `location` block. A second hostname is the clean
-way to get a plain-HTTP ingest path.
+The workshop network could not reach the origin directly. The device
+connects through Cloudflare and validates the edge certificate with the public
+CA configuration in the firmware. The origin vhost for `hb` exposes only the
+ingest path.
 
 ## Raspberry Pi
 
@@ -111,8 +106,8 @@ intended failure mode for a power cut or an unplugged Pi.
 
 ## ESP8266
 
-See `firmware/workshop-heartbeat/README.md`. Two constraints shape it: no
-5GHz radio, and no ECDSA-capable TLS.
+See `firmware/workshop-heartbeat/README.md` for the 2.4GHz Wi-Fi, HTTPS,
+and local OTA configuration.
 
 ## API
 

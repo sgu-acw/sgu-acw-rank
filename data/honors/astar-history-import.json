@@ -1,0 +1,238 @@
+{
+  "records": [
+    {
+      "source_key": "official:astar2023-pre:44",
+      "event": {
+        "key": "astar2023-pre",
+        "title": "2023年百度之星程序设计大赛初赛（省赛）",
+        "family": "astar",
+        "occurred_on": "2023-01-01",
+        "date_precision": "year",
+        "category": "初赛（省赛） · 综合榜"
+      },
+      "award": "银奖",
+      "team": "",
+      "source_url": "https://kzbase.bj.bcebos.com/20231019_nonickname.pdf",
+      "evidence": "官方公告 https://astar.baidu.com/#/news-info?tab=3&id=FF3985FA06ED01284FA90BE7587E7D6D，发布于 2023-10-19；获奖 PDF 第17页第44行原行：康丁魁 银奖 广东 韶关学院 饶浩。比赛日期未从该获奖名单确认，仅保留年份精度。身份及在校时间待核实。",
+      "recipients": [
+        "康丁魁"
+      ]
+    },
+    {
+      "source_key": "official:astar2023-pre:106",
+      "event": {
+        "key": "astar2023-pre",
+        "title": "2023年百度之星程序设计大赛初赛（省赛）",
+        "family": "astar",
+        "occurred_on": "2023-01-01",
+        "date_precision": "year",
+        "category": "初赛（省赛） · 综合榜"
+      },
+      "award": "铜奖",
+      "team": "",
+      "source_url": "https://kzbase.bj.bcebos.com/20231019_nonickname.pdf",
+      "evidence": "官方公告 https://astar.baidu.com/#/news-info?tab=3&id=FF3985FA06ED01284FA90BE7587E7D6D，发布于 2023-10-19；获奖 PDF 第19页第106行原行：刘庭权 铜奖 广东 韶关学院 苗德成。比赛日期未从该获奖名单确认，仅保留年份精度。身份及在校时间待核实。",
+      "recipients": [
+        "刘庭权"
+      ]
+    },
+    {
+      "source_key": "official:astar2023-pre:109",
+      "event": {
+        "key": "astar2023-pre",
+        "title": "2023年百度之星程序设计大赛初赛（省赛）",
+        "family": "astar",
+        "occurred_on": "2023-01-01",
+        "date_precision": "year",
+        "category": "初赛（省赛） · 综合榜"
+      },
+      "award": "铜奖",
+      "team": "",
+      "source_url": "https://kzbase.bj.bcebos.com/20231019_nonickname.pdf",
+      "evidence": "官方公告 https://astar.baidu.com/#/news-info?tab=3&id=FF3985FA06ED01284FA90BE7587E7D6D，发布于 2023-10-19；获奖 PDF 第19页第109行原行：林日清 铜奖 广东 韶关学院 饶浩。比赛日期未从该获奖名单确认，仅保留年份精度。身份及在校时间待核实。",
+      "recipients": [
+        "林日清"
+      ]
+    },
+    {
+      "source_key": "official:astar2023-pre:204",
+      "event": {
+        "key": "astar2023-pre",
+        "title": "2023年百度之星程序设计大赛初赛（省赛）",
+        "family": "astar",
+        "occurred_on": "2023-01-01",
+        "date_precision": "year",
+        "category": "初赛（省赛） · 综合榜"
+      },
+      "award": "铜奖",
+      "team": "",
+      "source_url": "https://kzbase.bj.bcebos.com/20231019_nonickname.pdf",
+      "evidence": "官方公告 https://astar.baidu.com/#/news-info?tab=3&id=FF3985FA06ED01284FA90BE7587E7D6D，发布于 2023-10-19；获奖 PDF 第22页第204行原行：肖炳明 铜奖 广东 韶关学院 林育曼。比赛日期未从该获奖名单确认，仅保留年份精度。身份及在校时间待核实。",
+      "recipients": [
+        "肖炳明"
+      ]
+    },
+    {
+      "source_key": "official:astar2023-final:334",
+      "event": {
+        "key": "astar2023-final",
+        "title": "2023年第19届百度之星程序设计大赛决赛",
+        "family": "astar",
+        "occurred_on": "2023-01-01",
+        "date_precision": "year",
+        "category": "全国总决赛 · 大学组"
+      },
+      "award": "铜奖",
+      "team": "",
+      "source_url": "https://kzbase.bj.bcebos.com/2023astarPDF1.pdf",
+      "evidence": "官方公告 https://astar.baidu.com/#/news-info?tab=3&id=C1CB9F488B56E52C50A31B18A4C21C0E，发布于 2024-01-04；获奖 PDF 第11页第334行原行：334 康丁魁 铜奖 韶关学院 广东省 饶浩。比赛日期未从该获奖名单确认，仅保留年份精度。身份及在校时间待核实。",
+      "recipients": [
+        "康丁魁"
+      ]
+    },
+    {
+      "source_key": "official:astar2024-pre1:31",
+      "event": {
+        "key": "astar2024-pre1",
+        "title": "2024年百度之星程序设计大赛第一场初赛（省赛）",
+        "family": "astar",
+        "occurred_on": "2024-01-01",
+        "date_precision": "year",
+        "category": "初赛第一场（省赛）"
+      },
+      "award": "银奖",
+      "team": "",
+      "source_url": "https://kzbase.bj.bcebos.com/2024_astar_%20awards_user.pdf",
+      "evidence": "官方公告 https://astar.baidu.com/#/news-info?tab=3&id=575DD647DAC9C57BF60032283C21B01C，发布于 2024-06-12；获奖 PDF 第6页第31行原行：magicat 康丁魁 银奖 广东省 韶关学院 饶浩。比赛日期未从该获奖名单确认，仅保留年份精度。身份及在校时间待核实。",
+      "recipients": [
+        "康丁魁"
+      ]
+    },
+    {
+      "source_key": "official:astar2024-pre1:74",
+      "event": {
+        "key": "astar2024-pre1",
+        "title": "2024年百度之星程序设计大赛第一场初赛（省赛）",
+        "family": "astar",
+        "occurred_on": "2024-01-01",
+        "date_precision": "year",
+        "category": "初赛第一场（省赛）"
+      },
+      "award": "铜奖",
+      "team": "",
+      "source_url": "https://kzbase.bj.bcebos.com/2024_astar_%20awards_user.pdf",
+      "evidence": "官方公告 https://astar.baidu.com/#/news-info?tab=3&id=575DD647DAC9C57BF60032283C21B01C，发布于 2024-06-12；获奖 PDF 第7页第74行原行：xmlhs 黄家宝 铜奖 广东省 韶关学院 饶浩。比赛日期未从该获奖名单确认，仅保留年份精度。身份及在校时间待核实。",
+      "recipients": [
+        "黄家宝"
+      ]
+    },
+    {
+      "source_key": "official:astar2024-pre1:82",
+      "event": {
+        "key": "astar2024-pre1",
+        "title": "2024年百度之星程序设计大赛第一场初赛（省赛）",
+        "family": "astar",
+        "occurred_on": "2024-01-01",
+        "date_precision": "year",
+        "category": "初赛第一场（省赛）"
+      },
+      "award": "铜奖",
+      "team": "",
+      "source_url": "https://kzbase.bj.bcebos.com/2024_astar_%20awards_user.pdf",
+      "evidence": "官方公告 https://astar.baidu.com/#/news-info?tab=3&id=575DD647DAC9C57BF60032283C21B01C，发布于 2024-06-12；获奖 PDF 第8页第82行原行：来文升 来文升 铜奖 广东省 韶关学院 饶浩。比赛日期未从该获奖名单确认，仅保留年份精度。身份及在校时间待核实。",
+      "recipients": [
+        "来文升"
+      ]
+    },
+    {
+      "source_key": "official:astar2025-pre1:13",
+      "event": {
+        "key": "astar2025-pre1",
+        "title": "2025年百度之星程序设计大赛第一场初赛",
+        "family": "astar",
+        "occurred_on": "2025-01-01",
+        "date_precision": "year",
+        "category": "初赛第一场（省赛）"
+      },
+      "award": "铜奖",
+      "team": "",
+      "source_url": "https://kzbase.bj.bcebos.com/2025astarAwardwin.pdf",
+      "evidence": "官方公告 https://astar.baidu.com/#/news-info?tab=3&id=C127C85D6665AC5556ABD47E627B27FF，发布于 2025-07-18；获奖 PDF 第17页第13行原行：小码_180265 谢泽栩 铜奖 韶关学院 饶浩。比赛日期未从该获奖名单确认，仅保留年份精度。身份及在校时间待核实。",
+      "recipients": [
+        "谢泽栩"
+      ]
+    },
+    {
+      "source_key": "official:astar2025-pre2:270",
+      "event": {
+        "key": "astar2025-pre2",
+        "title": "2025年百度之星程序设计大赛第二场初赛",
+        "family": "astar",
+        "occurred_on": "2025-01-01",
+        "date_precision": "year",
+        "category": "初赛第二场"
+      },
+      "award": "铜奖",
+      "team": "",
+      "source_url": "https://astar.cdn.bcebos.com/2025_astar_2_winners_list.pdf",
+      "evidence": "官方公告 https://astar.baidu.com/#/news-info?tab=3&id=9D11B652824208E8BC33CDA61AF863DB，发布于 2025-08-25；获奖 PDF 第32页第270行原行：小码_145286 李镔彬 铜奖 韶关学院 饶浩。比赛日期未从该获奖名单确认，仅保留年份精度。身份及在校时间待核实。",
+      "recipients": [
+        "李镔彬"
+      ]
+    },
+    {
+      "source_key": "official:astar2025-pre2:440",
+      "event": {
+        "key": "astar2025-pre2",
+        "title": "2025年百度之星程序设计大赛第二场初赛",
+        "family": "astar",
+        "occurred_on": "2025-01-01",
+        "date_precision": "year",
+        "category": "初赛第二场"
+      },
+      "award": "铜奖",
+      "team": "",
+      "source_url": "https://astar.cdn.bcebos.com/2025_astar_2_winners_list.pdf",
+      "evidence": "官方公告 https://astar.baidu.com/#/news-info?tab=3&id=9D11B652824208E8BC33CDA61AF863DB，发布于 2025-08-25；获奖 PDF 第36页第440行原行：小码_204378 王鹏凯 铜奖 韶关学院 饶浩。比赛日期未从该获奖名单确认，仅保留年份精度。身份及在校时间待核实。",
+      "recipients": [
+        "王鹏凯"
+      ]
+    },
+    {
+      "source_key": "official:astar2025-pre2:474",
+      "event": {
+        "key": "astar2025-pre2",
+        "title": "2025年百度之星程序设计大赛第二场初赛",
+        "family": "astar",
+        "occurred_on": "2025-01-01",
+        "date_precision": "year",
+        "category": "初赛第二场"
+      },
+      "award": "铜奖",
+      "team": "",
+      "source_url": "https://astar.cdn.bcebos.com/2025_astar_2_winners_list.pdf",
+      "evidence": "官方公告 https://astar.baidu.com/#/news-info?tab=3&id=9D11B652824208E8BC33CDA61AF863DB，发布于 2025-08-25；获奖 PDF 第37页第474行原行：小码_180265 谢泽栩 铜奖 韶关学院 饶浩。比赛日期未从该获奖名单确认，仅保留年份精度。身份及在校时间待核实。",
+      "recipients": [
+        "谢泽栩"
+      ]
+    },
+    {
+      "source_key": "official:astar2025-pre2:700",
+      "event": {
+        "key": "astar2025-pre2",
+        "title": "2025年百度之星程序设计大赛第二场初赛",
+        "family": "astar",
+        "occurred_on": "2025-01-01",
+        "date_precision": "year",
+        "category": "初赛第二场"
+      },
+      "award": "铜奖",
+      "team": "",
+      "source_url": "https://astar.cdn.bcebos.com/2025_astar_2_winners_list.pdf",
+      "evidence": "官方公告 https://astar.baidu.com/#/news-info?tab=3&id=9D11B652824208E8BC33CDA61AF863DB，发布于 2025-08-25；获奖 PDF 第44页第700行原行：小码_181978 陈俊东 铜奖 韶关学院 饶浩。比赛日期未从该获奖名单确认，仅保留年份精度。身份及在校时间待核实。",
+      "recipients": [
+        "陈俊东"
+      ]
+    }
+  ]
+}

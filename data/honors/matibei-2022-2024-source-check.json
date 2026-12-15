@@ -1,0 +1,236 @@
+{
+  "retrieved_on": "2026-11-06",
+  "school": "韶关学院",
+  "scope": "2019-2024 码蹄杯历史来源核验",
+  "boundary": "未检出本校不等于确认学校无人参赛或无奖；未找到公开名单不等于赛事未举办。2020、2021 的公开获奖名单仍未定位。",
+  "edition_evidence": [
+    {
+      "url": "https://www.gdit.edu.cn/2023/0120/c1446a95946/page.htm",
+      "claim": "2022 年为第四届码蹄杯全国职业院校程序设计大赛"
+    },
+    {
+      "url": "https://www.tech.net.cn/news/show-100441.html",
+      "claim": "2023 年为第五届码蹄杯全国职业院校程序设计大赛"
+    },
+    {
+      "url": "https://bigdata.cczu.edu.cn/_upload/article/files/5a/d9/15a17cae4667b4c1acc916be257d/b1bc6603-14d3-421d-abb0-1d8144bccbbe.pdf",
+      "page": 5,
+      "claim": "2019 年第一届；2020-2022 年疫情期间坚持线上举行"
+    },
+    {
+      "url": "https://bigdata.cczu.edu.cn/_upload/article/files/5a/d9/15a17cae4667b4c1acc916be257d/b1bc6603-14d3-421d-abb0-1d8144bccbbe.pdf",
+      "page": 6,
+      "claim": "从 2020 年第二届开始允许本科生参赛"
+    }
+  ],
+  "platform_probe": {
+    "match_list_api": "https://www.matiji.net/exam-back/pc/queryMatchList.do",
+    "observed_on": "2026-11-06",
+    "result": "公开赛项列表共 40 条，最早为 2022-06-18 的练习赛，没有 2020、2021 赛项",
+    "id_probe": "逐个请求 queryMatchById.do 的 id=1..37，均返回“该比赛不存在”；2022 赛项从 id=38 开始",
+    "boundary": "只证明当前后台不再保留这些赛项，不能证明当年没有比赛或没有获奖名单"
+  },
+  "editions": [
+    {
+      "year": 2019,
+      "edition": "第一届",
+      "status": "public_list_not_found",
+      "note": "官方历史说明称首届主要面向职业教育类型院校；未找到公开获奖名单或本校记录"
+    },
+    {
+      "year": 2020,
+      "edition": "第二届",
+      "status": "public_list_not_found",
+      "note": "官方历史说明确认从第二届开始允许本科生参赛；未找到公开获奖名单或本校记录"
+    },
+    {
+      "year": 2021,
+      "edition": "第三届",
+      "status": "public_list_not_found",
+      "note": "由 2022 第四届、2023 第五届倒推，2021 应为第三届；当前平台赛项已删除，公开搜索未找到名单"
+    },
+    {
+      "year": 2022,
+      "edition": "第四届",
+      "date_range": "2022-06-18/2022-10-29",
+      "notice": {
+        "page": "https://www.tech.net.cn/news/show-97102.html",
+        "url": "https://www.tech.net.cn/upload/202206/26/202206261158527846.pdf",
+        "pages": 13,
+        "sha256": "edf6f3621759a692640870a5b68476d58be13675f03558e4a151797778c40852",
+        "rule": "每场初赛排名前 25% 进入复赛"
+      },
+      "rank_api": "https://www.matiji.net/exam-back/pc/queryMatchRankListById.do",
+      "matches": [
+        {
+          "id": 46,
+          "stage": "初赛第一场",
+          "occurred_on": "2022-06-26",
+          "participants": 364,
+          "sgu_hits": 0
+        },
+        {
+          "id": 50,
+          "stage": "初赛第二场",
+          "occurred_on": "2022-07-10",
+          "participants": 90,
+          "sgu_hits": 0
+        },
+        {
+          "id": 51,
+          "stage": "初赛第三场",
+          "occurred_on": "2022-07-24",
+          "participants": 108,
+          "sgu_hits": 1
+        },
+        {
+          "id": 52,
+          "stage": "初赛第四场",
+          "occurred_on": "2022-08-07",
+          "participants": 100,
+          "sgu_hits": 0
+        },
+        {
+          "id": 53,
+          "stage": "初赛第五场",
+          "occurred_on": "2022-08-21",
+          "participants": 241,
+          "sgu_hits": 0
+        },
+        {
+          "id": 54,
+          "stage": "初赛第六场",
+          "occurred_on": "2022-09-12",
+          "participants": 411,
+          "sgu_hits": 0
+        },
+        {
+          "id": 60,
+          "stage": "复赛第一场",
+          "occurred_on": "2022-10-15",
+          "participants": 76,
+          "sgu_hits": 0
+        },
+        {
+          "id": 61,
+          "stage": "复赛第二场",
+          "occurred_on": "2022-10-15",
+          "participants": 66,
+          "sgu_hits": 0
+        },
+        {
+          "id": 62,
+          "stage": "复赛第三场",
+          "occurred_on": "2022-10-15",
+          "participants": 68,
+          "sgu_hits": 0
+        },
+        {
+          "id": 63,
+          "stage": "决赛",
+          "occurred_on": "2022-10-29",
+          "participants": 71,
+          "sgu_hits": 0
+        }
+      ],
+      "sgu_records": [
+        {
+          "nickname": "Vicente",
+          "school": "韶关学院",
+          "stage": "初赛第三场",
+          "match_id": 51,
+          "rank": 62,
+          "participants": 108,
+          "pass_count": 3,
+          "advanced": false,
+          "reason": "前 25% 约为第 27 名，第 62 名未进入复赛",
+          "source_api": "https://www.matiji.net/exam-back/pc/queryMatchRankListById.do"
+        }
+      ],
+      "conclusion": "官方榜单只检出 1 名本校初赛参赛者，未进入复赛，也没有奖项字段；不生成获奖记录"
+    },
+    {
+      "year": 2023,
+      "edition": "第五届",
+      "files": [
+        {
+          "stage": "省赛",
+          "track": "A 赛道职业院校 / B 赛道地方本科",
+          "url": "https://scdn.matiji.net/2023%20%E5%B9%B4%E7%A0%81%E8%B9%84%E6%9D%AF%E5%85%A8%E5%9B%BD%E8%81%8C%E4%B8%9A%E9%99%A2%E6%A0%A1%E7%A8%8B%E5%BA%8F%E8%AE%BE%E8%AE%A1%E5%A4%A7%E8%B5%9B%E5%88%9D%E8%B5%9B%EF%BC%88%E7%9C%81%E8%B5%9B%EF%BC%89%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95%E5%85%AC%E7%A4%BA%20.pdf",
+          "pages": 27,
+          "sha256": "da5566064fe3adba1dc9f0365bfc171769fe22e72b054094b8ff0476e3b36b20",
+          "text_chars": 25925,
+          "sgu_hits": 0
+        },
+        {
+          "stage": "国赛",
+          "track": "A 赛道职业院校 / B 赛道地方本科",
+          "url": "https://scdn.matiji.net/2023%E5%B9%B4%E7%A0%81%E8%B9%84%E6%9D%AF%E5%85%A8%E5%9B%BD%E8%81%8C%E4%B8%9A%E9%99%A2%E6%A0%A1%E7%A8%8B%E5%BA%8F%E8%AE%BE%E8%AE%A1%E5%A4%A7%E8%B5%9B%E5%86%B3%E8%B5%9B%EF%BC%88%E5%9B%BD%E8%B5%9B%EF%BC%89%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95%E5%85%AC%E7%A4%BA%20.pdf",
+          "pages": 14,
+          "sha256": "5753b6a993fffe212e71227f011da885c9c2357d91f4094b8d0f3ee84cb53812",
+          "text_chars": 11965,
+          "sgu_hits": 0
+        }
+      ],
+      "match_dates": {
+        "省赛第一场": "2023-11-04",
+        "省赛第二场": "2023-11-11",
+        "省赛第三场": "2023-11-18",
+        "国赛": "2023-12-03"
+      },
+      "conclusion": "省赛和国赛文件都明确包含 B 赛道地方本科院校，逐页文本检索“韶关”均为 0；不生成获奖记录"
+    },
+    {
+      "year": 2024,
+      "edition": "第六届",
+      "files": [
+        {
+          "stage": "省赛",
+          "track": "本科院校赛道",
+          "url": "https://scdn.matiji.net/download20240701/2024%E5%B9%B4%E7%A0%81%E8%B9%84%E6%9D%AF%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E7%A8%8B%E5%BA%8F%E8%AE%BE%E8%AE%A1%E5%A4%A7%E8%B5%9B%E6%9C%AC%E7%A7%91%E9%99%A2%E6%A0%A1%E8%B5%9B%E9%81%93%E7%9C%81%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95%E5%85%AC%E7%A4%BA%20.pdf?response-content-type=application/octet-stream",
+          "pages": 27,
+          "sha256": "333b4e5434a105d252cfcd4bd7c4fe9b1df6555a1a612ca2cff1f239653a3cd8",
+          "text_chars": 17935,
+          "sgu_hits": 0
+        },
+        {
+          "stage": "省赛",
+          "track": "职业院校赛道",
+          "url": "https://scdn.matiji.net/download20240701/2024%E5%B9%B4%E7%A0%81%E8%B9%84%E6%9D%AF%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E7%A8%8B%E5%BA%8F%E8%AE%BE%E8%AE%A1%E5%A4%A7%E8%B5%9B%E8%81%8C%E4%B8%9A%E9%99%A2%E6%A0%A1%E8%B5%9B%E9%81%93%E7%9C%81%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95%E5%85%AC%E7%A4%BA%20.pdf?response-content-type=application/octet-stream",
+          "pages": 22,
+          "sha256": "7a231c0335ce155207bbdc98de9eb0540a0f736f6995f5edacb4e925fbf527c3",
+          "text_chars": 18470,
+          "sgu_hits": 0
+        },
+        {
+          "stage": "国赛",
+          "track": "本科院校赛道",
+          "url": "https://scdn.matiji.net/download240718/2024%E5%B9%B4%E7%A0%81%E8%B9%84%E6%9D%AF%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E7%A8%8B%E5%BA%8F%E8%AE%BE%E8%AE%A1%E5%A4%A7%E8%B5%9B%E6%9C%AC%E7%A7%91%E9%99%A2%E6%A0%A1%E8%B5%9B%E9%81%93%E5%9B%BD%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95%E5%85%AC%E7%A4%BA.pdf?response-content-type=application/octet-stream",
+          "pages": 12,
+          "sha256": "816934e99f730b1b74ac11fc9f4e3205e79f1da91adfd3cb99fd06740c5e1e1b",
+          "text_chars": 8046,
+          "sgu_hits": 0
+        },
+        {
+          "stage": "国赛",
+          "track": "职业院校赛道",
+          "url": "https://scdn.matiji.net/download240718/2024%E5%B9%B4%E7%A0%81%E8%B9%84%E6%9D%AF%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E7%A8%8B%E5%BA%8F%E8%AE%BE%E8%AE%A1%E5%A4%A7%E8%B5%9B%E8%81%8C%E4%B8%9A%E9%99%A2%E6%A0%A1%E8%B5%9B%E9%81%93%E5%9B%BD%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95%E5%85%AC%E7%A4%BA.pdf?response-content-type=application/octet-stream",
+          "pages": 13,
+          "sha256": "a6cf8beb7646458f11b8270e37e6e87bbeb71faac6f784f5c72fa477436eeff9",
+          "text_chars": 10509,
+          "sgu_hits": 0
+        }
+      ],
+      "match_dates": {
+        "本科院校赛道省赛": "2024-06-22",
+        "本科院校赛道国赛": "2024-07-14",
+        "职业院校赛道省赛第一场": "2024-06-01",
+        "职业院校赛道省赛第二场": "2024-06-15",
+        "职业院校赛道省赛第三场": "2024-06-29",
+        "职业院校赛道国赛": "2024-07-13"
+      },
+      "conclusion": "本科、职业院校两条赛道的省赛和国赛文件均逐页检索“韶关”为 0；不生成获奖记录"
+    }
+  ],
+  "conclusion": "2022-2024 的官方榜单和公示已定位。2022 只有 1 名本校初赛参赛者且未晋级；2023、2024 官方名单未检出本校。2020、2021 公开名单仍缺，不能据此认定本校历史上无奖。"
+}

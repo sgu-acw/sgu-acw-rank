@@ -56,6 +56,7 @@ const rawSections: NavSection[] = [
       { name: '专题题单', url: '/problems', desc: '按专题整理训练题目', internal: true },
       { name: '成员练习榜', url: '/practice', desc: '训练量与 Rating 榜单', internal: true, campusOnly: true },
       { name: '工作坊状态', url: '/status', desc: '活动室开门情况与排期', internal: true, campusOnly: true },
+      { name: '竞赛客户端下载', url: '/contest-client', desc: '赛事专用桌面客户端全平台安装包（R2 直连）', internal: true },
     ],
   },
   {

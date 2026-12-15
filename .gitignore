@@ -32,6 +32,9 @@ __pycache__/
 # firmware credentials (secrets.example.h is the template)
 firmware/**/secrets.h
 
+# Local device backups and flashed images
+.local/firmware-debug/
+
 # playwright mcp artifacts
 .playwright-mcp/
 

@@ -1,0 +1,121 @@
+{
+  "records": [
+    {
+      "source_key": "official:gplt-2023-national-team:sgu-1",
+      "event": {
+        "key": "gplt-2023-national-team",
+        "title": "第八届中国高校计算机大赛-团体程序设计天梯赛",
+        "family": "gplt",
+        "occurred_on": "2023-04-22",
+        "date_precision": "day",
+        "category": "全国团队奖 · 华山论剑"
+      },
+      "award": "三等奖",
+      "team": "韶关学院1队",
+      "source_url": "https://gpltprod.ptausercontent.com/GPLT92b1bf3abe65248e.zip",
+      "evidence": "官方通知 6551c32731fa233dc34c4305 附件《第八届“中国高校计算机大赛-团体程序设计天梯赛”全国总决赛获奖名单.pdf》第52页，全国团队三等奖；名单列出10名队员及教练。ZIP SHA-256 22ee542462c54aae3a48a926d47c2bec7c8e7483057ada2a6ce0b80a33ab0aea；PDF SHA-256 2c06a87cd6b1c3617b84a813ea3662035cbc78caee497c8dbd6911acc048bc9e。比赛日由PDF第1页核实为2023-04-22。身份与在校时间待核实。",
+      "recipients": [
+        "林日清",
+        "康丁魁",
+        "罗凯鑫",
+        "黎国雄",
+        "刘庭权",
+        "童浩轩",
+        "余焕杰",
+        "周亚男",
+        "张泽烽",
+        "杨扬"
+      ]
+    },
+    {
+      "source_key": "official:gplt-2023-national-individual:林日清",
+      "event": {
+        "key": "gplt-2023-national-individual",
+        "title": "第八届中国高校计算机大赛-团体程序设计天梯赛",
+        "family": "gplt",
+        "occurred_on": "2023-04-22",
+        "date_precision": "day",
+        "category": "全国个人奖"
+      },
+      "award": "三等奖",
+      "team": "韶关学院1队",
+      "source_url": "https://gpltprod.ptausercontent.com/GPLT92b1bf3abe65248e.zip",
+      "evidence": "官方通知 6551c32731fa233dc34c4305 附件《第八届“中国高校计算机大赛-团体程序设计天梯赛”全国总决赛获奖名单.pdf》第66页，个人三等奖；林日清，成绩207，来自韶关学院-韶关学院1队。ZIP SHA-256 22ee542462c54aae3a48a926d47c2bec7c8e7483057ada2a6ce0b80a33ab0aea；PDF SHA-256 2c06a87cd6b1c3617b84a813ea3662035cbc78caee497c8dbd6911acc048bc9e。奖项依据“个人三等奖”章节，不由分数推算。身份与在校时间待核实。",
+      "recipients": [
+        "林日清"
+      ]
+    },
+    {
+      "source_key": "official:gplt-2023-national-individual:康丁魁",
+      "event": {
+        "key": "gplt-2023-national-individual",
+        "title": "第八届中国高校计算机大赛-团体程序设计天梯赛",
+        "family": "gplt",
+        "occurred_on": "2023-04-22",
+        "date_precision": "day",
+        "category": "全国个人奖"
+      },
+      "award": "三等奖",
+      "team": "韶关学院1队",
+      "source_url": "https://gpltprod.ptausercontent.com/GPLT92b1bf3abe65248e.zip",
+      "evidence": "官方通知 6551c32731fa233dc34c4305 附件《第八届“中国高校计算机大赛-团体程序设计天梯赛”全国总决赛获奖名单.pdf》第86页，个人三等奖；康丁魁，成绩179，来自韶关学院-韶关学院1队。ZIP SHA-256 22ee542462c54aae3a48a926d47c2bec7c8e7483057ada2a6ce0b80a33ab0aea；PDF SHA-256 2c06a87cd6b1c3617b84a813ea3662035cbc78caee497c8dbd6911acc048bc9e。奖项依据“个人三等奖”章节，不由分数推算。身份与在校时间待核实。",
+      "recipients": [
+        "康丁魁"
+      ]
+    },
+    {
+      "source_key": "official:gplt-2023-guangdong-team:sgu-1",
+      "event": {
+        "key": "gplt-2023-guangdong-team",
+        "title": "第八届中国高校计算机大赛-团体程序设计天梯赛",
+        "family": "gplt",
+        "occurred_on": "2023-04-22",
+        "date_precision": "day",
+        "category": "广东省团队奖 · 华山论剑"
+      },
+      "award": "三等奖",
+      "team": "韶关学院1队",
+      "source_url": "https://gpltprod.ptausercontent.com/GPLT92b1bf3abe65248e.zip",
+      "evidence": "官方通知 6551c32731fa233dc34c4305 附件《第八届“中国高校计算机大赛-团体程序设计天梯赛”全国总决赛分省获奖名单.pdf》第14页，广东省团队三等奖；韶关学院-韶关学院1队。队员按同届官方回溯榜队伍详情核对，不含教练。ZIP SHA-256 22ee542462c54aae3a48a926d47c2bec7c8e7483057ada2a6ce0b80a33ab0aea；分省PDF SHA-256 4c70aaa3e0932d70cbacf32fd7efb1e0b0f28f3cc8a772ce43e5cb318ecc30a3。身份与在校时间待核实。",
+      "recipients": [
+        "林日清",
+        "康丁魁",
+        "罗凯鑫",
+        "黎国雄",
+        "刘庭权",
+        "童浩轩",
+        "余焕杰",
+        "周亚男",
+        "张泽烽",
+        "杨扬"
+      ]
+    },
+    {
+      "source_key": "official:gplt-2023-guangdong-team:sgu-2",
+      "event": {
+        "key": "gplt-2023-guangdong-team",
+        "title": "第八届中国高校计算机大赛-团体程序设计天梯赛",
+        "family": "gplt",
+        "occurred_on": "2023-04-22",
+        "date_precision": "day",
+        "category": "广东省团队奖 · 华山论剑"
+      },
+      "award": "三等奖",
+      "team": "成对",
+      "source_url": "https://gpltprod.ptausercontent.com/GPLT92b1bf3abe65248e.zip",
+      "evidence": "官方通知 6551c32731fa233dc34c4305 附件《第八届“中国高校计算机大赛-团体程序设计天梯赛”全国总决赛分省获奖名单.pdf》第15页，广东省团队三等奖；韶关学院-成对。队员按同届官方回溯榜队伍详情核对，不含教练。ZIP SHA-256 22ee542462c54aae3a48a926d47c2bec7c8e7483057ada2a6ce0b80a33ab0aea；分省PDF SHA-256 4c70aaa3e0932d70cbacf32fd7efb1e0b0f28f3cc8a772ce43e5cb318ecc30a3。身份与在校时间待核实。",
+      "recipients": [
+        "罗光武",
+        "彭宇轩",
+        "庄宏楠",
+        "董滨豪",
+        "梁文广",
+        "何滨",
+        "江华晋",
+        "郭晓伟",
+        "林思琪",
+        "黄桂清"
+      ]
+    }
+  ]
+}

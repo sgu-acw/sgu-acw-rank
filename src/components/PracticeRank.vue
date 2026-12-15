@@ -990,6 +990,6 @@ onMounted(async () => {
     </Alert>
 
     <!-- 成员资料弹窗。用榜单里已有的那一行，不再重复拉数据。 -->
-    <MemberDialog v-if="dialogEntry" :entry="dialogEntry" @close="dialogEntry = null" />
+    <MemberDialog v-if="dialogEntry" :user-id="dialogEntry.user_id" @close="dialogEntry = null" />
   </div>
 </template>

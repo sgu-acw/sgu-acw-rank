@@ -44,6 +44,21 @@ export interface PublicUser {
   role: string
 }
 
+export interface MemberContacts {
+  qq: string
+  qq_link: string
+  wechat: string
+  email: string
+}
+
+export interface ContactSettings extends MemberContacts {
+  visible: boolean
+}
+
+export interface MemberDetail extends PublicUser {
+  contacts?: MemberContacts | null
+}
+
 export interface AcademicOptions {
   colleges: string[]
   majors: Record<string, string[]>
@@ -257,7 +272,10 @@ export const authApi = {
 }
 
 export const usersApi = {
-  detail: (id: number) => api.get<PublicUser>(`/users/${id}`),
+  detail: (id: number) => api.get<MemberDetail>(`/users/${id}`),
+  myContacts: () => api.get<ContactSettings>('/users/me/contacts'),
+  saveMyContacts: (payload: ContactSettings) =>
+    api.put<ContactSettings>('/users/me/contacts', payload),
 }
 
 export const metaApi = {
@@ -444,11 +462,118 @@ export interface Dashboard {
   total: number
   practice_streak?: number
   days: PracticeDay[]
+  /** 首页砖墙：最近 365 个练习日的每日过题数。 */
+  wall?: PracticeDay[]
+  /** 历史累计过题数、有记录的天数、历史最长连续天数。 */
+  total_all?: number
+  active_days?: number
+  longest_streak?: number
   practice_rank: number | null
   practice_total: number
   accounts: DashboardAccount[]
   refresh_remaining: number
   refresh_limit: number
+}
+
+export interface MemberDirectoryEntry {
+  user_id: number
+  display_name: string
+  signature?: string
+  student_id: string
+  enroll_year: number
+  college_code: string
+  major_code: string
+  college_name: string | null
+  major_name: string | null
+  class_label: string | null
+  total: number
+  week: number
+  month: number
+  today: number
+  active_days: number
+  last_active: string | null
+  /** 各平台的 Rating（主号小号取最高）。没有 Rating 的平台不列。 */
+  ratings: { platform: Platform; rating: number | null; max_rating: number | null }[]
+  checkin_days: number
+}
+
+export interface MemberDirectory {
+  entries: MemberDirectoryEntry[]
+  filters: { colleges: string[]; enroll_years: number[] }
+  generated_at: number
+}
+
+export interface MemberPlatformStats {
+  account_id: number
+  platform: Platform
+  identifier: string
+  display_name: string | null
+  verified: boolean
+  rating: number | null
+  max_rating: number | null
+  rating_fetched_at: string | null
+  solved_count: number
+  active_days: number
+  last_active: string | null
+  sync_flag?: 'privacy' | 'unverified' | null
+}
+
+export interface SolvedBreakdown {
+  /** Codeforces 有元信息的题数。 */
+  total: number
+  by_rating: { rating: number; count: number }[]
+  by_tag: { tag: string; count: number }[]
+  /** 各平台已过题数（主号小号取并集）。 */
+  by_platform: { platform: Platform; count: number }[]
+}
+
+export interface DailySolvedEntry {
+  day: string
+  platform: Platform
+  key: string
+  name: string
+  rating: number | null
+  url: string
+}
+
+export interface MemberProfileStats {
+  user_id: number
+  practice_day: string
+  today: number
+  week: number
+  month: number
+  total: number
+  active_days: number
+  streak: number
+  longest_streak: number
+  last_active: string | null
+  rank_week: number | null
+  rank_week_total: number
+  rank_all: number | null
+  rank_all_total: number
+  wall: PracticeDay[]
+  checkin_days: number
+  checkin_streak: number
+  daily_solved_total: number
+  daily_recent: DailySolvedEntry[]
+  platforms: MemberPlatformStats[]
+  solved: SolvedBreakdown
+  generated_at: number
+}
+
+export interface RatingHistoryEntry {
+  contest_id: number | null
+  contest_name: string
+  rank: number | null
+  rating: number
+  delta: number
+  at: number | null
+}
+
+export interface RatingHistory {
+  platform: Platform
+  identifier: string
+  entries: RatingHistoryEntry[]
 }
 
 export interface RefreshResult {
@@ -524,6 +649,31 @@ export const practiceApi = {
 
   /** 手动刷新自己的账号。每周三次。 */
   refresh: () => api.post<RefreshResult>('/practice/refresh'),
+
+  /** 成员名录：所有在职校内成员 + 练习概览。 */
+  members: (
+    params: {
+      q?: string | null
+      college?: string | null
+      enroll_year?: number | null
+      include_retired?: boolean
+    } = {},
+  ) => {
+    const query = new URLSearchParams()
+    if (params.q) query.set('q', params.q)
+    if (params.college) query.set('college', params.college)
+    if (params.enroll_year != null) query.set('enroll_year', String(params.enroll_year))
+    if (params.include_retired) query.set('include_retired', 'true')
+    const suffix = query.toString()
+    return api.get<MemberDirectory>(`/practice/members${suffix ? `?${suffix}` : ''}`)
+  },
+
+  /** 成员画像：砖墙、平台账号、解题分布、每日一题记录。 */
+  member: (userId: number) => api.get<MemberProfileStats>(`/practice/members/${userId}`),
+
+  /** 某个 Codeforces 账号的 Rating 历史（后端代理 + 缓存）。 */
+  ratingHistory: (accountId: number) =>
+    api.get<RatingHistory>(`/practice/accounts/${accountId}/rating-history`),
 }
 
 // --------------------------------------------------------------------------- //
@@ -992,6 +1142,8 @@ export interface EditorialView {
   code_available: boolean
   /** 语言 → 源码。 */
   code: Record<string, string>
+  /** 当前用户写过这道题没有（未登录为 false）。 */
+  solved?: boolean
 }
 
 /** 某一天的题解。 */
@@ -1037,6 +1189,10 @@ export interface RecentDay {
   day: string
   problem_count: number
   editorial_count: number
+  /** 当天那几道题里，当前用户写过了几道。未登录为 0。 */
+  solved_count: number
+  /** 当前用户当天签到了没。 */
+  checked_in: boolean
 }
 
 export const dailyApi = {
@@ -1418,6 +1574,66 @@ export interface PostSummary {
 /** 详情含正文。 */
 export interface PostDetail extends PostSummary {
   body: string
+  attachments?: PostAttachment[]
+  campus_attachments?: boolean
+}
+
+interface PostAttachmentSelection {
+  id: string
+  visibility: 'campus' | 'public'
+}
+
+export interface PostAttachment extends PostAttachmentSelection {
+  filename: string
+  size: number
+  previewable: boolean
+}
+
+export const POST_ATTACHMENT_MAX_FILES = 5
+export const POST_ATTACHMENT_MAX_BYTES = 10 * 1024 * 1024
+export const POST_ATTACHMENT_TYPES = '.pdf,.png,.jpg,.jpeg,.webp,.csv,.xlsx,.docx'
+
+export function formatAttachmentSize(size: number): string {
+  if (size >= 1024 * 1024) return `${(size / (1024 * 1024)).toFixed(1)} MB`
+  if (size >= 1024) return `${Math.ceil(size / 1024)} KB`
+  return `${size} B`
+}
+
+export function postAttachmentUrl(slug: string, id: string, preview = false): string {
+  return `/api/posts/${encodeURIComponent(slug)}/attachments/${encodeURIComponent(id)}${preview ? '?preview=true' : ''}`
+}
+
+function uploadPostAttachment(
+  file: File, onProgress: (percent: number) => void, signal: AbortSignal,
+): Promise<PostAttachment> {
+  return new Promise((resolve, reject) => {
+    const upload = new window.XMLHttpRequest()
+    const body = new FormData()
+    body.append('file', file)
+    upload.open('POST', '/api/admin/posts/attachments')
+    upload.setRequestHeader('X-Requested-With', 'XMLHttpRequest')
+    upload.responseType = 'json'
+    upload.timeout = 120_000
+    const abort = () => upload.abort()
+    signal.addEventListener('abort', abort, { once: true })
+    upload.addEventListener('loadend', () => signal.removeEventListener('abort', abort))
+    upload.upload.addEventListener('progress', (event) => {
+      if (event.lengthComputable) onProgress(Math.floor(event.loaded * 100 / event.total))
+    })
+    upload.addEventListener('load', () => {
+      if (upload.status === 201) {
+        resolve(upload.response as PostAttachment)
+        return
+      }
+      const detail = (upload.response as ApiErrorBody | null)?.detail
+      reject(new ApiError(upload.status, typeof detail === 'string' ? detail
+        : upload.status === 413 ? '单个附件最多 10 MB' : '上传失败，请重试'))
+    })
+    upload.addEventListener('error', () => reject(new ApiError(0, '连接中断，请重试')))
+    upload.addEventListener('timeout', () => reject(new ApiError(0, '上传超时，请重试')))
+    upload.addEventListener('abort', () => reject(new ApiError(0, '上传已取消')))
+    upload.send(body)
+  })
 }
 
 /** 当前该弹的公告。version 是内容指纹，改了就重新弹。 */
@@ -1427,6 +1643,7 @@ export interface PopupInfo {
   title: string
   body: string
   version: number
+  has_attachments?: boolean
 }
 
 export const postApi = {
@@ -1445,15 +1662,24 @@ export interface AdminPostSummary extends PostSummary {
 
 export interface AdminPostDetail extends AdminPostSummary {
   body: string
+  attachments?: PostAttachment[]
 }
 
 export const postAdminApi = {
   list: () => api.get<AdminPostSummary[]>('/admin/posts'),
   detail: (id: number) => api.get<AdminPostDetail>(`/admin/posts/${id}`),
-  create: (payload: { title: string; body: string; sort_order?: number; slug?: string }) =>
+  create: (payload: {
+    title: string; body: string; sort_order?: number; slug?: string;
+    attachments?: PostAttachmentSelection[]
+  }) =>
     api.post<AdminPostDetail>('/admin/posts', payload),
-  update: (id: number, payload: { title?: string; body?: string; sort_order?: number }) =>
+  update: (id: number, payload: {
+    title?: string; body?: string; sort_order?: number;
+    attachments?: PostAttachmentSelection[]; expected_updated_at?: string
+  }) =>
     api.put<AdminPostDetail>(`/admin/posts/${id}`, payload),
+  uploadAttachment: uploadPostAttachment,
+  discardAttachment: (id: string) => api.delete<void>(`/admin/posts/attachments/${encodeURIComponent(id)}`),
   remove: (id: number) => api.delete(`/admin/posts/${id}`),
   setPopup: (id: number, on: boolean, until?: string) =>
     api.post<AdminPostSummary>(`/admin/posts/${id}/popup`, { on, until }),

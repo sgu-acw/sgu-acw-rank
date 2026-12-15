@@ -29,17 +29,19 @@ import { Button } from './ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
 import { Input } from './ui/input'
 import AdminWorkspaceNav from './AdminWorkspaceNav.vue'
+import PostAttachmentsEditor from './PostAttachmentsEditor.vue'
 import PostEditor from './PostEditor.vue'
 import {
   ApiError,
   postAdminApi,
   type AdminPostDetail,
   type AdminPostSummary,
+  type PostAttachment,
 } from '../lib/api'
 import PushDialog from './PushDialog.vue'
 import { useAuth } from '../lib/auth'
 
-const { isAdmin, ensureLoaded } = useAuth()
+const { user, isAdmin, ensureLoaded } = useAuth()
 
 // ------------------------------------------------------------------ 推送
 
@@ -47,6 +49,7 @@ const pushOpen = ref(false)
 
 const posts = ref<AdminPostSummary[]>([])
 const loading = ref(true)
+const loaded = ref(false)
 const error = ref('')
 const notice = ref('')
 
@@ -60,6 +63,11 @@ const editTitle = ref('')
 const editSlug = ref('')
 const editSort = ref(0)
 const editBody = ref('')
+const editAttachments = ref<PostAttachment[]>([])
+const savedAttachments = ref<PostAttachment[]>([])
+const attachmentVersion = ref<string>()
+const attachmentEditorKey = ref(0)
+const uploadState = ref<'idle' | 'uploading' | 'failed'>('idle')
 const saving = ref(false)
 
 // 弹窗
@@ -69,12 +77,25 @@ const togglingPopup = ref(false)
 const createAsPopup = ref(false)
 
 const isEditingExisting = computed(() => activeId.value !== null)
-const busy = computed(() => saving.value || togglingPopup.value)
-const dirty = computed(() => detail.value
+const busy = computed(() => saving.value || togglingPopup.value || uploadState.value === 'uploading')
+const attachmentsChanged = computed(() => editAttachments.value.length !== savedAttachments.value.length
+  || editAttachments.value.some((file, index) => {
+    const saved = savedAttachments.value[index]
+    return file.id !== saved?.id || file.visibility !== saved.visibility
+  }))
+const dirty = computed(() => attachmentsChanged.value || uploadState.value !== 'idle' || (detail.value
   ? editTitle.value !== detail.value.title || editBody.value !== detail.value.body || editSort.value !== detail.value.sort_order
-  : editing.value && !!(editTitle.value || editBody.value || editSlug.value || createAsPopup.value))
+  : editing.value && !!(editTitle.value || editBody.value || editSlug.value || createAsPopup.value)))
 let requestId = 0
 let disposed = false
+
+function resetAttachments(source?: AdminPostDetail) {
+  savedAttachments.value = source?.attachments ?? []
+  editAttachments.value = [...savedAttachments.value]
+  attachmentVersion.value = source?.updated_at
+  uploadState.value = 'idle'
+  attachmentEditorKey.value++
+}
 async function mayLeave() {
   return !dirty.value || await confirmAction('文章还有未保存的修改，离开后会丢失。', '放弃修改？')
 }
@@ -108,6 +129,7 @@ async function load() {
     error.value = err instanceof ApiError ? err.message : '加载失败'
   } finally {
     loading.value = false
+    loaded.value = true
   }
 }
 
@@ -117,12 +139,14 @@ async function loadDetail(id: number, resetForm = true) {
   try {
     const data = await postAdminApi.detail(id)
     if (disposed || token !== requestId || activeId.value !== id) return
+    const shouldReset = resetForm && (!detail.value || !dirty.value)
     detail.value = data
-    if (!resetForm) return
+    if (!shouldReset) return
     editTitle.value = detail.value.title
     editSlug.value = detail.value.slug
     editSort.value = detail.value.sort_order
     editBody.value = detail.value.body
+    resetAttachments(detail.value)
     popupUntil.value = detail.value.popup_until
       ? toLocalInput(detail.value.popup_until)
       : ''
@@ -135,18 +159,21 @@ async function loadDetail(id: number, resetForm = true) {
 }
 
 async function select(id: number) {
-  if (busy.value || !await mayLeave()) return
+  const previous = activeId.value
+  if (busy.value || !await mayLeave() || busy.value || activeId.value !== previous) return
   activeId.value = id
   // 先把上一篇的内容清掉再让编辑器重 mount——detail/editBody 不先清
   // 的话，新编辑器 defaultValue 会吃到旧篇的正文（串扰）。
   detail.value = null
   editBody.value = ''
+  resetAttachments()
   editing.value = false
   void loadDetail(id)
 }
 
 async function startNew() {
-  if (busy.value || !await mayLeave()) return
+  const previous = activeId.value
+  if (busy.value || !await mayLeave() || busy.value || activeId.value !== previous) return
   ++requestId; detailLoading.value = false; error.value = ''; notice.value = ''
   activeId.value = null
   detail.value = null
@@ -154,17 +181,20 @@ async function startNew() {
   editSlug.value = ''
   editSort.value = 0
   editBody.value = ''
+  resetAttachments()
   createAsPopup.value = false
   popupUntil.value = ''
   editing.value = true
 }
 
 async function backToList() {
-  if (busy.value || !await mayLeave()) return
+  const previous = activeId.value
+  if (busy.value || !await mayLeave() || busy.value || activeId.value !== previous) return
   ++requestId; detailLoading.value = false
   activeId.value = null
   detail.value = null
   editing.value = false
+  resetAttachments()
 }
 
 function toLocalInput(iso: string): string {
@@ -174,16 +204,20 @@ function toLocalInput(iso: string): string {
 }
 
 async function save() {
-  if (busy.value || !editTitle.value.trim()) return
+  if (busy.value || uploadState.value === 'failed' || !editTitle.value.trim()) return
   saving.value = true
   error.value = ''
   try {
+    const attachments = editAttachments.value.map(({ id, visibility }) => ({ id, visibility }))
     if (isEditingExisting.value && detail.value) {
       detail.value = await postAdminApi.update(detail.value.id, {
         title: editTitle.value.trim(),
         body: editBody.value,
         sort_order: editSort.value,
+        attachments: attachmentsChanged.value ? attachments : undefined,
+        expected_updated_at: attachmentsChanged.value ? attachmentVersion.value : undefined,
       })
+      resetAttachments(detail.value)
       notice.value = '已保存'
     } else {
       const created = await postAdminApi.create({
@@ -191,10 +225,12 @@ async function save() {
         body: editBody.value,
         sort_order: editSort.value,
         slug: editSlug.value.trim() || undefined,
+        attachments,
       })
       // 创建成功立即切换为编辑已有文章；后续公告设置失败也不能重复建文。
       activeId.value = created.id
       detail.value = created
+      resetAttachments(created)
       editing.value = false
       // 勾了「发成公告」就顺手开弹窗——不用再去另一区块点一次
       if (createAsPopup.value) {
@@ -230,6 +266,7 @@ async function remove() {
     detail.value = null
     activeId.value = null
     editing.value = false
+    resetAttachments()
     notice.value = '已删除'
     await load()
   } catch (err) {
@@ -284,14 +321,14 @@ onUnmounted(() => { disposed = true; ++requestId; window.removeEventListener('be
     <ActionNotice :message="error" variant="error" />
     <ActionNotice :message="notice" />
 
-    <div v-if="loading" class="flex items-center gap-2 py-10 text-sm text-muted-foreground">
+    <div v-if="!loaded" class="flex items-center gap-2 py-10 text-sm text-muted-foreground">
       <Loader2 class="h-4 w-4 animate-spin" />
       正在读取…
     </div>
 
     <div v-else class="grid gap-4 lg:grid-cols-[260px_minmax(0,1fr)]">
       <!-- 手机端进入文章后只保留编辑区，避免列表和编辑器一起挤在窄屏里。 -->
-      <Card :class="editing || activeId ? 'hidden lg:block' : ''">
+      <Card class="min-w-0" :class="editing || activeId ? 'hidden lg:block' : ''">
         <div class="flex items-center justify-between gap-2 border-b border-border/40 px-3 py-2">
           <div class="flex min-w-0 items-center gap-2">
             <span class="shrink-0 text-xs font-medium text-muted-foreground">全部文章</span>
@@ -400,6 +437,14 @@ onUnmounted(() => { disposed = true; ++requestId; window.removeEventListener('be
 
             <!-- 编辑器：v-if 保证每次新建/换文章都是全新实例 -->
             <PostEditor v-if="editing || detail" :key="activeId ?? 'new'" v-model="editBody" />
+            <PostAttachmentsEditor
+              v-if="!detail || isAdmin || detail.author_id === user?.id"
+              :key="`attachments-${attachmentEditorKey}`"
+              v-model="editAttachments"
+              v-model:state="uploadState"
+              :saved="savedAttachments"
+              :disabled="saving || togglingPopup"
+            />
 
             <!-- 新建时就能发成公告，不用先保存再找开关 -->
             <div
@@ -425,12 +470,15 @@ onUnmounted(() => { disposed = true; ++requestId; window.removeEventListener('be
             </div>
 
             <div class="flex items-center gap-2">
-              <Button :disabled="busy || !editTitle.trim() || (isEditingExisting && !dirty)" @click="save">
+              <Button :disabled="busy || uploadState === 'failed' || !editTitle.trim() || (isEditingExisting && !dirty)" @click="save">
                 <Loader2 v-if="saving" class="mr-1.5 h-3.5 w-3.5 animate-spin" />
                 <Check v-else class="mr-1.5 h-3.5 w-3.5" />
                 {{ isEditingExisting ? '保存' : '发布' }}
               </Button>
-              <p v-if="isEditingExisting" class="text-[11px] text-muted-foreground/70">
+              <p v-if="uploadState === 'failed'" class="text-xs text-muted-foreground">
+                请重试或移除上传失败的附件。
+              </p>
+              <p v-else-if="isEditingExisting" class="text-[11px] text-muted-foreground/70">
                 改了内容会推高版本号，开着弹窗的话确认过的人也会再看到一次
               </p>
             </div>

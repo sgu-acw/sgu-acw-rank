@@ -1,0 +1,103 @@
+{
+  "records": [
+    {
+      "source_key": "official:gplt-2024-guangdong-team:sgu-t1",
+      "event": {
+        "key": "gplt-2024-guangdong-team",
+        "title": "第九届中国高校计算机大赛-团体程序设计天梯赛",
+        "family": "gplt",
+        "occurred_on": "2024-04-20",
+        "date_precision": "day",
+        "category": "广东省团队奖 · 华山论剑"
+      },
+      "award": "三等奖",
+      "team": "韶院攻城狮",
+      "source_url": "https://gpltprod.ptausercontent.com/GPLT11a8a1682be32764.zip",
+      "evidence": "官方ZIP SHA-256 e22098a88a41548e7b58acf81265545c241e4de44836bcbad59129d7a717161c；《第九届“中国高校计算机大赛-团体程序设计天梯赛”全国总决赛分省获奖名单.pdf》第16页，广东省团队奖 · 华山论剑 三等奖，原行：韶关学院 - 韶院攻城狮（华山论剑）。比赛日由两份PDF第1页核实为2024-04-20。队员按https://static.pintia.cn/assets/gplt/rank-page-archive-2024/data.student.js及data.common.js的学校/队伍ID核对，10人，不含教练。身份及在校时间待核实。",
+      "recipients": [
+        "康丁魁",
+        "林日清",
+        "周亚男",
+        "冯诺维",
+        "彭贞铭",
+        "陈兴翰",
+        "黄家宝",
+        "刘庭权",
+        "郑志伟",
+        "林佳壕"
+      ]
+    },
+    {
+      "source_key": "official:gplt-2024-guangdong-team:sgu-t2",
+      "event": {
+        "key": "gplt-2024-guangdong-team",
+        "title": "第九届中国高校计算机大赛-团体程序设计天梯赛",
+        "family": "gplt",
+        "occurred_on": "2024-04-20",
+        "date_precision": "day",
+        "category": "广东省团队奖 · 华山论剑"
+      },
+      "award": "三等奖",
+      "team": "虚拟程序萌战队",
+      "source_url": "https://gpltprod.ptausercontent.com/GPLT11a8a1682be32764.zip",
+      "evidence": "官方ZIP SHA-256 e22098a88a41548e7b58acf81265545c241e4de44836bcbad59129d7a717161c；《第九届“中国高校计算机大赛-团体程序设计天梯赛”全国总决赛分省获奖名单.pdf》第16页，广东省团队奖 · 华山论剑 三等奖，原行：韶关学院 - 虚拟程序萌战队（华山论剑）。比赛日由两份PDF第1页核实为2024-04-20。队员按https://static.pintia.cn/assets/gplt/rank-page-archive-2024/data.student.js及data.common.js的学校/队伍ID核对，10人，不含教练。身份及在校时间待核实。",
+      "recipients": [
+        "利俊勇",
+        "何韵怡",
+        "彭宇轩",
+        "李旭平",
+        "肖炳明",
+        "何滨",
+        "张皓然",
+        "谢伟力",
+        "赖吉勇",
+        "许申浩"
+      ]
+    },
+    {
+      "source_key": "official:gplt-2024-guangdong-team:sgu-t3",
+      "event": {
+        "key": "gplt-2024-guangdong-team",
+        "title": "第九届中国高校计算机大赛-团体程序设计天梯赛",
+        "family": "gplt",
+        "occurred_on": "2024-04-20",
+        "date_precision": "day",
+        "category": "广东省团队奖 · 华山论剑"
+      },
+      "award": "三等奖",
+      "team": "混分大队",
+      "source_url": "https://gpltprod.ptausercontent.com/GPLT11a8a1682be32764.zip",
+      "evidence": "官方ZIP SHA-256 e22098a88a41548e7b58acf81265545c241e4de44836bcbad59129d7a717161c；《第九届“中国高校计算机大赛-团体程序设计天梯赛”全国总决赛分省获奖名单.pdf》第16页，广东省团队奖 · 华山论剑 三等奖，原行：韶关学院 - 混分大队（华山论剑）。比赛日由两份PDF第1页核实为2024-04-20。队员按https://static.pintia.cn/assets/gplt/rank-page-archive-2024/data.student.js及data.common.js的学校/队伍ID核对，10人，不含教练。身份及在校时间待核实。",
+      "recipients": [
+        "龙家明",
+        "苏瑞华",
+        "来文升",
+        "林思琪",
+        "彭志洋",
+        "李东豪",
+        "刘威",
+        "罗孝杰",
+        "刘小松",
+        "戴楷润"
+      ]
+    },
+    {
+      "source_key": "official:gplt-2024-national-individual:康丁魁",
+      "event": {
+        "key": "gplt-2024-national-individual",
+        "title": "第九届中国高校计算机大赛-团体程序设计天梯赛",
+        "family": "gplt",
+        "occurred_on": "2024-04-20",
+        "date_precision": "day",
+        "category": "全国个人奖"
+      },
+      "award": "三等奖",
+      "team": "韶院攻城狮",
+      "source_url": "https://gpltprod.ptausercontent.com/GPLT11a8a1682be32764.zip",
+      "evidence": "官方ZIP SHA-256 e22098a88a41548e7b58acf81265545c241e4de44836bcbad59129d7a717161c；《第九届“中国高校计算机大赛-团体程序设计天梯赛”全国总决赛获奖名单.pdf》第110页，全国个人奖 三等奖，原行：康丁魁，成绩：176，来自 韶关学院 - 韶院攻城狮。比赛日由两份PDF第1页核实为2024-04-20。176分为名单原文佐证，奖项依据个人三等奖章节，不由分数推算。身份及在校时间待核实。",
+      "recipients": [
+        "康丁魁"
+      ]
+    }
+  ]
+}

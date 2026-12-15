@@ -9,7 +9,7 @@
  * 服务端只返回已公布的内容，所以这里不用做权限判断。
  */
 import { onMounted, ref } from 'vue'
-import { AlertCircle, BookOpen, ChevronRight, History, Loader2 } from 'lucide-vue-next'
+import { AlertCircle, BookOpen, Check, ChevronRight, History, Loader2 } from 'lucide-vue-next'
 import { Alert } from './ui/alert'
 import Editorial from './Editorial.vue'
 import {
@@ -19,6 +19,9 @@ import {
   type EditorialView,
   type RecentDay,
 } from '../lib/api'
+import { useAuth } from '../lib/auth'
+
+const { user, ensureLoaded } = useAuth()
 
 const days = ref<RecentDay[]>([])
 const loading = ref(true)
@@ -67,7 +70,10 @@ async function load() {
   }
 }
 
-onMounted(load)
+onMounted(() => {
+  void ensureLoaded()
+  void load()
+})
 
 async function toggleDay(day: string) {
   if (openDay.value === day) {
@@ -135,6 +141,20 @@ async function toggleDay(day: string) {
             </p>
           </div>
 
+          <!-- 当前用户写过几道。未登录时不标，避免把「看不到」写成「未写」。 -->
+          <span
+            v-if="user && item.problem_count > 0"
+            class="flex shrink-0 items-center gap-0.5 rounded-md px-1.5 py-0.5 text-[11px] font-medium"
+            :class="
+              item.solved_count > 0
+                ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-500'
+                : 'bg-muted text-muted-foreground'
+            "
+          >
+            <Check v-if="item.solved_count > 0" class="h-3 w-3" />
+            {{ item.solved_count > 0 ? `已写 ${item.solved_count}/${item.problem_count}` : '未写' }}
+          </span>
+
           <ChevronRight
             class="h-4 w-4 shrink-0 text-muted-foreground/40 transition-transform duration-150"
             :class="openDay === item.day && 'rotate-90'"
@@ -166,6 +186,14 @@ async function toggleDay(day: string) {
                 </a>
                 <span v-if="problem.rating" class="font-mono text-[11px] text-muted-foreground">
                   {{ problem.rating }} 分
+                </span>
+
+                <span
+                  v-if="user && problem.solved"
+                  class="flex items-center gap-0.5 text-[11px] font-medium text-emerald-600 dark:text-emerald-500"
+                >
+                  <Check class="h-3 w-3" />
+                  写过了
                 </span>
 
                 <button

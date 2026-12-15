@@ -12,8 +12,10 @@ import {
   Bell,
   BookOpen,
   CalendarCheck,
+  ChevronRight,
   ClipboardList,
   Compass,
+  Download,
   FileText,
   Home,
   ListChecks,
@@ -22,8 +24,10 @@ import {
   Settings,
   Trophy,
   User,
+  Users,
   Terminal,
   SquareTerminal,
+  Wrench,
 } from 'lucide-vue-next'
 import { useAuth } from '../lib/auth'
 import { LEARN_LOCAL } from '../lib/api'
@@ -31,6 +35,7 @@ import { LEARN_LOCAL } from '../lib/api'
 const currentPath = ref('')
 const mounted = ref(false)
 const moreOpen = ref(false)
+const toolsOpen = ref(false)
 const { user, isExternal, isCampusMember, isAdmin, canPost, ensureLoaded } = useAuth()
 
 // 与 AppNav 一致：必须等客户端挂载后再展开校内入口，防止 ClientRouter 切换后
@@ -58,6 +63,7 @@ const extraLinks = computed(() => {
       : []),
     ...(showCampus.value
       ? [
+          { title: '成员名录', route: '/members', icon: Users },
           { title: '集训', route: '/camps', icon: Trophy },
           { title: '工作坊状态', route: '/status', icon: Activity },
           { title: '线下赛报名', route: '/signups', icon: ClipboardList },
@@ -74,6 +80,9 @@ const extraLinks = computed(() => {
 function syncPath() {
   currentPath.value = window.location.pathname
   moreOpen.value = false
+  if (isActive('/contest-client')) {
+    toolsOpen.value = true
+  }
 }
 
 function isActive(route: string): boolean {
@@ -106,6 +115,7 @@ const isAdminRoute = () =>
 
 const moreActive = () =>
   extraLinks.value.some((link) => isActive(link.route)) ||
+  isActive('/contest-client') ||
   isActive('/me') ||
   isActive('/notifications') ||
   isAdminRoute()
@@ -216,6 +226,35 @@ onUnmounted(() => {
           <component :is="link.icon" class="h-4 w-4 shrink-0" />
           {{ link.title }}
         </a>
+        <div>
+          <button
+            type="button"
+            :aria-expanded="toolsOpen"
+            class="flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-sm transition-colors hover:bg-accent"
+            :class="isActive('/contest-client') ? 'font-medium text-foreground' : 'text-muted-foreground'"
+            @click="toolsOpen = !toolsOpen"
+          >
+            <Wrench class="h-4 w-4 shrink-0" />
+            <span>赛事工具</span>
+            <ChevronRight
+              class="ml-auto h-3.5 w-3.5 shrink-0 text-muted-foreground/70 transition-transform duration-150"
+              :class="toolsOpen && 'rotate-90'"
+            />
+          </button>
+          <div v-if="toolsOpen" class="ml-4 mt-0.5 space-y-0.5 border-l border-border/60 pl-2">
+            <a
+              href="/contest-client"
+              role="menuitem"
+              :aria-current="isActive('/contest-client') ? 'page' : undefined"
+              class="flex min-h-10 items-center gap-2.5 rounded-lg px-2.5 text-xs transition-colors hover:bg-accent"
+              :class="isActive('/contest-client') ? 'bg-accent/60 font-medium text-foreground' : 'text-muted-foreground'"
+              @click="moreOpen = false"
+            >
+              <Download class="h-3.5 w-3.5 shrink-0" />
+              竞赛客户端下载
+            </a>
+          </div>
+        </div>
         <template v-if="user && isAdmin">
           <div class="my-1 border-t border-border/50" />
           <a

@@ -1,0 +1,143 @@
+{
+  "retrieved_on": "2026-11-06",
+  "school": "韶关学院",
+  "announcement": {
+    "page_url": "https://gplt.patest.cn/notification",
+    "api_url": "https://gplt.pintia.cn/api/cached/notifications",
+    "notification_id": "6551c32731fa233dc34c4305",
+    "title": "第八届“中国高校计算机大赛-团体程序设计天梯赛”获奖名单",
+    "published_at": "2023-05-06T00:00:00.000Z",
+    "contest": {
+      "_id": "63805b8aa3cb22003e380be5",
+      "contestId": 8,
+      "name": "GPLT-全国赛2023"
+    },
+    "href": "https://gpltprod.ptausercontent.com/GPLT92b1bf3abe65248e.zip"
+  },
+  "award_source": {
+    "url": "https://gpltprod.ptausercontent.com/GPLT92b1bf3abe65248e.zip",
+    "sha256": "22ee542462c54aae3a48a926d47c2bec7c8e7483057ada2a6ce0b80a33ab0aea",
+    "bytes": 2536731
+  },
+  "event_date": "2023-04-22",
+  "event_date_basis": "两份官方获奖PDF第1页首段",
+  "roster_sources": [
+    {
+      "url": "https://static.pintia.cn/assets/gplt/rank-page-archive-2023/team.html",
+      "sha256": "d03c0def23a60612115b25f587e5abab83203a7050a428b65bacfab555665752"
+    },
+    {
+      "url": "https://static.pintia.cn/assets/gplt/rank-page-archive-2023/data.common.js",
+      "sha256": "b3a031a442791889970ec6c80638ecb54ace52bb85abb3f27176620f8e883acd"
+    },
+    {
+      "url": "https://static.pintia.cn/assets/gplt/rank-page-archive-2023/data.student.js",
+      "sha256": "999397d37bce1908b92130369bb8cb4b6d35cf4e6f8bc0051de2ad3287132ff7"
+    }
+  ],
+  "roster_boundary": "成绩档案仅用于核对姓名、学校及队伍；奖项仅取正式获奖PDF，不按成绩推奖。",
+  "pdfs": [
+    {
+      "filename": "第八届“中国高校计算机大赛-团体程序设计天梯赛”全国总决赛获奖名单.pdf",
+      "sha256": "2c06a87cd6b1c3617b84a813ea3662035cbc78caee497c8dbd6911acc048bc9e",
+      "pages": 100,
+      "school_rows": 3,
+      "used_pages": [
+        52,
+        66,
+        86
+      ]
+    },
+    {
+      "filename": "第八届“中国高校计算机大赛-团体程序设计天梯赛”全国总决赛分省获奖名单.pdf",
+      "sha256": "4c70aaa3e0932d70cbacf32fd7efb1e0b0f28f3cc8a772ce43e5cb318ecc30a3",
+      "pages": 35,
+      "school_rows": 2,
+      "used_pages": [
+        14,
+        15
+      ]
+    }
+  ],
+  "school_award_rows": [
+    {
+      "pdf": "第八届“中国高校计算机大赛-团体程序设计天梯赛”全国总决赛获奖名单.pdf",
+      "page": 52,
+      "section": "全国团队三等奖",
+      "region": "全国",
+      "award": "三等奖",
+      "line": "韶关学院 - 韶关学院 1 队（华山论剑）"
+    },
+    {
+      "pdf": "第八届“中国高校计算机大赛-团体程序设计天梯赛”全国总决赛获奖名单.pdf",
+      "page": 66,
+      "section": "个人三等奖",
+      "region": "全国",
+      "award": "三等奖",
+      "line": "林日清，成绩：207，来自 韶关学院 - 韶关学院 1 队"
+    },
+    {
+      "pdf": "第八届“中国高校计算机大赛-团体程序设计天梯赛”全国总决赛获奖名单.pdf",
+      "page": 86,
+      "section": "个人三等奖",
+      "region": "全国",
+      "award": "三等奖",
+      "line": "康丁魁，成绩：179，来自 韶关学院 - 韶关学院 1 队"
+    },
+    {
+      "pdf": "第八届“中国高校计算机大赛-团体程序设计天梯赛”全国总决赛分省获奖名单.pdf",
+      "page": 14,
+      "section": "分省团队奖",
+      "region": "广东省",
+      "award": "三等奖",
+      "line": "韶关学院 - 韶关学院 1队（华山论剑）"
+    },
+    {
+      "pdf": "第八届“中国高校计算机大赛-团体程序设计天梯赛”全国总决赛分省获奖名单.pdf",
+      "page": 15,
+      "section": "分省团队奖",
+      "region": "广东省",
+      "award": "三等奖",
+      "line": "韶关学院 - 成对（华山论剑）"
+    }
+  ],
+  "teams": {
+    "韶关学院1队": {
+      "id": "643aa6fdfa6b68412c90108c",
+      "members": [
+        "林日清",
+        "康丁魁",
+        "罗凯鑫",
+        "黎国雄",
+        "刘庭权",
+        "童浩轩",
+        "余焕杰",
+        "周亚男",
+        "张泽烽",
+        "杨扬"
+      ]
+    },
+    "成对": {
+      "id": "643aa6fdfa6b68412c90108f",
+      "members": [
+        "罗光武",
+        "彭宇轩",
+        "庄宏楠",
+        "董滨豪",
+        "梁文广",
+        "何滨",
+        "江华晋",
+        "郭晓伟",
+        "林思琪",
+        "黄桂清"
+      ]
+    }
+  },
+  "not_found_in_official_lists": [
+    "全国高校奖",
+    "广东省高校奖"
+  ],
+  "record_count": 5,
+  "recipient_positions": 32,
+  "unique_names": 20
+}

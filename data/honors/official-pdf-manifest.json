@@ -34,5 +34,11 @@
     "url": "https://base.cdn.bcebos.com/2026_astar_second_huojiang_new.pdf",
     "page": "https://astar.baidu.com/#/news-info?tab=3&id=807608869C8B28E42BF022BFDDEAB401",
     "sha256": "7cc706f08da2bdabb94118cafc728cbdaa6ae022b30e2d07e6ecc28fde96ffde"
+  },
+  {
+    "key": "astar-2026-pre1",
+    "url": "https://base.cdn.bcebos.com/2026_astar_firt_huojiang.pdf",
+    "page": "https://astar.baidu.com/#/news-info?tab=3&id=BD77376602C1554CA87580681A558B7C",
+    "sha256": "1fbd656f27d670f30e39959789f9f761ed457b9afc0f2409fc8e84fabb3bfaaa"
   }
 ]

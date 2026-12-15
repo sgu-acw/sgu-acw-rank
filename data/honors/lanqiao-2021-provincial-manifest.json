@@ -1,0 +1,58 @@
+{
+  "retrieved_on": "2026-11-06",
+  "school": "韶关学院",
+  "scope": "C/C++、Java、Python 大学B组算法科目；2021 年 Python 保留当时官方“大学组”称呼",
+  "date_sources": [
+    {
+      "round": 1,
+      "url": "https://dasai.lanqiao.cn/notices/1140",
+      "title": "关于公布第十二届蓝桥杯大赛个人赛省赛比赛时间的通知",
+      "occurred_on": "2021-04-18",
+      "boundary": "仅佐证比赛日期，不佐证本校获奖姓名"
+    },
+    {
+      "round": 2,
+      "url": "https://dasai.lanqiao.cn/notices/1158",
+      "title": "关于举办第十二届蓝桥杯大赛个人赛第二场省赛的通知",
+      "occurred_on": "2021-05-09",
+      "boundary": "仅佐证比赛日期，不佐证本校获奖姓名"
+    }
+  ],
+  "archive": {
+    "url": "https://upload.lanqiao.cn/file/20210608/1623136848170184.rar",
+    "sha256": "e9947502c9285d5159dbe69f61501a70928732ffbc8c3af9da45dbe62ff3d092",
+    "bytes": 43258756,
+    "files": [
+      {
+        "round": 1,
+        "path": "extracted-r1/第十二届省赛（第一场）个人赛获奖名单/第十二届省赛（第一场）个人赛（软件类）获奖名单/软件类-广东赛区（第一场）获奖名单.pdf",
+        "pages": 54,
+        "sha256": "34d85ca9050e47fb63fb8fdbee31406da7c3f1ad7742dd6fad3fd2a340d9065a",
+        "school_rows": 50,
+        "import_count": 50,
+        "note": ""
+      },
+      {
+        "round": 2,
+        "path": "extracted-r2/第十二届省赛（第二场）个人赛获奖名单/软件类/软件类-广东赛区（第二场）获奖名单.pdf",
+        "pages": 3,
+        "sha256": "fce091d6dee2e1c26938b7fd83e226089ff7ba985682afd0fae26869ceef3169",
+        "school_rows": 0,
+        "import_count": 0,
+        "note": ""
+      }
+    ]
+  },
+  "record_count": 50,
+  "award_counts": {
+    "一等奖": 12,
+    "二等奖": 12,
+    "三等奖": 26
+  },
+  "category_counts": {
+    "广东省赛第1场 · C/C++程序设计大学B组": 16,
+    "广东省赛第1场 · Java软件开发大学B组": 31,
+    "广东省赛第1场 · Python程序设计大学组": 3
+  },
+  "advanced_to_final": 12
+}

@@ -95,7 +95,7 @@ onMounted(async () => {
           :href="`/post/${encodeURIComponent(popup?.slug ?? '')}`"
           class="text-xs text-muted-foreground transition-colors hover:text-foreground"
         >
-          在博客里查看
+          {{ popup?.has_attachments ? '查看公告与附件' : '在博客里查看' }}
         </a>
         <button
           class="rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"

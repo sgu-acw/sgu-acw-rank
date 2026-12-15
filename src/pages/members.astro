@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MemberDirectory from '../components/MemberDirectory.vue';
+---
+
+<BaseLayout title="算法竞赛工作坊 - 成员名录">
+  <div class="page-shell">
+    <MemberDirectory client:only="vue" />
+  </div>
+</BaseLayout>

@@ -6,17 +6,17 @@
  * 近期进行中的集训和开放中的线下赛报名，方便成员一眼看到待办活动。
  */
 import MemberName from './MemberName.vue'
-import { computed, onMounted, ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import {
   AlertCircle,
   AlertTriangle,
   ArrowRight,
   Award,
-  BarChart3,
   BookOpen,
   ClipboardList,
   Compass,
   Flame,
+  Grid3x3,
   ListChecks,
   LogIn,
   RefreshCw,
@@ -44,6 +44,7 @@ import { useAuth } from '../lib/auth'
 import { formatEnrollYear } from '../lib/format'
 import WorkshopStatusCard from './WorkshopStatusCard.vue'
 import DailyProblem from './DailyProblem.vue'
+import PracticeWall from './PracticeWall.vue'
 
 const { user, isExternal, isCampusMember, ensureLoaded } = useAuth()
 
@@ -52,26 +53,12 @@ const error = ref('')
 const data = ref<Dashboard | null>(null)
 const activeCamps = ref<CampSummary[]>([])
 const openSignups = ref<SignupSummary[]>([])
-const activeDayIndex = ref<number | null>(null)
 
 /** 校外账号的学习概览（题库已过题数 / 总题数 / 累计提交次数）。 */
 const externalStats = ref<{ solved: number; total: number; runs: number } | null>(null)
 
-const maxDaily = computed(() => {
-  if (!data.value) return 1
-  return Math.max(1, ...data.value.days.map((d) => d.count))
-})
-
-/** 最近 14 天画成柱状图，30 天在小屏上太密。 */
-const recentDays = computed(() => data.value?.days.slice(-14) ?? [])
-
-const highlightedDay = computed(() => {
-  if (!recentDays.value.length) return null
-  if (activeDayIndex.value !== null && recentDays.value[activeDayIndex.value]) {
-    return recentDays.value[activeDayIndex.value]
-  }
-  return recentDays.value[recentDays.value.length - 1]
-})
+/** 砖墙用的每日数据。旧后端没有 wall 字段时退回 30 天，不至于空白。 */
+const wallDays = ref<Dashboard['days']>([])
 
 function accountWarning(account: DashboardAccount): string | null {
   if (!account.verified) return '待验证'
@@ -132,6 +119,7 @@ async function load() {
 
   if (dashRes.status === 'fulfilled') {
     data.value = dashRes.value
+    wallDays.value = dashRes.value.wall?.length ? dashRes.value.wall : dashRes.value.days
   } else {
     const err = dashRes.reason
     if (err instanceof ApiError && err.status === 401) {
@@ -421,52 +409,41 @@ onMounted(async () => {
             </CardContent>
           </Card>
 
-          <!-- 趋势：悬停或点击柱子可直接读具体日期和题数（兼容触屏） -->
+          <!-- 练习砖墙：一天一块砖，颜色深浅是当天过的题数 -->
           <Card>
             <CardHeader class="pb-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <CardTitle class="flex items-center gap-2 text-sm font-medium">
-                  <BarChart3 class="h-4 w-4 text-muted-foreground" />
-                  最近 14 天
-                  <span v-if="highlightedDay" class="font-mono text-xs font-normal text-muted-foreground">
-                    · {{ highlightedDay.date.slice(5) }} {{ highlightedDay.count }} 题
-                  </span>
+                  <Grid3x3 class="h-4 w-4 text-muted-foreground" />
+                  练习砖墙
+                  <span class="font-mono text-xs font-normal text-muted-foreground">· 最近一年</span>
                 </CardTitle>
-                <a href="/practice" class="text-xs text-muted-foreground transition-colors hover:text-primary">
-                  看完整榜单 →
+                <a href="/members" class="text-xs text-muted-foreground transition-colors hover:text-primary">
+                  成员名录 →
                 </a>
               </div>
             </CardHeader>
-            <CardContent>
-              <div class="flex items-end gap-1" style="height: 72px">
-                <button
-                  v-for="(day, idx) in recentDays"
-                  :key="day.date"
-                  type="button"
-                  :aria-label="`${day.date} 完成 ${day.count} 题`"
-                  class="flex h-full flex-1 items-end rounded-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
-                  @mouseenter="activeDayIndex = idx"
-                  @focus="activeDayIndex = idx"
-                  @click="activeDayIndex = idx"
-                >
-                  <span
-                    class="w-full rounded-sm transition-colors"
-                    :class="
-                      activeDayIndex === idx
-                        ? 'bg-primary'
-                        : day.count > 0
-                          ? 'bg-primary/70 hover:bg-primary'
-                          : 'bg-muted hover:bg-muted-foreground/30'
-                    "
-                    :style="{
-                      height: day.count > 0 ? `${Math.max(6, (day.count / maxDaily) * 68)}px` : '3px',
-                    }"
-                  />
-                </button>
-              </div>
-              <div v-if="recentDays.length" class="mt-1.5 flex justify-between text-[10px] text-muted-foreground/60">
-                <span>{{ recentDays[0].date.slice(5) }}</span>
-                <span>{{ recentDays[recentDays.length - 1].date.slice(5) }}</span>
+            <CardContent class="space-y-3">
+              <PracticeWall :days="wallDays" />
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
+                <span>
+                  活跃
+                  <span class="font-mono font-medium text-foreground">{{ data.active_days ?? 0 }}</span>
+                  天
+                </span>
+                <span>
+                  最长连续
+                  <span class="font-mono font-medium text-foreground">{{ data.longest_streak ?? 0 }}</span>
+                  天
+                </span>
+                <span>
+                  累计
+                  <span class="font-mono font-medium text-foreground">{{ data.total_all ?? 0 }}</span>
+                  题
+                </span>
+                <a href="/practice" class="ml-auto text-muted-foreground transition-colors hover:text-primary">
+                  看完整榜单 →
+                </a>
               </div>
             </CardContent>
           </Card>

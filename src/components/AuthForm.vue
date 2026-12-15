@@ -58,6 +58,7 @@ const externalUsername = ref('')
 const totpTicket = ref('')
 const totpCode = ref('')
 const canPasskey = ref(false)
+const passkeyPreferred = ref(false)
 const password = ref('')
 const displayName = ref('')
 const inviteCode = ref('')
@@ -189,8 +190,14 @@ onMounted(async () => {
     checking.value = false
   }
   canPasskey.value = passkeySupported()
-  if (mode.value === 'login' && params.get('method') === 'qr') {
+  const method = params.get('method')
+  if (mode.value === 'login' && method === 'qr') {
     void showQrLogin()
+  } else if (mode.value === 'login' && method === 'passkey') {
+    passkeyPreferred.value = true
+    if (canPasskey.value) {
+      void usePasskey(true)
+    }
   }
 })
 
@@ -313,7 +320,7 @@ async function submitTotp() {
   }
 }
 
-async function usePasskey() {
+async function usePasskey(silentOnCancel = false) {
   if (!canPasskey.value || submitting.value) return
   submitting.value = true
   error.value = ''
@@ -323,7 +330,10 @@ async function usePasskey() {
     await loginWithPasskey(String((options as Record<string, unknown>).challenge), credential)
     window.location.href = redirectTarget.value
   } catch (err) {
-    error.value = err instanceof ApiError ? err.message : (err as Error).message || '出了点问题，请稍后重试'
+    const errName = err instanceof Error ? err.name : ''
+    if (!silentOnCancel || (errName !== 'NotAllowedError' && errName !== 'AbortError')) {
+      error.value = err instanceof ApiError ? err.message : (err as Error).message || '出了点问题，请稍后重试'
+    }
     submitting.value = false
   }
 }
@@ -477,6 +487,34 @@ async function usePasskey() {
       </form>
 
       <form v-else class="space-y-4" @submit.prevent="submit">
+        <!-- 从桌面客户端 / 监考平台发起的通行密钥优先登录提示 -->
+        <div
+          v-if="mode === 'login' && passkeyPreferred"
+          class="space-y-2.5 rounded-lg border border-border bg-muted/35 p-3.5"
+        >
+          <div class="space-y-0.5">
+            <p class="text-xs font-semibold text-foreground">通行密钥快速登录</p>
+            <p class="text-xs leading-relaxed text-muted-foreground">
+              {{
+                canPasskey
+                  ? '使用本机生物识别、设备 PIN 或手机通行密钥完成身份验证后将自动继续授权。'
+                  : '当前浏览器暂不支持通行密钥，请使用下方账号密码或手机扫码登录。'
+              }}
+            </p>
+          </div>
+          <Button
+            v-if="canPasskey"
+            type="button"
+            class="w-full"
+            :disabled="submitting"
+            @click="usePasskey(false)"
+          >
+            <Loader2 v-if="submitting" class="mr-2 h-4 w-4 animate-spin" />
+            <Fingerprint v-else class="mr-2 h-4 w-4" />
+            使用通行密钥登录
+          </Button>
+        </div>
+
         <!-- 校外通道说明 -->
         <div
           v-if="isExternalRegister"
@@ -586,12 +624,12 @@ async function usePasskey() {
         </Button>
 
         <Button
-          v-if="mode === 'login' && canPasskey"
+          v-if="mode === 'login' && canPasskey && !passkeyPreferred"
           type="button"
           variant="outline"
           class="w-full"
           :disabled="submitting"
-          @click="usePasskey"
+          @click="usePasskey(false)"
         >
           <Fingerprint class="mr-2 h-4 w-4" />
           用通行密钥登录

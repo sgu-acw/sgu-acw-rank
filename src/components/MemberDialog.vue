@@ -11,9 +11,8 @@
 import { onMounted, onUnmounted } from 'vue'
 import { X } from 'lucide-vue-next'
 import MemberProfileBody from './MemberProfileBody.vue'
-import type { PracticeEntry } from '../lib/api'
 
-const props = defineProps<{ entry: PracticeEntry }>()
+const props = defineProps<{ userId: number }>()
 const emit = defineEmits<{ close: [] }>()
 
 function onKeydown(event: KeyboardEvent) {
@@ -71,7 +70,16 @@ onUnmounted(() => {
         <X class="h-4 w-4" />
       </button>
 
-      <MemberProfileBody :user-id="props.entry.user_id" :entry="props.entry" />
+      <MemberProfileBody :user-id="props.userId" />
+
+      <div class="mt-4 border-t border-border/50 pt-3 text-right">
+        <a
+          :href="`/member?id=${props.userId}`"
+          class="text-xs font-medium text-primary underline-offset-4 hover:underline"
+        >
+          打开完整资料页 →
+        </a>
+      </div>
       </div>
     </div>
   </div>

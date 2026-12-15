@@ -1,6 +1,24 @@
 {
   "records": [
     {
+      "source_key": "official:astar2026-pre1:940",
+      "event": {
+        "key": "astar2026-pre1",
+        "title": "2026年百度之星程序设计大赛第一场初赛",
+        "family": "astar",
+        "occurred_on": "2026-01-01",
+        "date_precision": "year",
+        "category": "省赛第一场"
+      },
+      "award": "铜奖",
+      "team": "",
+      "source_url": "https://base.cdn.bcebos.com/2026_astar_firt_huojiang.pdf",
+      "evidence": "第一场初赛晋级、获奖名单公示 PDF 第46页，第940行：小码_181978 陈俊东 韶关学院 铜奖 饶浩；比赛日期暂仅精确到年份（公示为2026-09-03）。身份与在校区间待核实。",
+      "recipients": [
+        "陈俊东"
+      ]
+    },
+    {
       "source_key": "official:astar2026-pre2:109",
       "event": {
         "key": "astar2026-pre2",

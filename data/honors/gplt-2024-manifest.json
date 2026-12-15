@@ -1,0 +1,144 @@
+{
+  "retrieved_on": "2026-11-06",
+  "school": "韶关学院",
+  "announcement": {
+    "page_url": "https://gplt.patest.cn/notification",
+    "api_url": "https://gplt.pintia.cn/api/cached/notifications",
+    "notification_id": "6630ace670f18d0035c8e3f0",
+    "title": "第九届“中国高校计算机大赛-团体程序设计天梯赛”获奖名单",
+    "published_at": "2024-04-30T00:00:00.000Z",
+    "contest": {
+      "_id": "655b27cd7edc350034730b18",
+      "contestId": 9,
+      "name": "GPLT-全国赛2024"
+    },
+    "href": "https://gpltprod.ptausercontent.com/GPLT11a8a1682be32764.zip"
+  },
+  "award_source": {
+    "url": "https://gpltprod.ptausercontent.com/GPLT11a8a1682be32764.zip",
+    "sha256": "e22098a88a41548e7b58acf81265545c241e4de44836bcbad59129d7a717161c",
+    "bytes": 1445110
+  },
+  "announcement_date": "2024-04-30",
+  "announcement_date_basis": "GPLT官方通知页及其公开API的2024-04-30条目",
+  "event_date": "2024-04-20",
+  "event_date_basis": "两份官方获奖PDF第1页首段",
+  "roster_sources": [
+    {
+      "url": "https://static.pintia.cn/assets/gplt/rank-page-archive-2024/team.html",
+      "sha256": "e0f4044f0161e2f27770f02dd62049834b2cf9c4d96ce8b2e57050463e6c8a0a"
+    },
+    {
+      "url": "https://static.pintia.cn/assets/gplt/rank-page-archive-2024/data.common.js",
+      "sha256": "deec9bb0580c617f15891bea8f645111b7a33bf9966055dc765f8bffc35c50dd"
+    },
+    {
+      "url": "https://static.pintia.cn/assets/gplt/rank-page-archive-2024/data.student.js",
+      "sha256": "7efade76a7ef26025dfe74ebef55f12cca54ed7e778cced1462ec714a15af183"
+    }
+  ],
+  "roster_boundary": "成绩档案仅用于核对姓名、学校及队伍；奖项仅取正式获奖PDF，不按成绩推奖。",
+  "pdfs": [
+    {
+      "filename": "第九届“中国高校计算机大赛-团体程序设计天梯赛”全国总决赛分省获奖名单.pdf",
+      "sha256": "225cb4acd3be82ed88a27e2ab08fee818b50dcd9db9b6b86996a06f9cd1793bb",
+      "pages": 39,
+      "school_rows": 3
+    },
+    {
+      "filename": "第九届“中国高校计算机大赛-团体程序设计天梯赛”全国总决赛获奖名单.pdf",
+      "sha256": "f827e6cbe21e490620ef9171ba9009baf8917eecbc958e754263ebcb142ad66d",
+      "pages": 112,
+      "school_rows": 1
+    }
+  ],
+  "school_award_rows": [
+    {
+      "pdf": "第九届“中国高校计算机大赛-团体程序设计天梯赛”全国总决赛分省获奖名单.pdf",
+      "page": 16,
+      "section": "分省团队奖",
+      "region": "广东省",
+      "award": "三等奖",
+      "line": "韶关学院 - 韶院攻城狮（华山论剑）"
+    },
+    {
+      "pdf": "第九届“中国高校计算机大赛-团体程序设计天梯赛”全国总决赛分省获奖名单.pdf",
+      "page": 16,
+      "section": "分省团队奖",
+      "region": "广东省",
+      "award": "三等奖",
+      "line": "韶关学院 - 虚拟程序萌战队（华山论剑）"
+    },
+    {
+      "pdf": "第九届“中国高校计算机大赛-团体程序设计天梯赛”全国总决赛分省获奖名单.pdf",
+      "page": 16,
+      "section": "分省团队奖",
+      "region": "广东省",
+      "award": "三等奖",
+      "line": "韶关学院 - 混分大队（华山论剑）"
+    },
+    {
+      "pdf": "第九届“中国高校计算机大赛-团体程序设计天梯赛”全国总决赛获奖名单.pdf",
+      "page": 110,
+      "section": "全国个人奖",
+      "region": "全国",
+      "award": "三等奖",
+      "line": "康丁魁，成绩：176，来自 韶关学院 - 韶院攻城狮"
+    }
+  ],
+  "teams": {
+    "韶院攻城狮": {
+      "id": "662284f71b765c48a86fa496",
+      "members": [
+        "康丁魁",
+        "林日清",
+        "周亚男",
+        "冯诺维",
+        "彭贞铭",
+        "陈兴翰",
+        "黄家宝",
+        "刘庭权",
+        "郑志伟",
+        "林佳壕"
+      ]
+    },
+    "虚拟程序萌战队": {
+      "id": "662284fb1b765c48a86fa563",
+      "members": [
+        "利俊勇",
+        "何韵怡",
+        "彭宇轩",
+        "李旭平",
+        "肖炳明",
+        "何滨",
+        "张皓然",
+        "谢伟力",
+        "赖吉勇",
+        "许申浩"
+      ]
+    },
+    "混分大队": {
+      "id": "662284fb1b765c48a86fa567",
+      "members": [
+        "龙家明",
+        "苏瑞华",
+        "来文升",
+        "林思琪",
+        "彭志洋",
+        "李东豪",
+        "刘威",
+        "罗孝杰",
+        "刘小松",
+        "戴楷润"
+      ]
+    }
+  },
+  "not_found_in_official_lists": [
+    "全国团队奖",
+    "全国高校奖",
+    "广东省高校奖"
+  ],
+  "record_count": 4,
+  "recipient_positions": 31,
+  "unique_names": 30
+}

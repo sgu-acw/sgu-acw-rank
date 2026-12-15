@@ -14,6 +14,7 @@ import { Button } from './ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
 import { Input } from './ui/input'
 import ActionNotice from './ui/ActionNotice.vue'
+import ContactSettingsCard from './ContactSettingsCard.vue'
 import HonorArchive from './HonorArchive.vue'
 import ProfileChangeCard from './ProfileChangeCard.vue'
 import PushSettings from './PushSettings.vue'
@@ -287,6 +288,8 @@ function go(path: string) {
     </Card>
 
     <template v-if="isCampusMember">
+      <ContactSettingsCard :key="user.id" />
+
       <div class="surface-card p-4">
         <HonorArchive :user-id="user.id" />
       </div>
