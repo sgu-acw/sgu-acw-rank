@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
-import { Play, Square, Settings2, Maximize2, Minimize2, FileCode2, Download, Upload, Copy, RotateCcw, Terminal, FlaskConical, History, CheckCircle2, LoaderCircle, Send, ChevronDown, ChevronUp } from 'lucide-vue-next'
+import { Play, Square, Settings2, Download, Upload, Copy, RotateCcw, LoaderCircle, Send } from 'lucide-vue-next'
 import { TabsRoot, TabsList, TabsTrigger, TabsContent } from 'radix-vue'
 import { environments, starter, loadLastEnv, saveLastEnv, type Environment, type JudgeResult, type Progress, type Problem } from '../../lib/learning/types'
 import { useLearningRuntime } from '../../lib/learning/runtime'
@@ -37,14 +37,14 @@ const tests = computed<WorkspaceCase[]>(() => [
   ...customCases.value.map((t, i) => ({ id: `c:${t.id}`, name: `自定义 ${i + 1}`, input: t.input, output: t.expected, sample: true, editable: true })),
 ])
 const runtime = useLearningRuntime({ environment, code: source })
-const { engine, ready, catalog, lspPhase, lspReason, completion, diagnostics } = runtime
+const { engine, ready, catalog, completion, diagnostics } = runtime
 const runtimePackage = computed(() => catalog.value?.runtimes.find(r => r.id === environments.find(e => e.id === environment.value)?.runtime))
 const busy = ref<'test' | 'submit' | 'tty' | null>(null), progress = ref<Progress | null>(null)
-const error = ref(''), notice = ref(''), saveState = ref('草稿已保存')
+const error = ref(''), notice = ref('')
 const caseResults = ref<Record<string, CaseResult>>({}), testCode = ref(''), testOptions = ref('')
 const submitted = ref<{ verdict: JudgeResult['verdict']; passed: number; total: number; diagnostic?: string } | null>(null), submittedCode = ref(''), submittedEnv = ref<Environment>('cpp')
-const dockTab = ref('tests'), dockCollapsed = ref(false), historyRevision = ref(0)
-const settingsOpen = ref(false), expanded = ref(false)
+const dockTab = ref('tests'), historyRevision = ref(0)
+const settingsOpen = ref(false)
 const timeMs = ref(10000), checker = ref<'tokens' | 'exact'>('tokens')
 const testConsole = ref<InstanceType<typeof TestConsole> | null>(null)
 const editor = ref<InstanceType<typeof CodeEditor> | null>(null)
@@ -71,27 +71,24 @@ const runDisabledReason = computed(() => busy.value ? '请等待当前运行结�
 const selectedLanguage = computed(() => environments.find(e => e.id === environment.value)!.label)
 const submissionStatus = computed(() => submitted.value ? verdictStatus(submitted.value.verdict) : null)
 const passed = computed(() => submitted.value?.passed || 0)
-const cursor = ref({ line: 1, column: 1 })
 
 function persist() {
   if (!initialized) return
-  try { localStorage.setItem(draftKey(environment.value), source.value); saveState.value = '草稿已保存' }
-  catch { saveState.value = '草稿保存失败'; notice.value = '浏览器无法保存草稿，请下载源码后再离开。' }
+  try { localStorage.setItem(draftKey(environment.value), source.value) }
+  catch { notice.value = '浏览器无法保存草稿，请下载源码后再离开。' }
 }
 function readDraft(env: Environment) {
   try { return localStorage.getItem(draftKey(env)) ?? starter[env] } catch { return starter[env] }
 }
 watch(source, () => {
   if (!initialized) return
-  saveState.value = '正在保存…'; clearTimeout(persistTimer); persistTimer = setTimeout(persist, 250)
+  clearTimeout(persistTimer); persistTimer = setTimeout(persist, 250)
 })
 watch(customCases, value => {
   if (initialized && !saveLocal(`learning:cases:${bucket}`, value)) notice.value = '测试数据保存失败，请复制保留。'
 }, { deep: true })
 watch(preferences, value => { if (initialized) saveLocal('learning:editor-preferences', value) }, { deep: true })
 watch([timeMs, checker], () => { if (initialized) saveLocal('learning:run-options', { timeMs: timeMs.value, checker: checker.value }) })
-watch(expanded, value => { document.body.style.overflow = value ? 'hidden' : oldOverflow })
-let oldOverflow = ''
 function changeEnvironment(event: Event) {
   if (busy.value) return
   persist(); clearTimeout(persistTimer)
@@ -118,7 +115,7 @@ function restorePending(skipId?: string): boolean {
   pendingRecord.value = pending; pendingSaved.value = true; synced.value = false
   submitted.value = { verdict: pending.record.verdict as JudgeResult['verdict'], passed: pending.passed, total: pending.total }
   submittedCode.value = pending.record.source; submittedEnv.value = pending.record.environment
-  dockTab.value = 'submission'; dockCollapsed.value = false
+  dockTab.value = 'submission'
   notice.value = '上次提交尚未同步，成功同步后才计入练习记录和集训成绩。'
   return true
 }
@@ -158,7 +155,7 @@ async function execute(mode: 'test' | 'submit', single?: WorkspaceCase) {
   const selected = single ? [single] : tests.value
   if (mode === 'test' && !selected.length) return
   if (mode === 'submit' && (!props.problem || !canSubmit.value || restorePending())) return
-  busy.value = mode; error.value = ''; notice.value = ''; dockCollapsed.value = false
+  busy.value = mode; error.value = ''; notice.value = ''
   dockTab.value = mode === 'submit' ? 'submission' : 'tests'
   controller = new AbortController(); persist()
   const owner = user.value ? { id: user.value.id, student_id: user.value.student_id } : null
@@ -227,7 +224,7 @@ function launchTerminal(onEvent: (e: TtyEvent) => void) {
 }
 function runActive() {
   if (!canRunActive.value) return
-  if (dockTab.value === 'tty') { if (!codeWithinLimit()) return; error.value = ''; busy.value = 'tty'; ttyStarted.value = true; ttyKey.value++; dockCollapsed.value = false }
+  if (dockTab.value === 'tty') { if (!codeWithinLimit()) return; error.value = ''; busy.value = 'tty'; ttyStarted.value = true; ttyKey.value++ }
   else void execute('test')
 }
 function closeTerminal() {
@@ -245,7 +242,6 @@ function shortcut(event: KeyboardEvent) {
     if (settingsOpen.value || document.querySelector('[role="dialog"]')) return
     if (event.shiftKey && props.problem) void execute('submit'); else runActive()
   }
-  if (event.key === 'Escape' && expanded.value && !document.querySelector('[role="dialog"]')) expanded.value = false
 }
 async function resetCode() {
   if (busy.value) return
@@ -277,7 +273,6 @@ function visibility() {
   else if (!busy.value) void runtime.refreshPackages().catch(() => undefined)
 }
 onMounted(() => {
-  oldOverflow = document.body.style.overflow
   const last = loadLastEnv(); if (last && allowed.value.some(e => e.id === last)) environment.value = last
   source.value = readDraft(environment.value); customCases.value = loadCases(bucket)
   try {
@@ -291,69 +286,72 @@ onMounted(() => {
   window.addEventListener('keydown', shortcut); document.addEventListener('visibilitychange', visibility)
 })
 onUnmounted(() => {
-  persist(); alive = false; clearTimeout(persistTimer); controller?.abort(); document.body.style.overflow = oldOverflow
+  persist(); alive = false; clearTimeout(persistTimer); controller?.abort()
   window.removeEventListener('beforeunload', beforeUnload)
   window.removeEventListener('keydown', shortcut); document.removeEventListener('visibilitychange', visibility)
 })
 </script>
 <template>
-  <section class="coding-workspace notranslate" :class="{ 'workspace-expanded': expanded }" translate="no" aria-label="编程工作区">
+  <section class="coding-workspace" translate="no" aria-label="编程工作区">
     <div class="workspace-toolbar">
-      <div class="flex min-w-0 items-center gap-2">
-        <FileCode2 class="h-4 w-4 shrink-0 text-sky-600 dark:text-sky-400" />
-        <span class="hidden font-mono text-xs sm:inline">{{ filenameOf(environment) }}</span>
-        <label class="sr-only" :for="`language-${bucket}`">编程语言</label>
-        <select :id="`language-${bucket}`" :value="environment" class="form-select workspace-language" :disabled="!!busy" @change="changeEnvironment"><option v-for="e in allowed" :key="e.id" :value="e.id">{{ e.label }}</option></select>
-      </div>
-      <div class="flex items-center gap-0.5">
+      <label class="sr-only" :for="`language-${bucket}`">编程语言</label>
+      <select :id="`language-${bucket}`" :value="environment" class="form-select workspace-language" :disabled="!!busy" @change="changeEnvironment">
+        <option v-for="e in allowed" :key="e.id" :value="e.id">{{ e.label }}</option>
+      </select>
+      <div class="ml-auto flex items-center gap-0.5">
         <ScreenshotButton :code="source" :environment="environment" />
         <IconButton label="编辑器设置与文件" @click="settingsOpen = true"><Settings2 class="h-4 w-4" /></IconButton>
-        <IconButton :label="expanded ? '退出专注模式' : '专注模式'" :aria-pressed="expanded" @click="expanded = !expanded"><Minimize2 v-if="expanded" class="h-4 w-4" /><Maximize2 v-else class="h-4 w-4" /></IconButton>
       </div>
     </div>
-    <div v-if="runtime.error.value" class="workspace-notice"><ActionNotice :message="runtime.error.value" variant="error" /><Button variant="outline" :disabled="!!busy" @click="runtime.connect">重新连接</Button></div>
+    <div v-if="runtime.error.value" class="workspace-notice">
+      <ActionNotice :message="runtime.error.value" variant="error" />
+      <Button variant="outline" :disabled="!!busy" @click="runtime.connect">重新连接</Button>
+    </div>
     <div v-else-if="!ready" class="workspace-runtime">
-      <LoaderCircle v-if="!catalog" class="h-4 w-4 shrink-0 animate-spin" /><Download v-else class="h-4 w-4 shrink-0" />
+      <LoaderCircle v-if="!catalog" class="h-4 w-4 shrink-0 animate-spin" />
+      <Download v-else class="h-4 w-4 shrink-0" />
       <span class="min-w-0 flex-1">{{ !catalog ? '正在连接运行环境…' : !runtimePackage?.available ? runtimePackage?.reason || '当前语言暂不可用' : `${selectedLanguage} 语言包尚未安装，代码仍可编辑。` }}</span>
       <a v-if="catalog && runtimePackage?.available" href="/learn/runtimes" class="min-h-11 shrink-0 content-center font-medium underline underline-offset-4">安装语言包</a>
     </div>
     <div ref="editorHost" class="workspace-code" :style="{ height: `${editorHeight}px` }">
       <!-- 每种语言重建编辑状态，撤销不得恢复另一种语言的草稿。 -->
-      <CodeEditor :key="environment" ref="editor" v-model="source" :environment="environment" :completion="completion" :diagnostics="diagnostics" :font-size="preferences.fontSize" :tab-size="preferences.tabSize" :wrap="preferences.wrap" @cursor="cursor = $event" />
+      <CodeEditor :key="environment" ref="editor" v-model="source" :environment="environment" :completion="completion" :diagnostics="diagnostics" :font-size="preferences.fontSize" :tab-size="preferences.tabSize" :wrap="preferences.wrap" />
     </div>
-    <div class="workspace-status">
-      <span class="inline-flex items-center gap-1.5"><span class="h-1.5 w-1.5 rounded-full" :class="saveState === '草稿已保存' ? 'bg-emerald-500' : 'bg-amber-500'" />{{ saveState }}</span>
-      <span class="ml-auto hidden sm:inline">Ln {{ cursor.line }}, Col {{ cursor.column }}</span>
-      <button v-if="lspPhase === 'failed'" type="button" class="min-h-11 text-amber-600 underline dark:text-amber-400" :title="lspReason" @click="runtime.retryLsp">补全不可用 · 重试</button>
-      <span v-else>{{ lspPhase === 'starting' ? '补全启动中…' : lspPhase === 'ready' ? '智能补全已就绪' : '代码片段补全' }}</span>
+    <div role="separator" tabindex="0" aria-orientation="horizontal" aria-label="调整编辑器高度" aria-valuemin="220" aria-valuemax="800" :aria-valuenow="editorHeight" class="workspace-resize" @pointerdown="resize" @keydown="resizeKey" />
+    <div class="workspace-notice" v-if="error || notice">
+      <ActionNotice :message="error" variant="error" />
+      <ActionNotice :message="notice" variant="info" />
     </div>
-    <div role="separator" tabindex="0" aria-orientation="horizontal" aria-label="调整编辑器高度" aria-valuemin="220" aria-valuemax="800" :aria-valuenow="editorHeight" class="workspace-resize" @pointerdown="resize" @keydown="resizeKey"><span /></div>
-    <div class="workspace-notice" v-if="error || notice"><ActionNotice :message="error" variant="error" /><ActionNotice :message="notice" variant="info" /></div>
-    <TabsRoot v-model="dockTab" class="min-w-0" activation-mode="automatic" @update:model-value="dockCollapsed = false">
+    <TabsRoot v-model="dockTab" class="min-w-0" activation-mode="automatic">
       <div class="workspace-dockbar">
-        <TabsList class="workspace-tabs" aria-label="运行与历史">
-          <TabsTrigger value="tests" class="workspace-tab"><FlaskConical class="h-4 w-4" /><span>测试</span><span class="tab-count">{{ tests.length }}</span></TabsTrigger>
-          <TabsTrigger value="tty" class="workspace-tab"><Terminal class="h-4 w-4" /><span>终端</span></TabsTrigger>
-          <TabsTrigger value="history" class="workspace-tab" aria-label="代码快照"><History class="h-4 w-4" /><span>历史</span></TabsTrigger>
-          <TabsTrigger v-if="submitted || busy === 'submit'" value="submission" class="workspace-tab"><CheckCircle2 class="h-4 w-4" /><span>提交结果</span></TabsTrigger>
+        <TabsList class="segment-tabs" aria-label="运行与历史">
+          <TabsTrigger value="tests" class="segment-tab">测试 <span class="tab-count">{{ tests.length }}</span></TabsTrigger>
+          <TabsTrigger value="tty" class="segment-tab">终端</TabsTrigger>
+          <TabsTrigger value="history" class="segment-tab">历史</TabsTrigger>
+          <TabsTrigger v-if="submitted || busy === 'submit'" value="submission" class="segment-tab">提交结果</TabsTrigger>
         </TabsList>
-        <IconButton :label="dockCollapsed ? '展开测试台' : '收起测试台'" :aria-expanded="!dockCollapsed" @click="dockCollapsed = !dockCollapsed"><ChevronDown v-if="dockCollapsed" class="h-4 w-4" /><ChevronUp v-else class="h-4 w-4" /></IconButton>
       </div>
-      <div v-show="!dockCollapsed" class="workspace-dock-content">
+      <div class="workspace-dock-content">
         <TabsContent value="tests" class="outline-none" force-mount :hidden="dockTab !== 'tests'">
           <TestConsole ref="testConsole" v-model="customCases" :samples="samples" :results="caseResults" :busy="!!busy" :runnable="ready" :stale="stale" @run="execute('test', $event)" />
           <p v-if="problem?.content.checker === 'spj'" class="px-4 pb-3 text-xs text-muted-foreground">题目样例使用 Special Judge；自定义样例按期望输出比较，留空则只运行。</p>
         </TabsContent>
         <TabsContent value="tty" class="outline-none" force-mount :hidden="dockTab !== 'tty'">
           <TerminalPane v-if="ttyStarted" :key="ttyKey" ref="terminal" :launch="launchTerminal" @close="closeTerminal" />
-          <div v-else class="flex flex-col items-center gap-3 px-5 py-9 text-center"><Terminal class="h-7 w-7 text-muted-foreground/60" stroke-width="1.5" /><p class="text-sm font-medium">交互终端</p><p class="max-w-md text-xs leading-6 text-muted-foreground">{{ ttyReason || '点击运行后，程序输出会实时显示。输入数据并按 Enter 发送，Ctrl+D 结束输入，Ctrl+C 停止程序。' }}</p></div>
+          <div v-else class="flex flex-col items-center gap-2 px-5 py-8 text-center">
+            <p class="text-sm font-medium">交互终端</p>
+            <p class="max-w-md text-xs leading-6 text-muted-foreground">{{ ttyReason || '点击运行后，程序输出会实时显示。输入数据并按 Enter 发送，Ctrl+D 结束输入，Ctrl+C 停止程序。' }}</p>
+          </div>
         </TabsContent>
         <TabsContent value="history" class="outline-none"><SnapshotPane :bucket="bucket" :environment="environment" :current="source" :disabled="!!busy" :revision="historyRevision" @restore="restoreSource" /></TabsContent>
         <TabsContent v-if="submitted || busy === 'submit'" value="submission" class="outline-none">
-          <section class="space-y-3 p-5" aria-label="提交结果" aria-live="polite">
-            <div v-if="busy === 'submit'" class="flex items-center gap-2 py-4 text-sm text-muted-foreground"><LoaderCircle class="h-4 w-4 animate-spin" />正在评测…</div>
+          <section class="space-y-2 p-4" aria-label="提交结果" aria-live="polite">
+            <div v-if="busy === 'submit'" class="flex items-center gap-2 py-2 text-sm text-muted-foreground"><LoaderCircle class="h-4 w-4 animate-spin" />正在评测…</div>
             <template v-else-if="submitted && submissionStatus">
-              <div class="flex flex-wrap items-center gap-3"><CheckCircle2 v-if="submitted.verdict === 'AC'" class="h-6 w-6 text-emerald-500" /><p class="text-lg font-semibold" :class="submissionStatus.cls">{{ submissionStatus.text }}</p><span class="text-xs text-muted-foreground">{{ passed }} / {{ submitted.total }} 测试点通过</span></div>
+              <p class="text-sm font-semibold" :class="submissionStatus.cls">
+                {{ submissionStatus.text }}
+                <span class="ml-1 font-normal text-muted-foreground">{{ passed }} / {{ submitted.total }} 测试点通过</span>
+              </p>
               <p v-if="source !== submittedCode || environment !== submittedEnv" class="text-xs text-amber-600 dark:text-amber-400">代码或语言已修改，此结果对应上次提交。</p>
               <pre v-if="submitted.verdict === 'CE'" class="test-data text-destructive">{{ submitted.diagnostic || '请检查编译诊断。' }}</pre>
               <p class="text-xs text-muted-foreground">{{ synced ? '本次提交已同步到练习记录。' : !user ? '登录后重新提交，可保存练习记录。' : pendingRecord ? '本次提交尚未同步，暂未计入练习记录和集训成绩。' : '' }}</p>
@@ -368,7 +366,7 @@ onUnmounted(() => {
       <p v-if="progress" class="min-w-0 flex-1 text-xs text-muted-foreground" role="status">{{ progress.phase }}<span v-if="progress.points"> · {{ progress.point || 0 }} / {{ progress.points }}</span></p>
       <span v-else class="hidden min-w-0 flex-1 text-xs text-muted-foreground sm:block">{{ dockTab === 'tty' ? '交互输入 · 实时输出' : problem ? `每点 ${problem.content.time_ms} ms` : `${timeMs / 1000}s 时限 · ${checker === 'tokens' ? '忽略空白比较' : '逐字比较'}` }}</span>
       <Button v-if="busy" variant="outline" class="ml-auto" @click="stop"><Square class="mr-2 h-3.5 w-3.5" />停止</Button>
-      <Button v-else variant="outline" :disabled="!canRunActive" :title="runDisabledReason || 'Ctrl / ⌘ + Enter'" class="ml-auto" @click="runActive"><Play class="mr-2 h-3.5 w-3.5" />{{ dockTab === 'tty' ? '运行终端' : '运行测试' }}<kbd aria-hidden="true" class="ml-3 hidden text-[10px] opacity-50 lg:inline">⌘ ↵</kbd></Button>
+      <Button v-else variant="outline" :disabled="!canRunActive" :title="runDisabledReason || 'Ctrl / ⌘ + Enter'" class="ml-auto" @click="runActive"><Play class="mr-2 h-3.5 w-3.5" />{{ dockTab === 'tty' ? '运行终端' : '运行测试' }}</Button>
       <Button v-if="problem" :disabled="!canSubmit" :title="pendingRecord ? '请先同步上次提交记录' : 'Ctrl / ⌘ + Shift + Enter'" @click="execute('submit')"><Send class="mr-2 h-3.5 w-3.5" />提交代码</Button>
     </div>
     <WorkspaceDialog v-model:open="settingsOpen" title="编辑器设置与文件" description="设置自动保存在此浏览器，对云端 IDE 和做题页同时生效。">

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
-import { ArrowLeft, Columns2, Rows2, ChevronLeft, ChevronRight, BookOpen, Code2, History, Copy, Check, Loader2 } from 'lucide-vue-next'
+import { ArrowLeft, Columns2, Rows2, ChevronLeft, ChevronRight, BookOpen, Code2, Copy, Check, Loader2 } from 'lucide-vue-next'
 import { learningApi, type LearningRunDetail, type LearningRunSummary } from '../../lib/learning/api'
 import { environments, verdictLabels, type Problem, type ProblemSummary } from '../../lib/learning/types'
 import { dragHorizontal, loadSplit, saveSplit } from '../../lib/learning/resize'
@@ -117,49 +117,69 @@ onMounted(() => {
 onUnmounted(() => { serial++ })
 </script>
 <template>
-  <div class="learning-page">
+  <div class="space-y-4">
     <div class="flex min-w-0 flex-wrap items-center justify-between gap-2">
       <a :href="back.href" class="learning-text-link"><ArrowLeft class="h-4 w-4" />{{ back.label }}</a>
-      <div v-if="problem && !backFrom" class="flex items-center gap-1 text-xs text-muted-foreground"><a v-if="previous" :href="problemHref(previous.id)" class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md hover:bg-muted" :aria-label="`上一题：${previous.title}`"><ChevronLeft class="h-4 w-4" /></a><span v-if="rows.length">{{ position + 1 }} / {{ rows.length }}</span><a v-if="next" :href="problemHref(next.id)" class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md hover:bg-muted" :aria-label="`下一题：${next.title}`"><ChevronRight class="h-4 w-4" /></a></div>
+      <div v-if="problem && !backFrom" class="flex items-center gap-1 text-xs text-muted-foreground">
+        <a v-if="previous" :href="problemHref(previous.id)" class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md hover:bg-muted" :aria-label="`上一题：${previous.title}`"><ChevronLeft class="h-4 w-4" /></a>
+        <span v-if="rows.length" class="tabular-nums">{{ position + 1 }} / {{ rows.length }}</span>
+        <a v-if="next" :href="problemHref(next.id)" class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md hover:bg-muted" :aria-label="`下一题：${next.title}`"><ChevronRight class="h-4 w-4" /></a>
+      </div>
     </div>
     <ActionNotice :message="error" variant="error" />
-    <div v-if="!problem && loading" class="space-y-5 py-4" role="status" aria-label="正在加载题目"><div class="h-7 w-48 animate-pulse rounded bg-muted" /><div class="grid gap-4 lg:grid-cols-2"><div v-for="n in 2" :key="n" class="h-[480px] animate-pulse rounded-xl bg-muted/50" /></div></div>
+    <div v-if="!problem && loading" class="space-y-4 py-2" role="status" aria-label="正在加载题目">
+      <div class="h-7 w-48 animate-pulse rounded bg-muted" />
+      <div class="h-72 animate-pulse rounded-xl bg-muted/50" />
+    </div>
     <Button v-if="error && !problem" variant="outline" :disabled="loading" @click="load">重新加载题目</Button>
     <template v-if="problem">
-      <header class="learning-page-heading !mt-2 !mb-5"><div class="min-w-0"><p class="mb-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground"><span class="font-mono">#{{ problem.id.toString().padStart(3, '0') }}</span><span>·</span><span>{{ problem.content.chapter }}</span><span class="learning-difficulty" :data-level="problem.content.difficulty">{{ problem.content.difficulty }}</span></p><h1 class="break-words text-2xl font-semibold tracking-tight">{{ problem.content.title }}</h1></div><div class="hidden lg:block"><IconButton :label="split ? '切换到单列布局' : '切换到双栏布局'" :aria-pressed="split" @click="toggleSplit"><Rows2 v-if="split" class="h-4 w-4" /><Columns2 v-else class="h-4 w-4" /></IconButton></div></header>
-      <div class="problem-mobile-tabs" role="group" aria-label="做题面板"><button type="button" :aria-pressed="mobilePanel === 'statement'" @click="mobilePanel = 'statement'"><BookOpen class="h-4 w-4" />题目</button><button type="button" :aria-pressed="mobilePanel === 'editor'" @click="mobilePanel = 'editor'"><Code2 class="h-4 w-4" />代码与测试</button></div>
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="min-w-0">
+          <h1 class="page-title break-words">{{ problem.content.title }}</h1>
+          <p class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
+            <span class="font-mono">#{{ problem.id.toString().padStart(3, '0') }}</span>
+            <span>{{ problem.content.chapter }}</span>
+            <span class="learning-difficulty" :data-level="problem.content.difficulty">{{ problem.content.difficulty }}</span>
+          </p>
+        </div>
+        <IconButton :label="split ? '切换到单列布局' : '切换到双栏布局'" :aria-pressed="split" class="hidden lg:inline-flex" @click="toggleSplit">
+          <Rows2 v-if="split" class="h-4 w-4" /><Columns2 v-else class="h-4 w-4" />
+        </IconButton>
+      </div>
+      <div class="segment-tabs flex w-full lg:hidden" role="group" aria-label="做题面板">
+        <button type="button" class="segment-tab flex flex-1 items-center justify-center gap-1.5 py-2" :aria-selected="mobilePanel === 'statement'" @click="mobilePanel = 'statement'"><BookOpen class="h-3.5 w-3.5" />题目</button>
+        <button type="button" class="segment-tab flex flex-1 items-center justify-center gap-1.5 py-2" :aria-selected="mobilePanel === 'editor'" @click="mobilePanel = 'editor'"><Code2 class="h-3.5 w-3.5" />代码与测试</button>
+      </div>
       <div class="problem-panels" :class="{ 'is-split': split }" :style="splitStyle">
         <section class="statement-panel" :class="{ 'mobile-panel-hidden': mobilePanel !== 'statement' }">
-          <div class="panel-heading flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1 border-b border-border/60 px-3 py-2">
             <div class="flex items-center gap-1" role="tablist" aria-label="题目面板标签">
               <button
                 type="button"
                 role="tab"
                 :aria-selected="statementTab === 'statement'"
-                class="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium transition-colors"
-                :class="statementTab === 'statement' ? 'bg-accent text-accent-foreground' : 'text-muted-foreground hover:text-foreground'"
+                class="rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors"
+                :class="statementTab === 'statement' ? 'bg-accent text-foreground' : 'text-muted-foreground hover:text-foreground'"
                 @click="statementTab = 'statement'"
               >
-                <BookOpen class="h-3.5 w-3.5" />
-                题目详情
+                题目
               </button>
               <button
                 v-if="user"
                 type="button"
                 role="tab"
                 :aria-selected="statementTab === 'runs'"
-                class="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium transition-colors"
-                :class="statementTab === 'runs' ? 'bg-accent text-accent-foreground' : 'text-muted-foreground hover:text-foreground'"
+                class="rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors"
+                :class="statementTab === 'runs' ? 'bg-accent text-foreground' : 'text-muted-foreground hover:text-foreground'"
                 @click="openRunsTab"
               >
-                <History class="h-3.5 w-3.5" />
                 提交记录
               </button>
             </div>
             <button
               v-if="statementTab === 'runs' && user"
               type="button"
-              class="text-xs text-muted-foreground hover:text-foreground"
+              class="ml-auto text-xs text-muted-foreground hover:text-foreground"
               :disabled="runsLoading"
               @click="loadRuns"
             >
@@ -173,7 +193,7 @@ onUnmounted(() => { serial++ })
               <Loader2 class="h-3.5 w-3.5 animate-spin" />正在加载提交记录…
             </p>
             <p v-else-if="!runs.length" class="py-8 text-center text-xs text-muted-foreground">
-              这道题还没有提交记录，在右侧点击「提交」后会保存在这里。
+              这道题还没有提交记录，在右侧点击「提交代码」后会保存在这里。
             </p>
             <div v-else class="space-y-2">
               <div v-for="run in runs" :key="run.id" class="overflow-hidden rounded-lg border border-border/60">
@@ -184,18 +204,11 @@ onUnmounted(() => { serial++ })
                 >
                   <div class="min-w-0 flex-1">
                     <div class="flex flex-wrap items-center gap-2">
-                      <span
-                        class="font-mono text-xs font-semibold"
-                        :class="run.verdict === 'AC' ? 'text-emerald-600 dark:text-emerald-400' : 'text-destructive'"
-                      >
+                      <span class="font-mono text-xs font-semibold" :class="run.verdict === 'AC' ? 'text-emerald-600 dark:text-emerald-400' : 'text-destructive'">
                         {{ verdictLabels[run.verdict as keyof typeof verdictLabels] ?? run.verdict }}
                       </span>
-                      <span class="font-mono text-xs text-muted-foreground">
-                        {{ run.passed }}/{{ run.total }}
-                      </span>
-                      <span class="rounded bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground">
-                        {{ envLabel(run.environment) }}
-                      </span>
+                      <span class="font-mono text-xs text-muted-foreground">{{ run.passed }}/{{ run.total }}</span>
+                      <span class="text-[11px] text-muted-foreground">{{ envLabel(run.environment) }}</span>
                     </div>
                     <p class="mt-0.5 text-[11px] text-muted-foreground">
                       {{ fmtRunTime(run.created_at) }}
