@@ -114,8 +114,11 @@ export function lspExtension(client: () => { engine: LearningEngine; service: Ls
   const extension = linter(async view => {
     const active = client()
     if (!active) return []
+    const code = view.state.doc.toString()
     try {
-      const list = await active.engine.lspDiagnostics(active.service) as LspDiagnostic[]
+      const list = await active.engine.lspDiagnostics(active.service, code) as LspDiagnostic[]
+      // 等结果期间文档又变了：这批诊断对应旧内容，坐标套到新文本上会错位。
+      if (view.state.doc.toString() !== code) return []
       return list.map((d): Diagnostic => ({
         from: offsetOf(view, d.range.start),
         to: offsetOf(view, d.range.end),

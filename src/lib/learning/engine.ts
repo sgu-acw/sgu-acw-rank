@@ -106,7 +106,7 @@ export class LearningEngine {
   lspComplete(service: LspId, code: string, line: number, character: number) {
     return this.call<unknown[]>('lspComplete', { service, code, line, character })
   }
-  lspDiagnostics(service: LspId) { return this.call<unknown[]>('lspDiagnostics', { service }) }
+  lspDiagnostics(service: LspId, code: string) { return this.call<unknown[]>('lspDiagnostics', { service, code }) }
   /**
    * 开一个交互终端会话。返回的对象可以 send 一行输入、发 EOF、或直接 close 杀掉。
    * 会话生命周期跟着 'tty' 调用走：程序退出或会话被掐掉时 done 落定。

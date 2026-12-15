@@ -2,6 +2,7 @@ import type { Execution, JudgeRequest, JudgeResult, LspId, Manifest, PackageStat
 import { checkPoint } from './checker'
 import { policy } from './policy'
 import { pyrightInitializationOptions } from './pyright'
+import { DiagnosticGate } from './diagnostics-gate'
 import { packageDownloadUrl } from './package-download'
 
 // 父域白名单在构建期写死，不从 URL 读——查询参数任何人都能改，
@@ -80,9 +81,8 @@ interface LspSession {
   worker: Worker
   pending: Map<number, { resolve: (v: unknown) => void; reject: (e: Error) => void; timer: ReturnType<typeof setTimeout> }>
   nextId: number
-  version: number
-  diagnostics: LspDiagnostic[]
-  waiters: Array<() => void>
+  /** 诊断按文档版本收口，旧版本的分析结果不能画到新文本上。 */
+  gate: DiagnosticGate<LspDiagnostic>
   file: string
 }
 interface LspDiagnostic { range: { start: { line: number; character: number }; end: { line: number; character: number } }; message: string; severity?: number }
@@ -102,7 +102,7 @@ async function lspAssetUrl(id: LspId, suffix: string): Promise<string | null> {
 async function lspStart(id: LspId, environment: string, code: string): Promise<void> {
   await lspStop(id)
   const uri = lspUri(environment)
-  const session: LspSession = { worker: null as unknown as Worker, pending: new Map(), nextId: 1, version: 1, diagnostics: [], waiters: [], file: uri }
+  const session: LspSession = { worker: null as unknown as Worker, pending: new Map(), nextId: 1, gate: new DiagnosticGate<LspDiagnostic>(), file: uri }
   const receive = (message: Record<string, unknown>) => {
     if (!message) return
     if (message.method && message.id !== undefined) {
@@ -116,10 +116,12 @@ async function lspStart(id: LspId, environment: string, code: string): Promise<v
       return
     }
     if (message.method === 'textDocument/publishDiagnostics') {
-      const params = message.params as { uri?: string; diagnostics?: LspDiagnostic[] } | undefined
+      const params = message.params as { uri?: string; version?: number; diagnostics?: LspDiagnostic[] } | undefined
       if (params?.uri === uri) {
-        session.diagnostics = params.diagnostics ?? []
-        for (const wake of session.waiters.splice(0)) wake()
+        session.gate.publish(
+          typeof params.version === 'number' ? params.version : null,
+          params.diagnostics ?? [],
+        )
       }
       return
     }
@@ -186,7 +188,12 @@ async function lspStart(id: LspId, environment: string, code: string): Promise<v
   }, 120000)
   session.worker.postMessage({ jsonrpc: '2.0', method: 'initialized', params: {} })
   session.worker.postMessage({ jsonrpc: '2.0', method: 'textDocument/didOpen', params: {
-    textDocument: { uri, languageId: id === 'pyright' ? 'python' : environment === 'c' ? 'c' : 'cpp', version: 1, text: code },
+    textDocument: {
+      uri,
+      languageId: id === 'pyright' ? 'python' : environment === 'c' ? 'c' : 'cpp',
+      version: session.gate.nextVersion(),
+      text: code,
+    },
   } })
 }
 
@@ -204,9 +211,9 @@ function lspStop(id: LspId): void {
 async function lspComplete(id: LspId, code: string, line: number, character: number) {
   const session = lspSessions.get(id)
   if (!session) throw new Error('语言服务未启动')
-  session.version += 1
+  const version = session.gate.nextVersion()
   session.worker.postMessage({ jsonrpc: '2.0', method: 'textDocument/didChange', params: {
-    textDocument: { uri: session.file, version: session.version }, contentChanges: [{ text: code }],
+    textDocument: { uri: session.file, version }, contentChanges: [{ text: code }],
   } })
   const result = await new Promise<unknown>((resolve, reject) => {
     const n = session.nextId++
@@ -220,14 +227,16 @@ async function lspComplete(id: LspId, code: string, line: number, character: num
   return Array.isArray(result) ? result : result.items ?? []
 }
 
-async function lspDiagnostics(id: LspId): Promise<LspDiagnostic[]> {
+async function lspDiagnostics(id: LspId, code: string): Promise<LspDiagnostic[]> {
   const session = lspSessions.get(id)
   if (!session) throw new Error('语言服务未启动')
-  await new Promise<void>(resolve => {
-    const timer = setTimeout(resolve, 5000)
-    session.waiters.push(() => { clearTimeout(timer); resolve() })
-  })
-  return session.diagnostics
+  if (typeof code !== 'string') throw new Error('缺少代码内容')
+  const version = session.gate.nextVersion()
+  session.worker.postMessage({ jsonrpc: '2.0', method: 'textDocument/didChange', params: {
+    textDocument: { uri: session.file, version }, contentChanges: [{ text: code }],
+  } })
+  // 等这份代码分析完；超时返回空列表，绝不把旧版本的诊断套到新文本上。
+  return await session.gate.waitFor(version, 5000)
 }
 
 async function locked<T>(id: RuntimeId, signal: AbortSignal, action: () => Promise<T>, mode: 'shared' | 'exclusive' = 'exclusive'): Promise<T> {
@@ -600,7 +609,7 @@ window.addEventListener('message', event => {
       case 'lspStart': return lspStart(payload?.service, payload?.environment, payload?.code)
       case 'lspStop': return lspStop(payload?.service)
       case 'lspComplete': return lspComplete(payload?.service, payload?.code, payload?.line, payload?.character)
-      case 'lspDiagnostics': return lspDiagnostics(payload?.service)
+      case 'lspDiagnostics': return lspDiagnostics(payload?.service, payload?.code)
       case 'tty': return ttyOpen(payload, controller.signal, e => send({ tty: e }))
       case 'ttyInput': ttyInput(String(payload?.data ?? '')); return true
       case 'ttyEof': ttyEof(); return true
