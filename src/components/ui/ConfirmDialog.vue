@@ -12,7 +12,7 @@ onUnmounted(() => { document.removeEventListener('astro:before-swap', cancel); c
   <DialogRoot :open="!!confirmation" @update:open="value => { if (!value) cancel() }">
     <DialogPortal>
       <DialogOverlay class="fixed inset-0 z-[100] bg-black/40" />
-      <DialogContent class="fixed left-1/2 top-1/2 z-[101] max-h-[85dvh] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-xl border border-border bg-popover p-6 shadow-xl">
+      <DialogContent class="fixed left-1/2 top-1/2 z-[101] max-h-[85dvh] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-lg border border-border/60 bg-popover p-5 shadow-lg">
         <DialogTitle class="text-base font-semibold">{{ confirmation?.title }}</DialogTitle>
         <DialogDescription class="mt-3 whitespace-pre-wrap break-words text-sm leading-relaxed text-muted-foreground">{{ confirmation?.message }}</DialogDescription>
         <div class="mt-6 flex justify-end gap-2">

@@ -6,7 +6,6 @@
  * 避免对未登录或校外访客发出 401/403 请求。
  */
 import { onMounted, ref } from 'vue'
-import { Loader2 } from 'lucide-vue-next'
 import AccessGate from './AccessGate.vue'
 import MemberProfileBody from './MemberProfileBody.vue'
 import { useAuth } from '../lib/auth'
@@ -24,10 +23,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div v-if="!mounted || !ready" class="flex items-center justify-center gap-2 py-12 text-sm text-muted-foreground">
-    <Loader2 class="h-4 w-4 animate-spin" />
-    正在读取…
-  </div>
+  <p v-if="!mounted || !ready" class="py-12 text-sm text-muted-foreground">正在读取…</p>
 
   <AccessGate
     v-else-if="!isCampusMember"

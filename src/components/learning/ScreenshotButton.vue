@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onUnmounted, ref } from 'vue'
-import { Camera, Download, ClipboardCopy } from 'lucide-vue-next'
+import { Camera } from 'lucide-vue-next'
 import { renderCodePng, canvasToBlob } from '../../lib/learning/screenshot'
 import type { Environment } from '../../lib/learning/types'
 import Button from '../ui/button/Button.vue'
@@ -35,7 +35,7 @@ onUnmounted(() => { if (url.value) URL.revokeObjectURL(url.value) })
   <IconButton :disabled="disabled || busy" label="代码截图" @click="generate"><Camera class="h-4 w-4" /></IconButton>
   <WorkspaceDialog v-model:open="open" title="代码截图" description="">
     <ActionNotice :message="notice" variant="success" /><ActionNotice :message="error" variant="error" />
-    <div class="max-h-[50dvh] overflow-auto"><img v-if="url" :src="url" alt="代码截图" class="mx-auto h-auto max-w-full rounded-lg" /></div>
-    <div class="mt-4 flex flex-wrap gap-2"><Button :disabled="!url" @click="download"><Download class="mr-2 h-4 w-4" />下载 PNG</Button><Button variant="outline" :disabled="!blob || copying" @click="copy"><ClipboardCopy class="mr-2 h-4 w-4" />{{ copying ? '复制中…' : '复制图片' }}</Button></div>
+    <div class="max-h-[50dvh] overflow-auto"><img v-if="url" :src="url" alt="代码截图" class="mx-auto h-auto max-w-full rounded-md" /></div>
+    <div class="mt-4 flex flex-wrap gap-2"><Button :disabled="!url" @click="download">下载 PNG</Button><Button variant="outline" :disabled="!blob || copying" @click="copy">{{ copying ? '复制中…' : '复制图片' }}</Button></div>
   </WorkspaceDialog>
 </template>

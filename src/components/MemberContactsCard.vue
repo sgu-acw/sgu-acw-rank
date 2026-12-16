@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { Copy, ExternalLink, Mail } from 'lucide-vue-next'
 import { Button } from './ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
 import ActionNotice from './ui/ActionNotice.vue'
 import type { MemberContacts } from '../lib/api'
 
@@ -29,52 +27,46 @@ async function copy(value: string, label: string) {
 </script>
 
 <template>
-  <Card>
-    <CardHeader class="pb-3">
-      <CardTitle class="text-sm font-medium">联系方式</CardTitle>
-    </CardHeader>
-    <CardContent class="min-w-0 space-y-3">
-      <ul class="divide-y divide-border/50">
-        <li v-if="qqUrl" class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pb-3 last:pb-0">
-          <div class="min-w-0">
-            <p class="text-sm font-medium">QQ</p>
-            <p v-if="contacts.qq" class="mt-0.5 break-all font-mono text-sm text-muted-foreground">{{ contacts.qq }}</p>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <Button v-if="contacts.qq" variant="ghost" class="gap-1.5 px-2" @click="copy(contacts.qq, 'QQ 号')">
-              <Copy class="h-4 w-4" aria-hidden="true" /> 复制 QQ 号
-            </Button>
-            <a
-              :href="qqUrl" target="_blank" rel="noopener noreferrer"
-              class="inline-flex min-h-11 items-center gap-1.5 rounded-md px-2 text-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              {{ contacts.qq_link ? '加 QQ 好友' : 'QQ 会话' }} <ExternalLink class="h-4 w-4" aria-hidden="true" />
-            </a>
-          </div>
-        </li>
-        <li v-if="contacts.wechat" class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 py-3 first:pt-0 last:pb-0">
-          <div class="min-w-0">
-            <p class="text-sm font-medium">微信</p>
-            <p class="mt-0.5 break-all font-mono text-sm text-muted-foreground">{{ contacts.wechat }}</p>
-          </div>
-          <Button variant="ghost" class="gap-1.5 px-2" @click="copy(contacts.wechat, '微信号')">
-            <Copy class="h-4 w-4" aria-hidden="true" /> 复制微信号
-          </Button>
-        </li>
-        <li v-if="contacts.email" class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pt-3 first:pt-0">
-          <div class="min-w-0">
-            <p class="text-sm font-medium">邮箱</p>
-            <p class="mt-0.5 break-all text-sm text-muted-foreground">{{ contacts.email }}</p>
-          </div>
+  <section class="space-y-1.5">
+    <h2 class="section-title">联系方式</h2>
+    <div class="surface-card list-divided overflow-hidden">
+      <div v-if="qqUrl" class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 px-4 py-2.5">
+        <div class="min-w-0">
+          <span class="text-sm">QQ</span>
+          <span v-if="contacts.qq" class="ml-2 break-all font-mono text-sm text-muted-foreground">{{ contacts.qq }}</span>
+        </div>
+        <div class="flex shrink-0 items-center gap-1">
+          <Button v-if="contacts.qq" variant="ghost" size="sm" @click="copy(contacts.qq, 'QQ 号')">复制</Button>
           <a
-            :href="`mailto:${contacts.email}`"
-            class="inline-flex min-h-11 items-center gap-1.5 rounded-md px-2 text-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            :href="qqUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-11 items-center px-2 text-sm text-primary hover:underline"
           >
-            <Mail class="h-4 w-4" aria-hidden="true" /> 写邮件
+            {{ contacts.qq_link ? '加 QQ 好友' : 'QQ 会话' }}
           </a>
-        </li>
-      </ul>
-      <ActionNotice :message="feedback" :variant="copyFailed ? 'error' : 'success'" />
-    </CardContent>
-  </Card>
+        </div>
+      </div>
+      <div v-if="contacts.wechat" class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 px-4 py-2.5">
+        <div class="min-w-0">
+          <span class="text-sm">微信</span>
+          <span class="ml-2 break-all font-mono text-sm text-muted-foreground">{{ contacts.wechat }}</span>
+        </div>
+        <Button variant="ghost" size="sm" class="shrink-0" @click="copy(contacts.wechat, '微信号')">复制</Button>
+      </div>
+      <div v-if="contacts.email" class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 px-4 py-2.5">
+        <div class="min-w-0">
+          <span class="text-sm">邮箱</span>
+          <span class="ml-2 break-all text-sm text-muted-foreground">{{ contacts.email }}</span>
+        </div>
+        <a
+          :href="`mailto:${contacts.email}`"
+          class="inline-flex min-h-11 shrink-0 items-center px-2 text-sm text-primary hover:underline"
+        >
+          写邮件
+        </a>
+      </div>
+    </div>
+    <ActionNotice :message="feedback" :variant="copyFailed ? 'error' : 'success'" />
+  </section>
 </template>

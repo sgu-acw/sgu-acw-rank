@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { ArrowLeft, Compass, Home } from 'lucide-vue-next';
 ---
 
 <BaseLayout title="算法竞赛工作坊 - 页面不存在">
@@ -22,23 +21,20 @@ import { ArrowLeft, Compass, Home } from 'lucide-vue-next';
       -->
       <button
         id="go-back"
-        class="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 active:scale-[0.97]"
+        class="inline-flex min-h-11 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
       >
-        <ArrowLeft class="h-4 w-4" />
         返回上一页
       </button>
       <a
         href="/"
-        class="inline-flex items-center gap-2 rounded-md border border-border/40 px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
+        class="inline-flex min-h-11 items-center rounded-md border border-input px-4 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
       >
-        <Home class="h-4 w-4" />
         回到首页
       </a>
       <a
         href="/nav"
-        class="inline-flex items-center gap-2 rounded-md border border-border/40 px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
+        class="inline-flex min-h-11 items-center rounded-md border border-input px-4 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
       >
-        <Compass class="h-4 w-4" />
         去看导航
       </a>
     </div>

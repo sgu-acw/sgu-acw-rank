@@ -2,14 +2,8 @@
 
 .learning-text-link { display: inline-flex; min-height: 44px; align-items: center; gap: .4rem; color: hsl(var(--muted-foreground)); font-size: .875rem; }
 .learning-text-link:hover { color: hsl(var(--foreground)); }
-.learning-tag { border-radius: 5px; background: hsl(var(--muted) / .6); padding: .2rem .45rem; font-size: 11px; color: hsl(var(--muted-foreground)); }
+.learning-tag { border-radius: 4px; background: hsl(var(--muted) / .6); padding: .2rem .45rem; font-size: 11px; color: hsl(var(--muted-foreground)); }
 .learning-difficulty { display: inline-flex; align-items: center; white-space: nowrap; font-size: 12px; font-weight: 500; color: hsl(var(--muted-foreground)); }
-.learning-difficulty[data-level="入门"] { color: #15803d; }
-.learning-difficulty[data-level="基础"] { color: #2563eb; }
-.learning-difficulty[data-level="进阶"] { color: #b45309; }
-.dark .learning-difficulty[data-level="入门"] { color: #86dba8; }
-.dark .learning-difficulty[data-level="基础"] { color: #93baff; }
-.dark .learning-difficulty[data-level="进阶"] { color: #f0bd6a; }
 
 /* 题库列表 */
 .library-layout { display: grid; gap: 1.5rem; min-width: 0; }
@@ -22,7 +16,7 @@
 .library-row:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: -2px; }
 
 /* 编程工作区 */
-.coding-workspace { min-width: 0; border: 1px solid hsl(var(--border) / .6); border-radius: 12px; background: hsl(var(--card)); overflow: hidden; }
+.coding-workspace { min-width: 0; border: 1px solid hsl(var(--border) / .6); border-radius: 8px; background: hsl(var(--card)); overflow: hidden; }
 .workspace-toolbar { display: flex; min-width: 0; align-items: center; justify-content: space-between; gap: .5rem; padding: .375rem .5rem .375rem .75rem; border-bottom: 1px solid hsl(var(--border) / .6); }
 .workspace-language { width: auto; max-width: 170px; }
 .workspace-runtime { display: flex; align-items: center; gap: .5rem; border-bottom: 1px solid hsl(var(--border) / .6); padding: .5rem .75rem; font-size: 12px; line-height: 1.6; background: hsl(var(--muted) / .35); color: hsl(var(--muted-foreground)); }
@@ -54,7 +48,7 @@
 
 /* 题目页 */
 .problem-panels { display: grid; min-width: 0; gap: 1rem; align-items: start; }
-.statement-panel { min-width: 0; border: 1px solid hsl(var(--border) / .6); border-radius: 12px; background: hsl(var(--card)); }
+.statement-panel { min-width: 0; border: 1px solid hsl(var(--border) / .6); border-radius: 8px; background: hsl(var(--card)); }
 .problem-statement { min-width: 0; padding: 1rem 1.25rem 1.25rem; }
 .problem-prose { font-size: 14px; line-height: 1.85; overflow-wrap: anywhere; }
 .problem-prose p, .problem-prose ul, .problem-prose ol, .problem-prose pre, .problem-prose blockquote, .problem-prose table { margin: .625rem 0; }

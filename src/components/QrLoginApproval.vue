@@ -1,11 +1,9 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
-import { AlertCircle, CheckCircle2, Loader2, Smartphone } from 'lucide-vue-next'
-import { Alert } from './ui/alert'
 import { Button } from './ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
 import { ApiError, authApi } from '../lib/api'
 import { useAuth } from '../lib/auth'
+import ActionNotice from './ui/ActionNotice.vue'
 
 const { user, ensureLoaded } = useAuth()
 const token = new URLSearchParams(window.location.search).get('token') || ''
@@ -49,42 +47,27 @@ async function confirmLogin() {
 </script>
 
 <template>
-  <Card class="mx-auto w-full max-w-md">
-    <CardHeader>
-      <CardTitle class="text-lg">{{ approval?.application ? '确认应用登录' : '确认电脑登录' }}</CardTitle>
-    </CardHeader>
-    <CardContent class="space-y-4">
-      <div v-if="checking" class="flex items-center gap-2 py-4 text-sm text-muted-foreground" role="status">
-        <Loader2 class="h-4 w-4 animate-spin" />正在确认手机登录状态
-      </div>
-      <div v-else-if="confirmed" class="flex items-start gap-3 rounded-md border border-emerald-500/30 bg-emerald-500/10 p-4">
-        <CheckCircle2 class="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
-        <div class="space-y-1">
-          <p class="text-sm font-medium">已确认电脑登录</p>
-          <p class="text-sm text-muted-foreground">可以回到电脑继续使用工作坊。</p>
-        </div>
-      </div>
-      <template v-else-if="user && approval">
-        <div class="flex items-center gap-3 rounded-md border border-border p-4">
-          <Smartphone class="h-5 w-5 shrink-0 text-muted-foreground" />
-          <p class="text-sm">将以 <strong>{{ user.display_name }}</strong> 的账号登录{{ approval.application || '电脑' }}</p>
-        </div>
-        <p v-if="approval.scopes?.length" class="text-sm text-muted-foreground">
-          应用将读取{{ approval.scopes.join('、') }}。
-        </p>
-        <Alert v-if="error" variant="destructive" class="flex items-start gap-2">
-          <AlertCircle class="h-4 w-4 shrink-0" />
-          <span class="text-sm">{{ error }}</span>
-        </Alert>
-        <Button type="button" class="w-full" :disabled="confirming" @click="confirmLogin">
-          <Loader2 v-if="confirming" class="mr-2 h-4 w-4 animate-spin" />
-          确认登录
-        </Button>
-      </template>
-      <Alert v-else-if="error" variant="destructive" class="flex items-start gap-2">
-        <AlertCircle class="h-4 w-4 shrink-0" />
-        <span class="text-sm">{{ error }}</span>
-      </Alert>
-    </CardContent>
-  </Card>
+  <div class="surface-card mx-auto w-full max-w-md space-y-4 p-5">
+    <h1 class="text-lg font-semibold tracking-tight">{{ approval?.application ? '确认应用登录' : '确认电脑登录' }}</h1>
+
+    <p v-if="checking" class="py-4 text-sm text-muted-foreground" role="status">正在确认手机登录状态…</p>
+
+    <div v-else-if="confirmed" class="space-y-1">
+      <p class="text-sm font-medium text-emerald-700 dark:text-emerald-400">已确认电脑登录</p>
+      <p class="text-sm text-muted-foreground">可以回到电脑继续使用工作坊。</p>
+    </div>
+
+    <template v-else-if="user && approval">
+      <p class="text-sm">将以 <strong>{{ user.display_name }}</strong> 的账号登录{{ approval.application || '电脑' }}</p>
+      <p v-if="approval.scopes?.length" class="text-sm text-muted-foreground">
+        应用将读取{{ approval.scopes.join('、') }}。
+      </p>
+      <ActionNotice :message="error" variant="error" />
+      <Button type="button" class="w-full" :disabled="confirming" @click="confirmLogin">
+        {{ confirming ? '确认中…' : '确认登录' }}
+      </Button>
+    </template>
+
+    <ActionNotice v-else-if="error" :message="error" variant="error" />
+  </div>
 </template>

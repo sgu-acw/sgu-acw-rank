@@ -8,22 +8,9 @@ import { confirmAction } from '../lib/confirm'
  * 学校配合，前者正是绑定真正要确认的事。
  */
 import { computed, onMounted, onUnmounted, ref } from 'vue'
-import {
-  AlertCircle,
-  Check,
-  Copy,
-  ExternalLink,
-  Loader2,
-  Plus,
-  RefreshCw,
-  Trash2,
-} from 'lucide-vue-next'
 import ActionNotice from './ui/ActionNotice.vue'
-import { Alert } from './ui/alert'
 import { Button } from './ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
 import { Input } from './ui/input'
-import { Separator } from './ui/separator'
 import {
   ApiError,
   PLATFORM_META,
@@ -238,185 +225,125 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <Card>
-    <CardHeader class="pb-3">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <CardTitle class="text-sm font-medium">平台账号</CardTitle>
-        <!--
-          手动刷新。放在账号列表旁，因为刷新的就是这里列出的账号。
-          剩余次数直接写在按钮上，用完禁用，不让人反复点着试。
-        -->
-        <Button
-          v-if="hasVerified"
-          variant="outline"
-          size="sm"
-          :disabled="refreshing || (quota !== null && quota.remaining <= 0)"
-          :title="
-            quota === null
-              ? '立刻抓取一次平台数据'
-              : quota.remaining > 0
-                ? `本周还剩 ${quota.remaining} 次，每周一重置`
-                : '本周次数已用完，下周一重置'
-          "
-          @click="refreshNow"
-        >
-          <RefreshCw class="mr-1.5 h-3.5 w-3.5" :class="refreshing && 'animate-spin'" />
-          <template v-if="quota === null">刷新数据</template>
-          <template v-else-if="quota.remaining > 0">
-            刷新数据
-            <span class="ml-1 text-muted-foreground">剩 {{ quota.remaining }} 次</span>
-          </template>
-          <template v-else>本周已刷完</template>
-        </Button>
-      </div>
-    </CardHeader>
+  <section class="space-y-3">
+    <div class="section-header">
+      <h2 class="section-title">平台账号</h2>
+      <!-- 手动刷新。放在账号列表旁，剩余次数直接写在按钮上。 -->
+      <Button
+        v-if="hasVerified"
+        variant="outline"
+        size="sm"
+        :disabled="refreshing || (quota !== null && quota.remaining <= 0)"
+        :title="
+          quota === null
+            ? '立刻抓取一次平台数据'
+            : quota.remaining > 0
+              ? `本周还剩 ${quota.remaining} 次，每周一重置`
+              : '本周次数已用完，下周一重置'
+        "
+        @click="refreshNow"
+      >
+        <template v-if="quota === null">刷新数据</template>
+        <template v-else-if="quota.remaining > 0">
+          刷新数据
+          <span class="ml-1 font-normal text-muted-foreground">剩 {{ quota.remaining }} 次</span>
+        </template>
+        <template v-else>本周已刷完</template>
+      </Button>
+    </div>
 
-    <CardContent class="space-y-4">
-      <Alert v-if="error" variant="destructive" class="flex items-start gap-2">
-        <AlertCircle class="h-4 w-4 shrink-0 translate-y-0.5" />
-        <span class="text-sm">{{ error }}</span>
-      </Alert>
-      <ActionNotice :message="notice" />
+    <ActionNotice :message="error" variant="error" />
+    <ActionNotice :message="notice" />
 
-      <div v-if="loading" class="flex items-center gap-2 py-4 text-sm text-muted-foreground">
-        <Loader2 class="h-4 w-4 animate-spin" />
-        正在读取…
-      </div>
+    <p v-if="loading" class="text-sm text-muted-foreground">正在读取…</p>
 
-      <template v-else>
-        <div v-if="!accounts.length" class="text-sm text-muted-foreground">
-          暂无已绑定账号
-        </div>
+    <template v-else>
+      <p v-if="!accounts.length" class="text-sm text-muted-foreground">暂无已绑定账号</p>
 
-        <div v-else class="space-y-3">
-          <div
-            v-for="account in accounts"
-            :key="account.id"
-            class="rounded-md border border-border/40 p-3"
-          >
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="text-sm font-medium">{{ PLATFORM_META[account.platform].label }}</span>
-              <span class="font-mono text-xs text-muted-foreground">{{ account.identifier }}</span>
+      <div v-else class="surface-card list-divided overflow-hidden">
+        <div v-for="account in accounts" :key="account.id" class="space-y-2 px-4 py-3">
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span class="text-sm font-medium">{{ PLATFORM_META[account.platform].label }}</span>
+            <span class="font-mono text-xs text-muted-foreground">{{ account.identifier }}</span>
+            <span v-if="account.verified_at" class="text-xs text-emerald-700 dark:text-emerald-400">已验证</span>
+            <span v-else class="text-xs text-muted-foreground">待验证</span>
+            <span v-if="account.sync_flag" class="text-xs text-amber-700 dark:text-amber-400">
+              {{ account.sync_flag === 'privacy' ? '隐私设置' : '未实名' }}
+            </span>
 
-              <span
-                v-if="account.verified_at"
-                class="rounded border border-emerald-600/30 px-1.5 py-0.5 text-[10px] text-emerald-600 dark:text-emerald-500"
+            <div class="ml-auto flex shrink-0 items-center gap-1">
+              <Button
+                v-if="!account.verified_at"
+                size="sm"
+                :disabled="verifying === account.id || cooldowns[account.id] > 0"
+                @click="verify(account)"
               >
-                已验证
-              </span>
-              <span v-else class="rounded border border-border/40 px-1.5 py-0.5 text-[10px] text-muted-foreground">
-                待验证
-              </span>
-              <span
-                v-if="account.sync_flag"
-                class="rounded border border-amber-600/40 bg-amber-500/10 px-1.5 py-0.5 text-[10px] text-amber-700 dark:text-amber-400"
-              >
-                {{ account.sync_flag === 'privacy' ? '隐私设置' : '未实名' }}
-              </span>
-
-              <div class="ml-auto flex shrink-0 gap-1">
-                <Button
-                  v-if="!account.verified_at"
-                  size="sm"
-                  :disabled="verifying === account.id || cooldowns[account.id] > 0"
-                  @click="verify(account)"
-                >
-                  <Loader2 v-if="verifying === account.id" class="mr-1 h-3.5 w-3.5 animate-spin" />
-                  <template v-if="cooldowns[account.id] > 0">
-                    {{ cooldowns[account.id] }} 秒后可重试
-                  </template>
-                  <template v-else>验证</template>
-                </Button>
-                <Button variant="ghost" size="sm" @click="remove(account)">
-                  <Trash2 class="h-3.5 w-3.5" />
-                </Button>
-              </div>
-            </div>
-
-            <p v-if="account.sync_flag === 'privacy'" class="mt-2 text-xs text-amber-700 dark:text-amber-400">
-              平台开了隐私保护，成绩抓不到。去设置里关掉再同步。
-            </p>
-            <p v-else-if="account.sync_flag === 'unverified'" class="mt-2 text-xs text-amber-700 dark:text-amber-400">
-              账号未实名，平台暂不提供统计数据。
-            </p>
-
-            <!-- 待验证时给出具体操作步骤，包括去哪填、填什么。 -->
-            <div v-if="!account.verified_at && account.verify_token" class="mt-2.5 space-y-1.5">
-              <p class="text-xs text-muted-foreground">
-                把下面这串填进
-                <a
-                  :href="PLATFORM_META[account.platform].settingsUrl(account.identifier)"
-                  target="_blank"
-                  rel="noreferrer"
-                  class="inline-flex items-center gap-0.5 text-primary hover:underline"
-                >
-                  {{ PLATFORM_META[account.platform].label }} 的「{{ PLATFORM_META[account.platform].field }}」
-                  <ExternalLink class="h-3 w-3" />
-                </a>
-                ，保存后回来点验证。原有内容不用删，加在后面即可。
-              </p>
-              <!-- 有些平台的字段有坑（比如 CF 的组织是个选择器），单说清楚。 -->
-              <p
-                v-if="PLATFORM_META[account.platform].hint"
-                class="text-xs text-muted-foreground/70"
-              >
-                {{ PLATFORM_META[account.platform].hint }}
-              </p>
-              <!--
-                验证码。整块可点，点了就复制。
-                单独放一个小按钮不够——这串东西就是要拿去粘到别处的，
-                点击本身就该是复制，不用先找按钮。
-              -->
-              <div class="flex flex-wrap items-center gap-2">
-                <button
-                  :data-token="account.id"
-                  class="group/token inline-flex items-center gap-1.5 rounded border border-border/50 bg-muted px-2 py-1 font-mono text-sm transition-colors hover:border-border hover:bg-muted/70 active:scale-[0.98]"
-                  :title="`复制 ${account.verify_token}`"
-                  @click="copyToken(account)"
-                >
-                  {{ account.verify_token }}
-                  <Check v-if="copiedId === account.id" class="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-500" />
-                  <Copy v-else class="h-3.5 w-3.5 text-muted-foreground/50 transition-colors group-hover/token:text-foreground" />
-                </button>
-                <Button variant="ghost" size="sm" @click="renew(account)">
-                  <RefreshCw class="mr-1 h-3 w-3" />
-                  换一个
-                </Button>
-              </div>
+                <template v-if="verifying === account.id">验证中…</template>
+                <template v-else-if="cooldowns[account.id] > 0">{{ cooldowns[account.id] }} 秒后可重试</template>
+                <template v-else>验证</template>
+              </Button>
+              <Button variant="ghost" size="sm" class="text-destructive hover:text-destructive" @click="remove(account)">解绑</Button>
             </div>
           </div>
-        </div>
 
-        <Separator />
-
-        <div class="space-y-2">
-          <p class="text-xs font-medium">添加账号</p>
-          <div class="flex flex-wrap gap-2">
-            <select
-              v-model="newPlatform"
-              class="h-10 rounded-md border border-input bg-background px-3 text-sm"
-            >
-              <option v-for="key in PLATFORMS" :key="key" :value="key">
-                {{ PLATFORM_META[key].label }}
-              </option>
-            </select>
-            <Input
-              v-model="newIdentifier"
-              :placeholder="PLATFORM_META[newPlatform].idHint"
-              class="h-10 flex-1 min-w-[160px] font-mono"
-              @keyup.enter="add"
-            />
-            <Button :disabled="adding || !newIdentifier.trim()" @click="add">
-              <Loader2 v-if="adding" class="mr-1 h-4 w-4 animate-spin" />
-              <Plus v-else class="mr-1 h-4 w-4" />
-              添加
-            </Button>
-          </div>
-          <p class="text-xs text-muted-foreground">
-            同一平台可以绑多个（主号、小号）
+          <p v-if="account.sync_flag === 'privacy'" class="text-xs text-amber-700 dark:text-amber-400">
+            平台开了隐私保护，成绩抓不到。去设置里关掉再同步。
           </p>
+          <p v-else-if="account.sync_flag === 'unverified'" class="text-xs text-amber-700 dark:text-amber-400">
+            账号未实名，平台暂不提供统计数据。
+          </p>
+
+          <!-- 待验证时给出具体操作步骤，包括去哪填、填什么。 -->
+          <div v-if="!account.verified_at && account.verify_token" class="space-y-1.5">
+            <p class="text-xs text-muted-foreground">
+              把下面这串填进
+              <a
+                :href="PLATFORM_META[account.platform].settingsUrl(account.identifier)"
+                target="_blank"
+                rel="noreferrer"
+                class="text-primary hover:underline"
+              >
+                {{ PLATFORM_META[account.platform].label }} 的「{{ PLATFORM_META[account.platform].field }}」
+              </a>
+              ，保存后回来点验证。原有内容不用删，加在后面即可。
+            </p>
+            <p v-if="PLATFORM_META[account.platform].hint" class="text-xs text-muted-foreground">
+              {{ PLATFORM_META[account.platform].hint }}
+            </p>
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                :data-token="account.id"
+                type="button"
+                class="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-border/60 bg-muted/40 px-2 font-mono text-sm transition-colors hover:bg-muted"
+                :title="`复制 ${account.verify_token}`"
+                @click="copyToken(account)"
+              >
+                {{ account.verify_token }}
+                <span class="text-xs text-muted-foreground">{{ copiedId === account.id ? '已复制' : '复制' }}</span>
+              </button>
+              <Button variant="ghost" size="sm" @click="renew(account)">换一个</Button>
+            </div>
+          </div>
         </div>
-      </template>
-    </CardContent>
-  </Card>
+      </div>
+
+      <div class="space-y-2 border-t border-border/60 pt-3">
+        <p class="text-xs font-medium">添加账号</p>
+        <div class="flex flex-wrap gap-2">
+          <select v-model="newPlatform" aria-label="平台" class="form-select w-auto">
+            <option v-for="key in PLATFORMS" :key="key" :value="key">{{ PLATFORM_META[key].label }}</option>
+          </select>
+          <Input
+            v-model="newIdentifier"
+            :placeholder="PLATFORM_META[newPlatform].idHint"
+            aria-label="平台账号"
+            class="min-w-[160px] flex-1 font-mono"
+            @keyup.enter="add"
+          />
+          <Button :disabled="adding || !newIdentifier.trim()" @click="add">{{ adding ? '添加中…' : '添加' }}</Button>
+        </div>
+        <p class="text-xs text-muted-foreground">同一平台可以绑多个（主号、小号）</p>
+      </div>
+    </template>
+  </section>
 </template>

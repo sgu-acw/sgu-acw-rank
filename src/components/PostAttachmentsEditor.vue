@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onUnmounted, ref } from 'vue'
-import { Paperclip, Plus, X } from 'lucide-vue-next'
+import { X } from 'lucide-vue-next'
 import ActionNotice from './ui/ActionNotice.vue'
 import { Button } from './ui/button'
 import IconButton from './ui/IconButton.vue'
@@ -147,13 +147,11 @@ onUnmounted(() => {
   <section class="min-w-0 rounded-lg border border-border/70" aria-labelledby="post-attachments-title"
     @dragover.prevent @drop.prevent="dropped">
     <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2">
-      <h3 id="post-attachments-title" class="flex items-center gap-2 text-sm font-medium">
-        <Paperclip class="h-4 w-4 text-muted-foreground" aria-hidden="true" /> 附件
-      </h3>
+      <h3 id="post-attachments-title" class="text-sm font-medium">附件</h3>
       <input ref="input" type="file" class="hidden" aria-label="选择附件文件"
         :accept="POST_ATTACHMENT_TYPES" @change="inputChanged" />
       <Button variant="outline" :disabled="blocked || occupied >= POST_ATTACHMENT_MAX_FILES" @click="choose()">
-        <Plus class="mr-1.5 h-4 w-4" aria-hidden="true" /> 添加附件
+        添加附件
       </Button>
     </div>
     <p class="px-3 pb-3 text-xs text-muted-foreground">可拖入 PDF、图片、XLSX、CSV 或 DOCX，最多 5 个，每个 10 MB。</p>

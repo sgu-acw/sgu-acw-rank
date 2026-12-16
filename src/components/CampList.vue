@@ -5,8 +5,6 @@
  * 所有集训按状态优先排序：进行中 > 未开始 > 已结束，支持按状态标签快速切换。
  */
 import { computed, onMounted, ref } from 'vue'
-import { CalendarClock, ChevronRight, Trophy, Users } from 'lucide-vue-next'
-import { Card } from './ui/card'
 import AccessGate from './AccessGate.vue'
 import { ApiError, campApi, type CampSummary } from '../lib/api'
 import { useAuth } from '../lib/auth'
@@ -122,54 +120,34 @@ onMounted(async () => {
       </div>
     </div>
 
-    <div v-if="loading" class="space-y-2.5">
-      <div v-for="i in 3" :key="i" class="h-18 animate-pulse rounded-xl border border-border/40 bg-card/60" />
-    </div>
+    <p v-if="loading" class="py-6 text-sm text-muted-foreground">正在读取…</p>
 
-    <p v-else-if="error" class="py-10 text-sm text-destructive">{{ error }}</p>
+    <p v-else-if="error" class="py-8 text-sm text-destructive">{{ error }}</p>
 
-    <div
-      v-else-if="!sorted.length"
-      class="flex flex-col items-center gap-2 py-16 text-muted-foreground"
-    >
-      <Trophy class="h-8 w-8 text-muted-foreground/40" />
-      <p class="text-sm">还没有集训</p>
-    </div>
+    <p v-else-if="!sorted.length" class="py-12 text-sm text-muted-foreground">还没有集训</p>
 
-    <div
-      v-else-if="!filteredCamps.length"
-      class="rounded-lg border border-border/50 bg-card py-10 text-center text-sm text-muted-foreground"
-    >
-      当前筛选下没有集训
-    </div>
+    <p v-else-if="!filteredCamps.length" class="py-12 text-sm text-muted-foreground">当前筛选下没有集训</p>
 
-    <Card v-for="camp in filteredCamps" v-else :key="camp.id" class="overflow-hidden">
+    <div v-else class="surface-card list-divided overflow-hidden">
       <button
+        v-for="camp in filteredCamps"
+        :key="camp.id"
         type="button"
-        class="surface-action flex w-full items-center gap-3 px-4 py-3 text-left"
+        class="row-action flex w-full items-center gap-3 px-4 py-3 text-left"
         @click="go(`/camp?id=${camp.id}`)"
       >
         <div class="min-w-0 flex-1">
           <div class="flex flex-wrap items-baseline gap-x-2">
             <span class="text-sm font-medium">{{ camp.name }}</span>
-            <span class="text-xs font-medium" :class="stateClass(camp)">
-              {{ stateLabel(camp) }}
-            </span>
+            <span class="text-xs" :class="stateClass(camp)">{{ stateLabel(camp) }}</span>
           </div>
           <div class="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-muted-foreground">
-            <span class="flex items-center gap-1">
-              <CalendarClock class="h-3 w-3" />
-              {{ formatRange(camp) }}
-            </span>
-            <span class="flex items-center gap-1">
-              <Users class="h-3 w-3" />
-              {{ camp.registration_count }} 人
-            </span>
+            <span>{{ formatRange(camp) }}</span>
+            <span>{{ camp.registration_count }} 人报名</span>
             <span>{{ camp.problem_count }} 题</span>
           </div>
         </div>
-        <ChevronRight class="h-4 w-4 shrink-0 text-muted-foreground/50" />
       </button>
-    </Card>
+    </div>
   </div>
 </template>

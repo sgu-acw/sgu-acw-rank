@@ -113,9 +113,6 @@ const { title = '算法竞赛工作坊' } = Astro.props
   <script>
     import '../scripts/theme-routing'
   </script>
-  <script>
-    import '../scripts/page-progress'
-  </script>
 
 </head>
 <body>
@@ -125,12 +122,6 @@ const { title = '算法竞赛工作坊' } = Astro.props
     移动端不再有汉堡按钮：导航改成了底部标签栏，抽屉就多余了。手机上
     顶栏只放站名和主题开关。
   -->
-  <div
-    id="nav-progress"
-    aria-hidden="true"
-    style="position: fixed; top: 0; left: 0; z-index: 9999; height: 2px; width: 0%; opacity: 0; background: hsl(var(--primary)); transition: width 180ms cubic-bezier(0.23, 1, 0.32, 1), opacity 240ms ease; pointer-events: none;"
-  ></div>
-
   <a
     href="#page-main"
     class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[120] focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground focus:shadow-lg"
@@ -139,7 +130,7 @@ const { title = '算法竞赛工作坊' } = Astro.props
   </a>
 
   <header
-    class="sticky top-0 z-50 w-full border-b border-border/50 bg-sidebar/80 backdrop-blur-md supports-[backdrop-filter]:bg-sidebar/60"
+    class="sticky top-0 z-50 w-full border-b border-border/60 bg-sidebar"
     style="padding-top: env(safe-area-inset-top)"
   >
     <div class="flex h-14 items-center gap-1 px-4">

@@ -1,11 +1,9 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { AlertCircle, CalendarDays, CheckCircle2, ChevronRight, Users } from 'lucide-vue-next'
-import { Alert } from './ui/alert'
-import { Card, CardContent } from './ui/card'
 import AccessGate from './AccessGate.vue'
 import { ApiError, signupApi, type SignupSummary } from '../lib/api'
 import { useAuth } from '../lib/auth'
+import ActionNotice from './ui/ActionNotice.vue'
 
 const { user, isCampusMember, ready, ensureLoaded } = useAuth()
 
@@ -98,12 +96,7 @@ onMounted(async () => {
         <h1 class="page-title">线下赛报名</h1>
         <p class="page-subtitle">校内选拔赛与线下活动报名入口</p>
       </div>
-      <div
-        v-if="!loading && signups.length > 0"
-        class="segment-tabs"
-        role="tablist"
-        aria-label="按状态筛选报名"
-      >
+      <div v-if="!loading && signups.length > 0" class="segment-tabs" role="tablist" aria-label="按状态筛选报名">
         <button
           v-for="tab in STATUS_TABS"
           :key="tab.key"
@@ -118,60 +111,37 @@ onMounted(async () => {
       </div>
     </div>
 
-    <Alert v-if="error" variant="destructive" class="flex items-start gap-2">
-      <AlertCircle class="h-4 w-4 shrink-0 translate-y-0.5" />
-      <span class="text-sm">{{ error }}</span>
-    </Alert>
+    <ActionNotice :message="error" variant="error" />
 
-    <div v-if="loading" class="space-y-2.5">
-      <div v-for="i in 3" :key="i" class="h-20 animate-pulse rounded-xl border border-border/40 bg-card/60" />
-    </div>
+    <p v-if="loading" class="py-6 text-sm text-muted-foreground">正在读取…</p>
 
-    <Card v-else-if="!signups.length">
-      <CardContent class="py-10 text-center text-sm text-muted-foreground">
-        暂时没有报名活动
-      </CardContent>
-    </Card>
+    <p v-else-if="!signups.length" class="py-8 text-sm text-muted-foreground">暂时没有报名活动</p>
 
-    <Card v-else-if="!filteredSignups.length">
-      <CardContent class="py-10 text-center text-sm text-muted-foreground">
-        当前筛选下没有报名活动
-      </CardContent>
-    </Card>
+    <p v-else-if="!filteredSignups.length" class="py-8 text-sm text-muted-foreground">当前筛选下没有报名活动</p>
 
-    <Card v-for="s in filteredSignups" v-else :key="s.id" class="overflow-hidden">
+    <div v-else class="surface-card list-divided overflow-hidden">
       <button
+        v-for="s in filteredSignups"
+        :key="s.id"
         type="button"
-        class="surface-action flex w-full items-center gap-3 px-4 py-3.5 text-left"
+        class="row-action w-full px-4 py-3 text-left"
         @click="go(s.id)"
       >
-        <div class="min-w-0 flex-1 space-y-1.5">
-          <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-            <span class="text-sm font-medium">{{ s.name }}</span>
-            <span class="inline-flex items-center gap-1 text-xs font-medium" :class="statusClass(s)">
-              <CheckCircle2 v-if="s.my_entry" class="h-3.5 w-3.5" />
-              {{ statusLabel(s) }}
-            </span>
-          </div>
-          <p class="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-muted-foreground">
-            <span class="inline-flex items-center gap-1"><CalendarDays class="h-3 w-3" />{{ fmtRange(s) }}</span>
-            <span class="inline-flex items-center gap-1">
-              <Users class="h-3 w-3" />{{ s.entry_count }}{{ s.capacity ? ` / ${s.capacity}` : '' }} 人
-            </span>
-          </p>
-          <div v-if="s.capacity && s.capacity > 0" class="flex items-center gap-2 pt-0.5">
-            <div class="h-1 flex-1 overflow-hidden rounded-full bg-muted">
-              <div
-                class="h-full rounded-full transition-[width] duration-300"
-                :class="isFull(s) ? 'bg-amber-500' : 'bg-primary'"
-                :style="{ width: `${fillPercent(s)}%` }"
-              />
-            </div>
-            <span class="font-mono text-[10px] text-muted-foreground">{{ fillPercent(s) }}%</span>
-          </div>
+        <div class="flex flex-wrap items-baseline gap-x-2">
+          <span class="text-sm font-medium">{{ s.name }}</span>
+          <span class="text-xs font-medium" :class="statusClass(s)">{{ statusLabel(s) }}</span>
         </div>
-        <ChevronRight class="h-4 w-4 shrink-0 text-muted-foreground/60" />
+        <p class="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-muted-foreground">
+          <span>{{ fmtRange(s) }}</span>
+          <span>{{ s.entry_count }}{{ s.capacity ? ` / ${s.capacity}` : '' }} 人</span>
+        </p>
+        <div v-if="s.capacity && s.capacity > 0" class="mt-2 flex max-w-xs items-center gap-2">
+          <div class="h-1 flex-1 overflow-hidden rounded-full bg-muted">
+            <div class="h-full rounded-full bg-primary" :style="{ width: `${fillPercent(s)}%` }" />
+          </div>
+          <span class="font-mono text-xs text-muted-foreground">{{ fillPercent(s) }}%</span>
+        </div>
       </button>
-    </Card>
+    </div>
   </div>
 </template>

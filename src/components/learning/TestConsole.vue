@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { Plus, Copy, Trash2, Play, FlaskConical } from 'lucide-vue-next'
+import { Plus, Copy, Trash2, Play } from 'lucide-vue-next'
 import Button from '../ui/button/Button.vue'
 import IconButton from '../ui/IconButton.vue'
 import TestDataView from './TestDataView.vue'
@@ -100,9 +100,11 @@ defineExpose({ add: () => add() })
       </div>
     </div>
     <div v-else class="flex flex-col items-center gap-3 px-5 py-9 text-center">
-      <FlaskConical class="h-7 w-7 text-muted-foreground/60" stroke-width="1.5" />
-      <div><p class="text-sm font-medium">暂无测试样例</p><p class="mt-1 text-xs leading-6 text-muted-foreground">添加测试样例后运行代码，或在交互终端中逐行输入数据。</p></div>
-      <Button variant="outline" :disabled="busy" @click="add()"><Plus class="mr-2 h-4 w-4" />添加样例</Button>
+      <div>
+        <p class="text-sm font-medium">暂无测试样例</p>
+        <p class="mt-1 text-xs leading-6 text-muted-foreground">添加测试样例后运行代码，或在交互终端中逐行输入数据。</p>
+      </div>
+      <Button variant="outline" :disabled="busy" @click="add()">添加样例</Button>
     </div>
   </div>
 </template>

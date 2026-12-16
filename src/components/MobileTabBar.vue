@@ -146,12 +146,12 @@ onUnmounted(() => {
       v-if="moreOpen"
       type="button"
       aria-label="关闭更多导航"
-      class="fixed inset-0 z-0 bg-background/20"
+      class="fixed inset-0 z-0 bg-background/30"
       @click="moreOpen = false"
     />
 
     <nav
-      class="relative z-10 flex border-t border-border/50 bg-sidebar/95 shadow-[0_-8px_24px_-20px_hsl(var(--foreground)/0.2)] backdrop-blur-md"
+      class="relative z-10 flex border-t border-border/60 bg-sidebar"
       style="padding-bottom: env(safe-area-inset-bottom)"
       aria-label="主导航"
     >
@@ -160,11 +160,10 @@ onUnmounted(() => {
         :key="tab.route"
         :href="tab.route"
         :aria-current="isActive(tab.route) ? 'page' : undefined"
-        class="relative flex min-h-14 flex-1 flex-col items-center justify-center gap-1 py-1.5 transition-colors duration-150 active:scale-[0.98]"
+        class="flex min-h-14 flex-1 flex-col items-center justify-center gap-1 py-1.5"
         :class="isActive(tab.route) ? 'text-foreground' : 'text-muted-foreground'"
       >
-        <span v-if="isActive(tab.route)" class="absolute inset-x-5 top-0 h-0.5 rounded-b-full bg-primary" aria-hidden="true" />
-        <component :is="tab.icon" class="h-5 w-5" :stroke-width="isActive(tab.route) ? 2.2 : 1.8" />
+        <component :is="tab.icon" class="h-5 w-5" :stroke-width="isActive(tab.route) ? 2.1 : 1.7" />
         <span class="text-[10px] font-medium leading-none">{{ tab.title }}</span>
       </a>
 
@@ -172,149 +171,123 @@ onUnmounted(() => {
         type="button"
         :aria-expanded="moreOpen"
         aria-haspopup="true"
-        class="relative flex min-h-14 flex-1 flex-col items-center justify-center gap-1 py-1.5 transition-colors duration-150 active:scale-[0.98]"
+        class="flex min-h-14 flex-1 flex-col items-center justify-center gap-1 py-1.5"
         :class="moreActive() || moreOpen ? 'text-foreground' : 'text-muted-foreground'"
         @click="moreOpen = !moreOpen"
       >
-        <span v-if="moreActive() || moreOpen" class="absolute inset-x-5 top-0 h-0.5 rounded-b-full bg-primary" aria-hidden="true" />
-        <MoreHorizontal class="h-5 w-5" :stroke-width="moreOpen ? 2.2 : 1.8" />
+        <MoreHorizontal class="h-5 w-5" :stroke-width="moreOpen ? 2.1 : 1.7" />
         <span class="text-[10px] font-medium leading-none">更多</span>
       </button>
     </nav>
 
-    <Transition name="mobile-menu">
-      <div
-        v-if="moreOpen"
-        class="absolute bottom-[calc(100%+0.65rem)] right-3 z-20 max-h-[70vh] w-64 overflow-y-auto rounded-xl border border-border/60 bg-popover p-2 shadow-xl shadow-black/10"
-        role="menu"
-        aria-label="更多页面"
+    <div
+      v-if="moreOpen"
+      class="absolute bottom-[calc(100%+0.5rem)] right-3 z-20 max-h-[70vh] w-64 overflow-y-auto rounded-lg border border-border/60 bg-popover p-1.5 shadow-lg"
+      role="menu"
+      aria-label="更多页面"
+    >
+      <a
+        v-if="user"
+        href="/me"
+        role="menuitem"
+        :aria-current="isActive('/me') ? 'page' : undefined"
+        class="flex min-h-11 items-center gap-2.5 rounded-md px-3 text-sm transition-colors hover:bg-muted/50"
+        :class="isActive('/me') ? 'bg-muted font-medium text-foreground' : 'text-foreground'"
+        @click="moreOpen = false"
       >
-        <a
-          v-if="user"
-          href="/me"
-          role="menuitem"
-          :aria-current="isActive('/me') ? 'page' : undefined"
-          class="flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors hover:bg-accent"
-          :class="isActive('/me') ? 'bg-accent/70 text-foreground' : 'text-foreground'"
-          @click="moreOpen = false"
+        <User class="h-4 w-4 shrink-0" />
+        <span class="truncate"><MemberName :name="user.display_name" :signature="user.signature" /></span>
+        <span v-if="!user.signature" class="ml-auto text-xs text-muted-foreground">{{ isExternal ? '校外账号' : '个人中心' }}</span>
+      </a>
+      <a
+        v-else
+        href="/login"
+        role="menuitem"
+        class="flex min-h-11 items-center gap-2.5 rounded-md px-3 text-sm text-foreground transition-colors hover:bg-muted/50"
+        @click="moreOpen = false"
+      >
+        <LogIn class="h-4 w-4 shrink-0" />
+        登录 / 注册
+      </a>
+      <div class="my-1 border-t border-border/60" />
+      <a
+        v-for="link in extraLinks"
+        :key="link.route"
+        :href="link.route"
+        role="menuitem"
+        :aria-current="isActive(link.route) ? 'page' : undefined"
+        class="flex min-h-11 items-center gap-2.5 rounded-md px-3 text-sm transition-colors hover:bg-muted/50"
+        :class="isActive(link.route) ? 'bg-muted font-medium text-foreground' : 'text-muted-foreground'"
+        @click="moreOpen = false"
+      >
+        <component :is="link.icon" class="h-4 w-4 shrink-0" />
+        {{ link.title }}
+      </a>
+      <div>
+        <button
+          type="button"
+          :aria-expanded="toolsOpen"
+          class="flex min-h-11 w-full items-center gap-2.5 rounded-md px-3 text-sm transition-colors hover:bg-muted/50"
+          :class="isActive('/contest-client') ? 'bg-muted font-medium text-foreground' : 'text-muted-foreground'"
+          @click="toolsOpen = !toolsOpen"
         >
-          <User class="h-4 w-4 shrink-0" />
-          <span class="truncate"><MemberName :name="user.display_name" :signature="user.signature" /></span>
-          <span v-if="!user.signature" class="ml-auto text-xs text-muted-foreground">{{ isExternal ? '校外账号' : '个人中心' }}</span>
-        </a>
-        <a
-          v-else
-          href="/login"
-          role="menuitem"
-          class="flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          @click="moreOpen = false"
-        >
-          <LogIn class="h-4 w-4 shrink-0" />
-          登录 / 注册
-        </a>
-        <div class="my-1 border-t border-border/50" />
-        <a
-          v-for="link in extraLinks"
-          :key="link.route"
-          :href="link.route"
-          role="menuitem"
-          :aria-current="isActive(link.route) ? 'page' : undefined"
-          class="flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm transition-colors hover:bg-accent"
-          :class="isActive(link.route) ? 'bg-accent/60 font-medium text-foreground' : 'text-muted-foreground'"
-          @click="moreOpen = false"
-        >
-          <component :is="link.icon" class="h-4 w-4 shrink-0" />
-          {{ link.title }}
-        </a>
-        <div>
-          <button
-            type="button"
-            :aria-expanded="toolsOpen"
-            class="flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-sm transition-colors hover:bg-accent"
-            :class="isActive('/contest-client') ? 'font-medium text-foreground' : 'text-muted-foreground'"
-            @click="toolsOpen = !toolsOpen"
+          <Wrench class="h-4 w-4 shrink-0" />
+          <span>赛事工具</span>
+          <ChevronRight class="ml-auto h-3.5 w-3.5 shrink-0 transition-transform" :class="toolsOpen && 'rotate-90'" />
+        </button>
+        <div v-if="toolsOpen" class="ml-4 mt-0.5 space-y-0.5 border-l border-border/60 pl-2">
+          <a
+            href="/contest-client"
+            role="menuitem"
+            :aria-current="isActive('/contest-client') ? 'page' : undefined"
+            class="flex min-h-10 items-center gap-2.5 rounded-md px-2.5 text-xs transition-colors hover:bg-muted/50"
+            :class="isActive('/contest-client') ? 'bg-muted font-medium text-foreground' : 'text-muted-foreground'"
+            @click="moreOpen = false"
           >
-            <Wrench class="h-4 w-4 shrink-0" />
-            <span>赛事工具</span>
-            <ChevronRight
-              class="ml-auto h-3.5 w-3.5 shrink-0 text-muted-foreground/70 transition-transform duration-150"
-              :class="toolsOpen && 'rotate-90'"
-            />
-          </button>
-          <div v-if="toolsOpen" class="ml-4 mt-0.5 space-y-0.5 border-l border-border/60 pl-2">
-            <a
-              href="/contest-client"
-              role="menuitem"
-              :aria-current="isActive('/contest-client') ? 'page' : undefined"
-              class="flex min-h-10 items-center gap-2.5 rounded-lg px-2.5 text-xs transition-colors hover:bg-accent"
-              :class="isActive('/contest-client') ? 'bg-accent/60 font-medium text-foreground' : 'text-muted-foreground'"
-              @click="moreOpen = false"
-            >
-              <Download class="h-3.5 w-3.5 shrink-0" />
-              竞赛客户端下载
-            </a>
-          </div>
+            <Download class="h-3.5 w-3.5 shrink-0" />
+            竞赛客户端下载
+          </a>
         </div>
-        <template v-if="user && isAdmin">
-          <div class="my-1 border-t border-border/50" />
-          <a
-            href="/admin"
-            role="menuitem"
-            :aria-current="isAdminRoute() ? 'page' : undefined"
-            class="flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm transition-colors hover:bg-accent hover:text-foreground"
-            :class="isAdminRoute() ? 'bg-accent/60 font-medium text-foreground' : 'text-muted-foreground'"
-            @click="moreOpen = false"
-          >
-            <Settings class="h-4 w-4 shrink-0" />
-            管理工作台
-          </a>
-          <a
-            href="/notifications"
-            role="menuitem"
-            :aria-current="isActive('/notifications') ? 'page' : undefined"
-            class="flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm transition-colors hover:bg-accent hover:text-foreground"
-            :class="isActive('/notifications') ? 'bg-accent/60 font-medium text-foreground' : 'text-muted-foreground'"
-            @click="moreOpen = false"
-          >
-            <Bell class="h-4 w-4 shrink-0" />
-            管理员站内信
-          </a>
-        </template>
-        <template v-else-if="user && canPost">
-          <div class="my-1 border-t border-border/50" />
-          <a
-            href="/posts/admin"
-            role="menuitem"
-            :aria-current="isActive('/posts/admin') ? 'page' : undefined"
-            class="flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm transition-colors hover:bg-accent hover:text-foreground"
-            :class="isActive('/posts/admin') ? 'bg-accent/60 font-medium text-foreground' : 'text-muted-foreground'"
-            @click="moreOpen = false"
-          >
-            <FileText class="h-4 w-4 shrink-0" />
-            文章管理
-          </a>
-        </template>
       </div>
-    </Transition>
+      <template v-if="user && isAdmin">
+        <div class="my-1 border-t border-border/60" />
+        <a
+          href="/admin"
+          role="menuitem"
+          :aria-current="isAdminRoute() ? 'page' : undefined"
+          class="flex min-h-11 items-center gap-2.5 rounded-md px-3 text-sm transition-colors hover:bg-muted/50"
+          :class="isAdminRoute() ? 'bg-muted font-medium text-foreground' : 'text-muted-foreground'"
+          @click="moreOpen = false"
+        >
+          <Settings class="h-4 w-4 shrink-0" />
+          管理工作台
+        </a>
+        <a
+          href="/notifications"
+          role="menuitem"
+          :aria-current="isActive('/notifications') ? 'page' : undefined"
+          class="flex min-h-11 items-center gap-2.5 rounded-md px-3 text-sm transition-colors hover:bg-muted/50"
+          :class="isActive('/notifications') ? 'bg-muted font-medium text-foreground' : 'text-muted-foreground'"
+          @click="moreOpen = false"
+        >
+          <Bell class="h-4 w-4 shrink-0" />
+          管理员站内信
+        </a>
+      </template>
+      <template v-else-if="user && canPost">
+        <div class="my-1 border-t border-border/60" />
+        <a
+          href="/posts/admin"
+          role="menuitem"
+          :aria-current="isActive('/posts/admin') ? 'page' : undefined"
+          class="flex min-h-11 items-center gap-2.5 rounded-md px-3 text-sm transition-colors hover:bg-muted/50"
+          :class="isActive('/posts/admin') ? 'bg-muted font-medium text-foreground' : 'text-muted-foreground'"
+          @click="moreOpen = false"
+        >
+          <FileText class="h-4 w-4 shrink-0" />
+          文章管理
+        </a>
+      </template>
+    </div>
   </div>
 </template>
-
-<style scoped>
-.mobile-menu-enter-active,
-.mobile-menu-leave-active {
-  transition: opacity 140ms ease-out, transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-.mobile-menu-enter-from,
-.mobile-menu-leave-to {
-  opacity: 0;
-  transform: translateY(5px) scale(0.99);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mobile-menu-enter-active,
-  .mobile-menu-leave-active {
-    transition: none;
-  }
-}
-</style>

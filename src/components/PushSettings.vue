@@ -6,10 +6,8 @@
  * 查看和开关。状态来自浏览器真实订阅（isSubscribed），不是猜。
  */
 import { onMounted, ref } from 'vue'
-import { BellOff, BellRing, Loader2 } from 'lucide-vue-next'
 import { isSubscribed, pushPermission, pushSupported, subscribe, unsubscribe } from '../lib/push'
 import { Button } from './ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
 
 type PushPermission = 'granted' | 'denied' | 'default' | 'unsupported'
 
@@ -51,12 +49,10 @@ onMounted(check)
 </script>
 
 <template>
-  <Card>
-    <CardHeader><CardTitle class="text-sm">通知</CardTitle></CardHeader>
-    <CardContent class="space-y-3">
-      <p v-if="!supported" class="text-sm text-muted-foreground">
-        当前浏览器不支持网页推送。
-      </p>
+  <section class="space-y-3">
+    <h2 class="section-title">通知</h2>
+    <div class="surface-card space-y-3 p-4">
+      <p v-if="!supported" class="text-sm text-muted-foreground">当前浏览器不支持网页推送。</p>
       <template v-else>
         <p class="text-sm text-muted-foreground">
           {{ subscribed ? '这台设备会收到公告和通知。' : '开启后，公告和通知会直接发到这台设备。' }}
@@ -65,17 +61,10 @@ onMounted(check)
           通知被浏览器拒绝了——去浏览器设置里把这个站点的通知权限打开再回来开。
         </p>
         <p v-if="error" class="text-sm text-destructive">{{ error }}</p>
-        <Button
-          variant="outline"
-          size="sm"
-          :disabled="busy || permission === 'denied'"
-          @click="toggle"
-        >
-          <Loader2 v-if="busy" class="mr-1.5 h-3.5 w-3.5 animate-spin" />
-          <component :is="subscribed ? BellOff : BellRing" v-else class="mr-1.5 h-3.5 w-3.5" />
-          {{ subscribed ? '关闭这台设备的通知' : '开启通知' }}
+        <Button variant="outline" size="sm" :disabled="busy || permission === 'denied'" @click="toggle">
+          {{ busy ? '处理中…' : subscribed ? '关闭这台设备的通知' : '开启通知' }}
         </Button>
       </template>
-    </CardContent>
-  </Card>
+    </div>
+  </section>
 </template>

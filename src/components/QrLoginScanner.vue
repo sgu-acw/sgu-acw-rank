@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { BrowserQRCodeReader, type IScannerControls } from '@zxing/browser'
-import { Loader2 } from 'lucide-vue-next'
 import ActionNotice from './ui/ActionNotice.vue'
 
 const video = ref<HTMLVideoElement | null>(null)
@@ -93,9 +92,7 @@ onBeforeUnmount(stopCamera)
       playsinline
       aria-label="摄像头扫码画面"
     />
-    <div v-if="starting" class="flex items-center gap-2 text-sm text-muted-foreground" role="status">
-      <Loader2 class="h-4 w-4 animate-spin" />正在启动摄像头
-    </div>
+    <p v-if="starting" class="text-sm text-muted-foreground" role="status">正在启动摄像头…</p>
     <ActionNotice v-else-if="error" :message="error" variant="error" />
     <p v-else class="text-sm text-muted-foreground">将摄像头对准电脑登录页上的二维码</p>
   </div>

@@ -7,7 +7,7 @@
  * 分开写迟早会长歪。
  */
 import { computed } from 'vue'
-import { ArrowRight, Check, ExternalLink, Pencil, Trash2, X } from 'lucide-vue-next'
+import { Check, Pencil, Trash2, X } from 'lucide-vue-next'
 import { difficultyLabel } from '../lib/format'
 import { Input } from './ui/input'
 import { Button } from './ui/button'
@@ -52,22 +52,15 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <div
-    class="flex items-start gap-2.5 px-3 py-2.5 sm:gap-3 sm:px-4 sm:py-3"
-    :class="problem.done && showProgress ? 'bg-emerald-500/5' : ''"
-  >
+  <div class="flex min-w-0 items-start gap-3 px-4 py-3">
     <!-- 完成状态。未登录时整块不渲染，避免显示成「全都没做」。 -->
     <span
       v-if="showProgress"
-      class="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border text-[10px]"
-      :class="
-        problem.done
-          ? 'border-emerald-600/50 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
-          : 'border-border/50 text-transparent'
-      "
+      class="mt-0.5 w-4 shrink-0 text-xs"
+      :class="problem.done ? 'text-emerald-700 dark:text-emerald-400' : 'text-muted-foreground/50'"
       :title="problem.done ? '已解决' : '未解决'"
     >
-      ✓
+      {{ problem.done ? '✓' : '·' }}
     </span>
 
     <div class="min-w-0 flex-1">
@@ -76,30 +69,24 @@ const emit = defineEmits<{
           :href="targetHref"
           :target="isInternal ? undefined : '_blank'"
           :rel="isInternal ? undefined : 'noreferrer'"
-          class="text-sm font-medium underline-offset-4 transition-colors hover:text-primary hover:underline"
-          :class="problem.done && showProgress ? 'text-emerald-700 dark:text-emerald-400' : ''"
+          class="text-sm font-medium underline-offset-4 hover:underline"
         >
           {{ problem.name || problem.key }}
         </a>
-        <span v-if="problem.platform !== LEARN_PLATFORM" class="shrink-0 font-mono text-[11px] text-muted-foreground/60">
+        <span v-if="problem.platform !== LEARN_PLATFORM" class="shrink-0 font-mono text-xs text-muted-foreground">
           {{ problem.key }}
-      </span>
-        <span class="shrink-0 text-[11px] text-muted-foreground/70">
-          {{ platformLabel(problem.platform) }}
         </span>
+        <span class="shrink-0 text-xs text-muted-foreground">{{ platformLabel(problem.platform) }}</span>
         <span
           v-if="difficultyLabel(problem.platform, problem.rating)"
-          class="shrink-0 rounded border border-border/40 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground"
+          class="shrink-0 font-mono text-xs text-muted-foreground"
         >
           {{ difficultyLabel(problem.platform, problem.rating) }}
         </span>
       </div>
 
       <!-- 抓不到题目信息时说清原因，比空着让人以为是 bug 好 -->
-      <p
-        v-if="problem.missing_reason"
-        class="mt-0.5 text-[11px] text-amber-600/80 dark:text-amber-500/80"
-      >
+      <p v-if="problem.missing_reason" class="mt-0.5 text-xs text-amber-700 dark:text-amber-400">
         {{ problem.missing_reason }}
       </p>
 
@@ -108,36 +95,25 @@ const emit = defineEmits<{
         <Input
           :model-value="noteDraft"
           placeholder="备注，如「这题的重点是边界」"
-          class="h-8 flex-1 text-xs"
+          class="flex-1"
           @update:model-value="emit('update:noteDraft', $event)"
           @keyup.enter="emit('saveNote')"
         />
-        <Button size="sm" class="h-8" @click="emit('saveNote')">
+        <Button size="sm" @click="emit('saveNote')">
           <Check class="h-3.5 w-3.5" />
         </Button>
-        <Button variant="ghost" size="sm" class="h-8" @click="emit('cancelNote')">
+        <Button variant="ghost" size="sm" @click="emit('cancelNote')">
           <X class="h-3.5 w-3.5" />
         </Button>
       </div>
-      <p v-else-if="problem.note" class="mt-0.5 text-[11px] text-muted-foreground/70">
-        {{ problem.note }}
-      </p>
+      <p v-else-if="problem.note" class="mt-0.5 text-xs text-muted-foreground">{{ problem.note }}</p>
 
-      <div v-if="problem.tags.length" class="mt-1 flex flex-wrap gap-1">
-        <span
-          v-for="tag in problem.tags"
-          :key="tag"
-          class="rounded bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground"
-        >
-          {{ tag }}
-        </span>
-      </div>
+      <p v-if="problem.tags.length" class="mt-0.5 text-xs text-muted-foreground">
+        {{ problem.tags.join(' · ') }}
+      </p>
     </div>
 
-    <!--
-      管理按钮。排序靠拖拽，所以没有上移下移——两套并排会让人不知道
-      该用哪个。
-    -->
+    <!-- 管理按钮。排序靠拖拽，所以没有上移下移。 -->
     <div v-if="editable" class="flex shrink-0 items-center gap-0.5">
       <IconButton label="改备注" @click="emit('editNote')">
         <Pencil class="h-3.5 w-3.5" />
@@ -146,18 +122,5 @@ const emit = defineEmits<{
         <Trash2 class="h-3.5 w-3.5" />
       </IconButton>
     </div>
-
-    <a
-      v-else
-      :href="targetHref"
-      :target="isInternal ? undefined : '_blank'"
-      :rel="isInternal ? undefined : 'noreferrer'"
-      class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-muted-foreground/50 transition-colors hover:bg-muted hover:text-foreground"
-      :title="isInternal ? '打开站内题目' : '去平台上做这道题'"
-      :aria-label="isInternal ? '打开站内题目' : '去平台上做这道题'"
-    >
-      <ArrowRight v-if="isInternal" class="h-3.5 w-3.5" />
-      <ExternalLink v-else class="h-3.5 w-3.5" />
-    </a>
   </div>
 </template>

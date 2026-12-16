@@ -175,16 +175,14 @@ watch(
 <template>
   <div class="space-y-2">
     <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
-      <span v-if="selected" class="font-mono">
-        {{ selected.date.slice(5) }} · {{ selected.count }} 题
-      </span>
+      <span v-if="selected" class="font-mono">{{ selected.date.slice(5) }} · {{ selected.count }} 题</span>
       <span v-else>还没有练习记录</span>
-      <span class="flex items-center gap-1.5">
+      <span class="flex items-center gap-1">
         少
         <span
           v-for="level in [0, 1, 2, 3, 4]"
           :key="level"
-          class="h-2.5 w-2.5 rounded-[2px]"
+          class="h-2 w-2 rounded-[2px]"
           :class="levelClass(level)"
         />
         多
@@ -203,7 +201,7 @@ watch(
           >
             <span
               v-if="column.monthLabel"
-              class="absolute left-0 top-0 whitespace-nowrap text-[10px] leading-none text-muted-foreground/70"
+              class="absolute left-0 top-0 whitespace-nowrap text-[10px] leading-none text-muted-foreground"
             >
               {{ column.monthLabel }}
             </span>
@@ -224,10 +222,10 @@ watch(
                 v-if="brick"
                 type="button"
                 :aria-label="`${brick.date} 完成 ${brick.count} 题`"
-                class="rounded-[2px] transition-shadow focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                class="rounded-[2px] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
                 :class="[
                   levelClass(brick.level),
-                  selected?.date === brick.date ? 'ring-2 ring-primary/60' : '',
+                  selected?.date === brick.date ? 'ring-1 ring-foreground/40' : '',
                 ]"
                 :style="{ width: `${cellSize}px`, height: `${cellSize}px` }"
                 @mouseenter="select(brick)"

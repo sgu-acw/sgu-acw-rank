@@ -7,14 +7,12 @@
  * 页面上什么都不说，看起来像卡住了。这里把搜索框常驻，失败时给出提示。
  */
 import { ref, onMounted, computed } from 'vue'
-import { AlertCircle, ExternalLink, Loader2, Search } from 'lucide-vue-next'
-import { fetchOneUserInfoStructured, fetchUserRating, getRatingHexColor } from '../lib/cfapi'
+import { fetchOneUserInfoStructured, fetchUserRating } from '../lib/cfapi'
 import type { User } from '../lib/interfaces/cfapi'
-import { Alert } from './ui/alert'
 import { Button } from './ui/button'
-import { Card, CardContent } from './ui/card'
 import { Avatar } from './ui/avatar'
 import { Input } from './ui/input'
+import ActionNotice from './ui/ActionNotice.vue'
 
 const searchHandle = ref('')
 const user = ref<User | null>(null)
@@ -22,7 +20,6 @@ const ratingHistory = ref<number[]>([])
 const searching = ref(false)
 const error = ref('')
 
-const rankColor = computed(() => (user.value ? getRatingHexColor(user.value.rating) : undefined))
 const historyStart = computed(() => ratingHistory.value[0] ?? 0)
 const historyEnd = computed(() => ratingHistory.value.at(-1) ?? 0)
 
@@ -83,12 +80,6 @@ const sparklinePath = computed(() => {
   return catmullRomToBezier(getSparklinePoints(ratingHistory.value))
 })
 
-const sparklineAreaPath = computed(() => {
-  if (ratingHistory.value.length < 2) return ''
-  const curvePath = catmullRomToBezier(getSparklinePoints(ratingHistory.value))
-  return `${curvePath} L ${SPARK_WIDTH - SPARK_PADDING},${SPARK_HEIGHT} L ${SPARK_PADDING},${SPARK_HEIGHT} Z`
-})
-
 async function searchUser() {
   const handle = searchHandle.value.trim()
   if (!handle || searching.value) return
@@ -145,83 +136,61 @@ onMounted(async () => {
         @keyup.enter="searchUser"
       />
       <Button type="submit" class="shrink-0" :disabled="searching || !searchHandle.trim()">
-        <Loader2 v-if="searching" class="mr-1.5 h-4 w-4 animate-spin" />
-        <Search v-else class="mr-1.5 h-4 w-4" />
-        {{ searching ? '查询中' : '查询' }}
+        {{ searching ? '查询中…' : '查询' }}
       </Button>
     </form>
 
-    <Alert v-if="error" variant="destructive" class="flex items-start gap-2">
-      <AlertCircle class="h-4 w-4 shrink-0 translate-y-0.5" />
-      <span class="text-sm">{{ error }}</span>
-    </Alert>
+    <ActionNotice :message="error" variant="error" />
 
-    <Card v-if="user">
-      <CardContent class="space-y-4 p-5">
-        <div class="flex items-center gap-4">
-          <Avatar :src="user.titlePhoto" :alt="user.handle" size="72" class="shrink-0" />
-          <div class="min-w-0 flex-1">
-            <p class="text-xs font-medium" :style="{ color: rankColor }">{{ user.rank }}</p>
-            <h2 class="truncate text-lg font-semibold tracking-tight">{{ user.handle }}</h2>
-            <p v-if="user.organization" class="mt-0.5 truncate text-xs text-muted-foreground">
-              {{ user.organization }}
-            </p>
-          </div>
-          <a
-            :href="`https://codeforces.com/profile/${user.handle}`"
-            target="_blank"
-            rel="noreferrer"
-            class="inline-flex shrink-0 items-center gap-0.5 text-xs text-muted-foreground transition-colors hover:text-primary"
-          >
-            主页
-            <ExternalLink class="h-3 w-3" />
-          </a>
+    <section v-if="user" class="surface-card space-y-4 p-4">
+      <div class="flex items-center gap-4">
+        <Avatar :src="user.titlePhoto" :alt="user.handle" size="64" class="shrink-0" />
+        <div class="min-w-0 flex-1">
+          <h2 class="truncate text-lg font-semibold tracking-tight">{{ user.handle }}</h2>
+          <p class="text-xs text-muted-foreground">
+            {{ user.rank }}
+            <template v-if="user.organization"> · {{ user.organization }}</template>
+          </p>
         </div>
+        <a
+          :href="`https://codeforces.com/profile/${user.handle}`"
+          target="_blank"
+          rel="noreferrer"
+          class="shrink-0 text-xs text-muted-foreground hover:text-foreground"
+        >
+          主页
+        </a>
+      </div>
 
-        <!-- 几个关键数字。和首页的统计卡一样，用分隔线切成格子。 -->
-        <div class="grid grid-cols-3 divide-x divide-border/40 rounded-md border border-border/40">
-          <div class="px-4 py-3">
-            <p class="text-xs text-muted-foreground">当前 Rating</p>
-            <p class="mt-1 font-mono text-lg font-semibold tabular-nums" :style="{ color: rankColor }">
-              {{ user.rating }}
-            </p>
-          </div>
-          <div class="px-4 py-3">
-            <p class="text-xs text-muted-foreground">最高 Rating</p>
-            <p class="mt-1 font-mono text-lg font-semibold tabular-nums">{{ user.maxRating }}</p>
-            <p class="text-[11px] text-muted-foreground">{{ maxRank }}</p>
-          </div>
-          <div class="px-4 py-3">
-            <p class="text-xs text-muted-foreground">好友数</p>
-            <p class="mt-1 font-mono text-lg font-semibold tabular-nums">{{ user.friendOfCount }}</p>
-          </div>
+      <div class="grid grid-cols-3 gap-4 border-t border-border/50 pt-4">
+        <div>
+          <p class="stat-label">当前 Rating</p>
+          <p class="mt-1 font-mono text-lg font-semibold tabular-nums">{{ user.rating }}</p>
         </div>
-
-        <div v-if="ratingHistory.length >= 2">
-          <div class="flex items-baseline justify-between gap-2">
-            <h3 class="text-sm font-medium">Rating 变化</h3>
-            <span class="font-mono text-[11px] text-muted-foreground">
-              {{ historyStart }} → {{ historyEnd }} · {{ ratingHistory.length }} 场
-            </span>
-          </div>
-          <svg viewBox="0 0 600 100" class="mt-2 h-24 w-full" preserveAspectRatio="none" aria-label="Rating 变化折线">
-            <defs>
-              <linearGradient id="sparkGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="rgb(59,130,246)" stop-opacity="0.25" />
-                <stop offset="100%" stop-color="rgb(59,130,246)" stop-opacity="0" />
-              </linearGradient>
-            </defs>
-            <path :d="sparklineAreaPath" fill="url(#sparkGrad)" />
-            <path :d="sparklinePath" fill="none" stroke="rgb(59,130,246)" stroke-width="2" />
-          </svg>
+        <div>
+          <p class="stat-label">最高 Rating</p>
+          <p class="mt-1 font-mono text-lg font-semibold tabular-nums">{{ user.maxRating }}</p>
+          <p class="text-xs text-muted-foreground">{{ maxRank }}</p>
         </div>
-      </CardContent>
-    </Card>
+        <div>
+          <p class="stat-label">好友数</p>
+          <p class="mt-1 font-mono text-lg font-semibold tabular-nums">{{ user.friendOfCount }}</p>
+        </div>
+      </div>
 
-    <Card v-else-if="!searching && !error">
-      <CardContent class="py-10 text-center text-sm text-muted-foreground">
-        输入 Handle 后，资料会显示在这里
-      </CardContent>
-    </Card>
+      <div v-if="ratingHistory.length >= 2" class="border-t border-border/50 pt-4">
+        <div class="section-header">
+          <h3 class="section-title">Rating 变化</h3>
+          <span class="font-mono text-xs text-muted-foreground">
+            {{ historyStart }} → {{ historyEnd }} · {{ ratingHistory.length }} 场
+          </span>
+        </div>
+        <svg viewBox="0 0 600 100" class="mt-2 h-24 w-full text-muted-foreground" preserveAspectRatio="none" aria-label="Rating 变化折线">
+          <path :d="sparklinePath" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+        </svg>
+      </div>
+    </section>
+
+    <p v-else-if="!searching && !error" class="py-8 text-sm text-muted-foreground">输入 Handle 后，资料会显示在这里</p>
   </div>
 </template>

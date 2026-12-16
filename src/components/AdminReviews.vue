@@ -181,9 +181,9 @@ function roleLabel(role: string): string {
 function statusMeta(status: ReviewRequestRecord['status']) {
   switch (status) {
     case 'pending':
-      return { label: '待审核', cls: 'border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-400', icon: Clock }
+      return { label: '待审核', cls: 'text-amber-700 dark:text-amber-400', icon: Clock }
     case 'approved':
-      return { label: '已通过', cls: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400', icon: CheckCircle2 }
+      return { label: '已通过', cls: 'text-emerald-700 dark:text-emerald-400', icon: CheckCircle2 }
     case 'rejected':
       return { label: '已驳回', cls: 'border-destructive/40 bg-destructive/10 text-destructive', icon: XCircle }
     default:
@@ -389,7 +389,7 @@ onMounted(async () => {
                   :class="
                     item.kind === 'registration'
                       ? 'border-sky-500/35 bg-sky-500/10 text-sky-700 dark:text-sky-400'
-                      : 'border-violet-500/35 bg-violet-500/10 text-violet-700 dark:text-violet-400'
+                      : 'text-amber-700 dark:text-amber-400'
                   "
                 >
                   <UserPlus v-if="item.kind === 'registration'" class="h-3 w-3" />

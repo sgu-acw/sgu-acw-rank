@@ -44,17 +44,17 @@ const TABS = [
       当前项始终有底色和 aria-current，用户不会因为页面变窄而丢失上下文。
     -->
     <nav
-      class="-mx-3 flex min-w-0 gap-0.5 overflow-x-auto border-y border-border/40 bg-muted/20 px-3 py-1.5 sm:mx-0 sm:rounded-lg sm:border sm:bg-muted/40 sm:px-0 sm:py-0.5"
+      class="-mx-3 flex min-w-0 gap-0.5 overflow-x-auto border-y border-border/60 bg-muted/30 px-3 py-1.5 sm:mx-0 sm:rounded-lg sm:border sm:px-1 sm:py-1"
       aria-label="管理工作台"
     >
       <a
         v-for="tab in TABS"
         :key="tab.key"
         :href="tab.href"
-        class="flex min-h-9 shrink-0 items-center gap-2 rounded-md px-3 text-sm font-medium transition-colors duration-150 ease-[var(--ease-out)] active:scale-[0.98] sm:min-h-8"
+        class="flex min-h-9 shrink-0 items-center gap-2 rounded-md px-3 text-sm font-medium transition-colors sm:min-h-9"
         :class="
           active === tab.key
-            ? 'bg-card text-foreground shadow-sm'
+            ? 'bg-card text-foreground'
             : 'text-muted-foreground hover:bg-accent/70 hover:text-foreground'
         "
         :aria-current="active === tab.key ? 'page' : undefined"

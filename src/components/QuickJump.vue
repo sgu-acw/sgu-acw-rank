@@ -222,13 +222,13 @@ onUnmounted(() => {
     <Transition name="quick-jump">
       <div
         v-if="open"
-        class="fixed inset-0 z-[100] flex items-start justify-center bg-background/60 px-3 pt-[12vh] backdrop-blur-sm"
+        class="fixed inset-0 z-[100] flex items-start justify-center bg-background/60 px-3 pt-[12vh]"
         role="dialog"
         aria-modal="true"
         aria-label="快速跳转页面"
         @click.self="closePalette"
       >
-        <div class="w-full max-w-lg overflow-hidden rounded-xl border border-border bg-popover shadow-2xl">
+        <div class="w-full max-w-lg overflow-hidden rounded-lg border border-border/60 bg-popover shadow-lg">
           <div class="flex items-center gap-2.5 border-b border-border/70 px-3.5 py-3">
             <Search class="h-4 w-4 shrink-0 text-muted-foreground" />
             <input
@@ -251,7 +251,7 @@ onUnmounted(() => {
               v-for="(item, idx) in filtered"
               :key="item.route"
               type="button"
-              class="flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors"
+              class="flex min-h-11 w-full items-center gap-3 rounded-md px-3 py-2 text-left text-sm transition-colors"
               :class="idx === activeIndex ? 'bg-accent text-accent-foreground' : 'text-foreground hover:bg-accent/60'"
               @mouseenter="activeIndex = idx"
               @click="go(item.route)"

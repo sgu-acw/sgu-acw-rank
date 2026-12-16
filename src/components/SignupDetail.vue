@@ -1,9 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { AlertCircle, ArrowLeft, CheckCircle2, Loader2, LogIn, Trash2 } from 'lucide-vue-next'
-import { Alert } from './ui/alert'
 import { Button } from './ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
 import { Input } from './ui/input'
 import ActionNotice from './ui/ActionNotice.vue'
 import AccessGate from './AccessGate.vue'
@@ -159,32 +156,18 @@ onMounted(async () => {
   />
 
   <div v-else class="page-shell-reading">
-    <a href="/signups" class="inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
-      <ArrowLeft class="h-4 w-4" />全部报名
-    </a>
+    <a href="/signups" class="inline-flex min-h-11 items-center text-sm text-muted-foreground hover:text-foreground">← 全部报名</a>
 
-    <Alert v-if="error" variant="destructive" class="flex items-start gap-2">
-      <AlertCircle class="h-4 w-4 shrink-0 translate-y-0.5" />
-      <span class="text-sm">{{ error }}</span>
-    </Alert>
+    <ActionNotice :message="error" variant="error" />
     <ActionNotice :message="notice" />
 
-    <div v-if="loading" class="flex items-center gap-2 py-10 text-sm text-muted-foreground">
-      <Loader2 class="h-4 w-4 animate-spin" />正在读取…
-    </div>
+    <p v-if="loading" class="py-8 text-sm text-muted-foreground">正在读取…</p>
 
     <template v-else-if="signup">
-      <div class="space-y-2">
+      <header class="space-y-1.5">
         <div class="flex flex-wrap items-baseline gap-x-2">
-          <h1 class="text-xl font-semibold">{{ signup.name }}</h1>
-          <span
-            class="text-xs font-medium"
-            :class="{
-              'text-emerald-600 dark:text-emerald-500': signup.my_entry,
-              'text-primary': !signup.my_entry && currentStatus === 'open',
-              'text-muted-foreground': currentStatus !== 'open' && !signup.my_entry,
-            }"
-          >
+          <h1 class="page-title">{{ signup.name }}</h1>
+          <span class="text-xs font-medium" :class="signup.my_entry ? 'text-emerald-700 dark:text-emerald-400' : currentStatus === 'open' ? 'text-foreground' : 'text-muted-foreground'">
             {{ signup.my_entry ? '已报名' : currentStatus === 'open' ? '报名中' : currentStatus === 'upcoming' ? '未开始' : '已截止' }}
           </span>
         </div>
@@ -197,148 +180,126 @@ onMounted(async () => {
           <template v-for="(p, i) in signup.required_platforms" :key="p"><template v-if="i">、</template><span class="font-medium">{{ PLATFORM_META[p]?.label ?? p }}</span></template>
         </p>
         <p v-if="signup.required_years.length" class="text-sm text-muted-foreground">入学年级：{{ signup.required_years.join('、') }} 级</p>
-        <p v-if="signup.description" class="whitespace-pre-wrap text-sm leading-relaxed text-muted-foreground">{{ signup.description }}</p>
-      </div>
+        <p v-if="signup.description" class="whitespace-pre-wrap pt-1 text-sm leading-relaxed text-muted-foreground">{{ signup.description }}</p>
+      </header>
 
       <!-- 已报名：先看自己的答案 -->
-      <Card v-if="signup.my_entry && !editing">
-        <CardHeader class="pb-2">
-          <CardTitle class="flex items-center gap-1.5 text-sm"><CheckCircle2 class="h-4 w-4 text-emerald-600 dark:text-emerald-500" />我的报名</CardTitle>
-        </CardHeader>
-        <CardContent class="space-y-3">
-          <dl class="space-y-2 text-sm">
-            <div v-for="f in signup.fields" :key="f.key" class="flex justify-between gap-4">
-              <dt class="shrink-0 text-muted-foreground">{{ f.label }}</dt>
-              <dd class="min-w-0 text-right">
-                {{ f.type === 'checkbox' ? (answers[f.key] ? '是' : '否') : Array.isArray(answers[f.key]) ? (answers[f.key] as string[]).join('、') || '—' : (answers[f.key] || '—') }}
-              </dd>
-            </div>
-          </dl>
-          <div v-if="currentStatus === 'open'" class="flex gap-2">
-            <Button size="sm" variant="outline" :disabled="busy" @click="editing = true">修改报名信息</Button>
-            <Button size="sm" variant="ghost" class="text-destructive hover:text-destructive" :disabled="busy" @click="withdraw">
-              <Trash2 class="mr-1 h-3.5 w-3.5" />撤销报名
-            </Button>
+      <section v-if="signup.my_entry && !editing" class="surface-card space-y-3 p-4">
+        <h2 class="section-title">我的报名</h2>
+        <dl class="space-y-2 text-sm">
+          <div v-for="f in signup.fields" :key="f.key" class="flex justify-between gap-4">
+            <dt class="shrink-0 text-muted-foreground">{{ f.label }}</dt>
+            <dd class="min-w-0 text-right">
+              {{ f.type === 'checkbox' ? (answers[f.key] ? '是' : '否') : Array.isArray(answers[f.key]) ? (answers[f.key] as string[]).join('、') || '—' : (answers[f.key] || '—') }}
+            </dd>
           </div>
-        </CardContent>
-      </Card>
+        </dl>
+        <div v-if="currentStatus === 'open'" class="flex gap-2 pt-1">
+          <Button size="sm" variant="outline" :disabled="busy" @click="editing = true">修改报名信息</Button>
+          <Button size="sm" variant="ghost" class="text-destructive hover:text-destructive" :disabled="busy" @click="withdraw">撤销报名</Button>
+        </div>
+      </section>
 
       <!-- 表单：未报名的人填，已报名的点修改后也是这份 -->
-      <Card v-else-if="currentStatus === 'open' && (!signup.my_entry || editing)">
-        <CardContent class="space-y-4 py-5">
-          <p v-if="full" class="rounded-md bg-muted px-3 py-2 text-sm text-muted-foreground">名额已满</p>
-          <div v-else-if="!user" class="flex items-center gap-3">
-            <LogIn class="h-4 w-4 text-muted-foreground" />
-            <p class="mr-auto text-sm text-muted-foreground">登录后可以报名</p>
-            <a href="/login" class="rounded-md bg-primary px-4 py-2 text-sm text-primary-foreground">登录</a>
-          </div>
-          <p v-else-if="!yearEligible" class="text-sm text-muted-foreground">你的入学年级不在本次报名范围内。</p>
-          <form v-else class="space-y-4" @submit.prevent="submit">
-            <fieldset :disabled="busy" class="min-w-0 space-y-4">
-            <div v-for="f in signup.fields" :key="f.key" class="space-y-1.5">
-              <label :for="`signup-field-${f.key}`" class="block text-sm font-medium">
-                {{ f.label }}
-                <span v-if="f.required" class="text-destructive">*</span>
-              </label>
-              <p v-if="f.hint" class="text-xs text-muted-foreground">{{ f.hint }}</p>
+      <section v-else-if="currentStatus === 'open' && (!signup.my_entry || editing)" class="surface-card space-y-4 p-4">
+        <p v-if="full" class="text-sm text-muted-foreground">名额已满</p>
+        <div v-else-if="!user" class="flex flex-wrap items-center gap-3">
+          <p class="mr-auto text-sm text-muted-foreground">登录后可以报名</p>
+          <a href="/login" class="inline-flex min-h-11 items-center rounded-md bg-primary px-4 text-sm text-primary-foreground hover:bg-primary/90">登录</a>
+        </div>
+        <p v-else-if="!yearEligible" class="text-sm text-muted-foreground">你的入学年级不在本次报名范围内。</p>
+        <form v-else class="space-y-4" @submit.prevent="submit">
+          <fieldset :disabled="busy" class="min-w-0 space-y-4">
+          <div v-for="f in signup.fields" :key="f.key" class="space-y-1.5">
+            <label :for="`signup-field-${f.key}`" class="block text-sm font-medium">
+              {{ f.label }}
+              <span v-if="f.required" class="text-destructive">*</span>
+            </label>
+            <p v-if="f.hint" class="text-xs text-muted-foreground">{{ f.hint }}</p>
 
-              <Input
-                v-if="f.type === 'text'"
-                :id="`signup-field-${f.key}`"
-                v-model="answers[f.key] as string"
-                class="min-h-11"
-                :placeholder="f.hint"
-              />
-              <textarea
-                v-else-if="f.type === 'textarea'"
-                :id="`signup-field-${f.key}`"
-                v-model="answers[f.key] as string"
-                rows="3"
-                class="form-textarea"
-                :placeholder="f.hint"
-              />
-              <Input
-                v-else-if="f.type === 'number'"
-                :id="`signup-field-${f.key}`"
-                v-model="answers[f.key] as string"
-                type="number"
-                class="min-h-11"
-              />
-              <Input
-                v-else-if="f.type === 'phone'"
-                :id="`signup-field-${f.key}`"
-                v-model="answers[f.key] as string"
-                type="tel"
-                inputmode="numeric"
-                maxlength="11"
-                placeholder="11 位手机号"
-                class="min-h-11"
-              />
-              <Input
-                v-else-if="f.type === 'email'"
-                :id="`signup-field-${f.key}`"
-                v-model="answers[f.key] as string"
-                type="email"
-                placeholder="name@example.com"
-                class="min-h-11"
-              />
-              <select
-                v-else-if="f.type === 'select'"
-                :id="`signup-field-${f.key}`"
-                v-model="answers[f.key] as string"
-                class="form-select"
-              >
-                <option value="">请选择</option>
-                <option v-for="o in f.options" :key="o" :value="o">{{ o }}</option>
-              </select>
-              <div v-else-if="f.type === 'multiselect'" class="space-y-1">
-                <label
-                  v-for="o in f.options"
-                  :key="o"
-                  class="flex min-h-9 cursor-pointer items-center gap-2.5"
-                >
-                  <input
-                    type="checkbox"
-                    class="h-5 w-5 rounded border-input accent-primary"
-                    :checked="(answers[f.key] as string[]).includes(o)"
-                    @change="(e) => {
-                      const arr = answers[f.key] as string[]
-                      const on = (e.target as HTMLInputElement).checked
-                      answers[f.key] = on ? [...arr, o] : arr.filter((v) => v !== o)
-                    }"
-                  />
-                  <span class="text-sm">{{ o }}</span>
-                </label>
-              </div>
-              <label v-else-if="f.type === 'checkbox'" class="flex min-h-11 cursor-pointer items-center gap-2.5">
+            <Input
+              v-if="f.type === 'text'"
+              :id="`signup-field-${f.key}`"
+              v-model="answers[f.key] as string"
+              :placeholder="f.hint"
+            />
+            <textarea
+              v-else-if="f.type === 'textarea'"
+              :id="`signup-field-${f.key}`"
+              v-model="answers[f.key] as string"
+              rows="3"
+              class="form-textarea"
+              :placeholder="f.hint"
+            />
+            <Input
+              v-else-if="f.type === 'number'"
+              :id="`signup-field-${f.key}`"
+              v-model="answers[f.key] as string"
+              type="number"
+            />
+            <Input
+              v-else-if="f.type === 'phone'"
+              :id="`signup-field-${f.key}`"
+              v-model="answers[f.key] as string"
+              type="tel"
+              inputmode="numeric"
+              maxlength="11"
+              placeholder="11 位手机号"
+            />
+            <Input
+              v-else-if="f.type === 'email'"
+              :id="`signup-field-${f.key}`"
+              v-model="answers[f.key] as string"
+              type="email"
+              placeholder="name@example.com"
+            />
+            <select
+              v-else-if="f.type === 'select'"
+              :id="`signup-field-${f.key}`"
+              v-model="answers[f.key] as string"
+              class="form-select"
+            >
+              <option value="">请选择</option>
+              <option v-for="o in f.options" :key="o" :value="o">{{ o }}</option>
+            </select>
+            <div v-else-if="f.type === 'multiselect'" class="space-y-1">
+              <label v-for="o in f.options" :key="o" class="flex min-h-11 cursor-pointer items-center gap-2.5">
                 <input
-                  v-model="answers[f.key] as boolean"
                   type="checkbox"
-                  class="h-5 w-5 rounded border-input accent-primary"
+                  class="h-4 w-4 rounded border-input accent-primary"
+                  :checked="(answers[f.key] as string[]).includes(o)"
+                  @change="(e) => {
+                    const arr = answers[f.key] as string[]
+                    const on = (e.target as HTMLInputElement).checked
+                    answers[f.key] = on ? [...arr, o] : arr.filter((v) => v !== o)
+                  }"
                 />
-                <span class="text-sm">是</span>
+                <span class="text-sm">{{ o }}</span>
               </label>
             </div>
-            </fieldset>
-            <div class="flex flex-wrap gap-2">
-              <Button type="submit" :disabled="busy || !canSubmit">
-                <Loader2 v-if="busy" class="mr-2 h-4 w-4 animate-spin" />
-                {{ editing ? '保存修改' : '报名' }}
-              </Button>
-              <Button v-if="editing" variant="outline" :disabled="busy" @click="cancelEdit">取消</Button>
-            </div>
-          </form>
-        </CardContent>
-      </Card>
+            <label v-else-if="f.type === 'checkbox'" class="flex min-h-11 cursor-pointer items-center gap-2.5">
+              <input
+                v-model="answers[f.key] as boolean"
+                type="checkbox"
+                class="h-4 w-4 rounded border-input accent-primary"
+              />
+              <span class="text-sm">是</span>
+            </label>
+          </div>
+          </fieldset>
+          <div class="flex flex-wrap gap-2">
+            <Button type="submit" :disabled="busy || !canSubmit">{{ busy ? '提交中…' : editing ? '保存修改' : '报名' }}</Button>
+            <Button v-if="editing" variant="outline" :disabled="busy" @click="cancelEdit">取消</Button>
+          </div>
+        </form>
+      </section>
 
-      <Card v-else-if="currentStatus === 'upcoming'">
-        <CardContent class="py-6 text-center text-sm text-muted-foreground">
-          报名还没开始，{{ fmt(signup.open_at) }} 开放
-        </CardContent>
-      </Card>
-      <Card v-else-if="currentStatus === 'closed'">
-        <CardContent class="py-6 text-center text-sm text-muted-foreground">报名已截止</CardContent>
-      </Card>
+      <section v-else-if="currentStatus === 'upcoming'" class="surface-card px-4 py-6 text-center text-sm text-muted-foreground">
+        报名还没开始，{{ fmt(signup.open_at) }} 开放
+      </section>
+      <section v-else-if="currentStatus === 'closed'" class="surface-card px-4 py-6 text-center text-sm text-muted-foreground">
+        报名已截止
+      </section>
     </template>
   </div>
 </template>

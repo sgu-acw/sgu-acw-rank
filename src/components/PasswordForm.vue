@@ -6,12 +6,10 @@
  * 所以这里要求先验证当前密码，改完其他设备的登录会被踢掉。
  */
 import { computed, ref } from 'vue'
-import { AlertCircle, Check, Loader2 } from 'lucide-vue-next'
-import { Alert } from './ui/alert'
 import { Button } from './ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
 import { Input } from './ui/input'
 import { ApiError, authApi } from '../lib/api'
+import ActionNotice from './ui/ActionNotice.vue'
 
 const current = ref('')
 const next = ref('')
@@ -60,67 +58,37 @@ async function submit() {
 </script>
 
 <template>
-  <Card>
-    <CardHeader class="pb-3">
-      <CardTitle class="text-sm font-medium">修改密码</CardTitle>
-    </CardHeader>
-
-    <CardContent class="space-y-4">
-      <Alert v-if="error" variant="destructive" class="flex items-start gap-2">
-        <AlertCircle class="h-4 w-4 shrink-0 translate-y-0.5" />
-        <span class="text-sm">{{ error }}</span>
-      </Alert>
-      <Alert v-if="done" class="flex items-start gap-2">
-        <Check class="h-4 w-4 shrink-0 translate-y-0.5" />
-        <span class="text-sm">密码已修改，其他设备的登录已退出</span>
-      </Alert>
+  <section class="space-y-3">
+    <h2 class="section-title">修改密码</h2>
+    <div class="surface-card space-y-4 p-4">
+      <ActionNotice :message="error" variant="error" />
+      <p v-if="done" class="text-sm text-emerald-700 dark:text-emerald-400">密码已修改，其他设备的登录已退出</p>
 
       <form class="space-y-3" @submit.prevent="submit">
         <div class="space-y-1.5">
-          <label for="current-password" class="text-xs font-medium">当前密码</label>
-          <Input
-            id="current-password"
-            v-model="current"
-            type="password"
-            autocomplete="current-password"
-          />
+          <label for="current-password" class="text-sm font-medium">当前密码</label>
+          <Input id="current-password" v-model="current" type="password" autocomplete="current-password" />
         </div>
 
         <div class="space-y-1.5">
-          <label for="new-password" class="text-xs font-medium">新密码</label>
-          <Input
-            id="new-password"
-            v-model="next"
-            type="password"
-            placeholder="至少 8 位"
-            autocomplete="new-password"
-          />
+          <label for="new-password" class="text-sm font-medium">新密码</label>
+          <Input id="new-password" v-model="next" type="password" placeholder="至少 8 位" autocomplete="new-password" />
         </div>
 
         <div class="space-y-1.5">
-          <label for="confirm-password" class="text-xs font-medium">再输一次</label>
-          <Input
-            id="confirm-password"
-            v-model="confirm"
-            type="password"
-            autocomplete="new-password"
-          />
+          <label for="confirm-password" class="text-sm font-medium">再输一次</label>
+          <Input id="confirm-password" v-model="confirm" type="password" autocomplete="new-password" />
           <p v-if="mismatch" class="text-xs text-destructive">两次输入不一致</p>
         </div>
 
-        <Button type="submit" class="w-full" :disabled="!canSubmit">
-          <Loader2 v-if="submitting" class="mr-2 h-4 w-4 animate-spin" />
-          修改密码
-        </Button>
+        <Button type="submit" :disabled="!canSubmit">{{ submitting ? '提交中…' : '修改密码' }}</Button>
 
-        <p v-if="blockedReason" class="text-center text-xs text-muted-foreground">
-          {{ blockedReason }}
-        </p>
+        <p v-if="blockedReason" class="text-xs text-muted-foreground">{{ blockedReason }}</p>
       </form>
 
       <p class="text-xs text-muted-foreground">
         忘记密码只能找管理员重置——账号以学号为名，没有绑定邮箱，无法自助找回。
       </p>
-    </CardContent>
-  </Card>
+    </div>
+  </section>
 </template>

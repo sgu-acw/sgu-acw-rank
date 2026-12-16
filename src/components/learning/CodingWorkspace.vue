@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
-import { Play, Square, Settings2, Download, Upload, Copy, RotateCcw, LoaderCircle, Send } from 'lucide-vue-next'
+import { Settings2 } from 'lucide-vue-next'
 import { TabsRoot, TabsList, TabsTrigger, TabsContent } from 'radix-vue'
 import { environments, starter, loadLastEnv, saveLastEnv, type Environment, type JudgeResult, type Progress, type Problem } from '../../lib/learning/types'
 import { useLearningRuntime } from '../../lib/learning/runtime'
@@ -308,9 +308,9 @@ onUnmounted(() => {
       <Button variant="outline" :disabled="!!busy" @click="runtime.connect">重新连接</Button>
     </div>
     <div v-else-if="!ready" class="workspace-runtime">
-      <LoaderCircle v-if="!catalog" class="h-4 w-4 shrink-0 animate-spin" />
-      <Download v-else class="h-4 w-4 shrink-0" />
-      <span class="min-w-0 flex-1">{{ !catalog ? '正在连接运行环境…' : !runtimePackage?.available ? runtimePackage?.reason || '当前语言暂不可用' : `${selectedLanguage} 语言包尚未安装，代码仍可编辑。` }}</span>
+      <span class="min-w-0 flex-1">
+        {{ !catalog ? '正在连接运行环境…' : !runtimePackage?.available ? runtimePackage?.reason || '当前语言暂不可用' : `${selectedLanguage} 语言包尚未安装，代码仍可编辑。` }}
+      </span>
       <a v-if="catalog && runtimePackage?.available" href="/learn/runtimes" class="min-h-11 shrink-0 content-center font-medium underline underline-offset-4">安装语言包</a>
     </div>
     <div ref="editorHost" class="workspace-code" :style="{ height: `${editorHeight}px` }">
@@ -346,13 +346,13 @@ onUnmounted(() => {
         <TabsContent value="history" class="outline-none"><SnapshotPane :bucket="bucket" :environment="environment" :current="source" :disabled="!!busy" :revision="historyRevision" @restore="restoreSource" /></TabsContent>
         <TabsContent v-if="submitted || busy === 'submit'" value="submission" class="outline-none">
           <section class="space-y-2 p-4" aria-label="提交结果" aria-live="polite">
-            <div v-if="busy === 'submit'" class="flex items-center gap-2 py-2 text-sm text-muted-foreground"><LoaderCircle class="h-4 w-4 animate-spin" />正在评测…</div>
+            <p v-if="busy === 'submit'" class="py-2 text-sm text-muted-foreground">正在评测…</p>
             <template v-else-if="submitted && submissionStatus">
               <p class="text-sm font-semibold" :class="submissionStatus.cls">
                 {{ submissionStatus.text }}
                 <span class="ml-1 font-normal text-muted-foreground">{{ passed }} / {{ submitted.total }} 测试点通过</span>
               </p>
-              <p v-if="source !== submittedCode || environment !== submittedEnv" class="text-xs text-amber-600 dark:text-amber-400">代码或语言已修改，此结果对应上次提交。</p>
+              <p v-if="source !== submittedCode || environment !== submittedEnv" class="text-xs text-amber-700 dark:text-amber-400">代码或语言已修改，此结果对应上次提交。</p>
               <pre v-if="submitted.verdict === 'CE'" class="test-data text-destructive">{{ submitted.diagnostic || '请检查编译诊断。' }}</pre>
               <p class="text-xs text-muted-foreground">{{ synced ? '本次提交已同步到练习记录。' : !user ? '登录后重新提交，可保存练习记录。' : pendingRecord ? '本次提交尚未同步，暂未计入练习记录和集训成绩。' : '' }}</p>
               <Button v-if="pendingRecord && !synced && user" variant="outline" :disabled="syncing" @click="syncRecord">{{ syncing ? '同步中…' : '重试同步记录' }}</Button>
@@ -365,9 +365,9 @@ onUnmounted(() => {
     <div class="workspace-actions">
       <p v-if="progress" class="min-w-0 flex-1 text-xs text-muted-foreground" role="status">{{ progress.phase }}<span v-if="progress.points"> · {{ progress.point || 0 }} / {{ progress.points }}</span></p>
       <span v-else class="hidden min-w-0 flex-1 text-xs text-muted-foreground sm:block">{{ dockTab === 'tty' ? '交互输入 · 实时输出' : problem ? `每点 ${problem.content.time_ms} ms` : `${timeMs / 1000}s 时限 · ${checker === 'tokens' ? '忽略空白比较' : '逐字比较'}` }}</span>
-      <Button v-if="busy" variant="outline" class="ml-auto" @click="stop"><Square class="mr-2 h-3.5 w-3.5" />停止</Button>
-      <Button v-else variant="outline" :disabled="!canRunActive" :title="runDisabledReason || 'Ctrl / ⌘ + Enter'" class="ml-auto" @click="runActive"><Play class="mr-2 h-3.5 w-3.5" />{{ dockTab === 'tty' ? '运行终端' : '运行测试' }}</Button>
-      <Button v-if="problem" :disabled="!canSubmit" :title="pendingRecord ? '请先同步上次提交记录' : 'Ctrl / ⌘ + Shift + Enter'" @click="execute('submit')"><Send class="mr-2 h-3.5 w-3.5" />提交代码</Button>
+      <Button v-if="busy" variant="outline" class="ml-auto" @click="stop">停止</Button>
+      <Button v-else variant="outline" :disabled="!canRunActive" :title="runDisabledReason || 'Ctrl / ⌘ + Enter'" class="ml-auto" @click="runActive">{{ dockTab === 'tty' ? '运行终端' : '运行测试' }}</Button>
+      <Button v-if="problem" :disabled="!canSubmit" :title="pendingRecord ? '请先同步上次提交记录' : 'Ctrl / ⌘ + Shift + Enter'" @click="execute('submit')">提交代码</Button>
     </div>
     <WorkspaceDialog v-model:open="settingsOpen" title="编辑器设置与文件" description="设置自动保存在此浏览器，对云端 IDE 和做题页同时生效。">
       <div class="space-y-6">
@@ -378,8 +378,8 @@ onUnmounted(() => {
           <label class="flex min-h-11 items-center gap-3 text-sm"><input v-model="preferences.wrap" type="checkbox" class="h-4 w-4 accent-current" />自动折行</label>
         </div>
         <div v-if="!problem" class="grid gap-4 border-t pt-5 sm:grid-cols-2"><div><label for="run-time" class="mb-2 block text-sm">每点运行时限</label><select id="run-time" v-model="timeMs" :disabled="!!busy" class="form-select w-full"><option v-for="n in [1000, 3000, 5000, 10000, 30000]" :key="n" :value="n">{{ n / 1000 }} 秒</option></select></div><div><label for="run-checker" class="mb-2 block text-sm">答案比较</label><select id="run-checker" v-model="checker" :disabled="!!busy" class="form-select w-full"><option value="tokens">忽略空白</option><option value="exact">逐字比较</option></select></div></div>
-        <div class="border-t pt-5"><p class="mb-3 text-sm font-medium">源码文件</p><input ref="fileInput" type="file" accept=".c,.cpp,.cc,.cxx,.h,.py,.java,.txt" class="hidden" aria-label="导入源码文件" @change="importCode" /><div class="flex flex-wrap gap-2"><Button variant="outline" :disabled="!!busy" @click="fileInput?.click()"><Upload class="mr-2 h-4 w-4" />导入源码</Button><Button variant="outline" @click="downloadText(source, filenameOf(environment))"><Download class="mr-2 h-4 w-4" />下载源码</Button><Button variant="outline" @click="copyCode"><Copy class="mr-2 h-4 w-4" />复制源码</Button><Button variant="outline" :disabled="!!busy" @click="resetCode"><RotateCcw class="mr-2 h-4 w-4" />重置模板</Button></div></div>
-        <div class="border-t pt-5 text-xs leading-7 text-muted-foreground"><p>运行测试：Ctrl / ⌘ + Enter<span v-if="problem"> · 提交：Ctrl / ⌘ + Shift + Enter</span></p><p>编辑器搜索：Ctrl / ⌘ + F · 撤销：Ctrl / ⌘ + Z</p><p>代码和自定义测试保存在当前浏览器。清理浏览器数据前请下载源码。</p><a href="/learn/runtimes" class="inline-flex min-h-11 items-center gap-2 text-foreground underline underline-offset-4"><Download class="h-3.5 w-3.5" />管理语言包</a></div>
+        <div class="border-t pt-5"><p class="mb-3 text-sm font-medium">源码文件</p><input ref="fileInput" type="file" accept=".c,.cpp,.cc,.cxx,.h,.py,.java,.txt" class="hidden" aria-label="导入源码文件" @change="importCode" /><div class="flex flex-wrap gap-2"><Button variant="outline" :disabled="!!busy" @click="fileInput?.click()">导入源码</Button><Button variant="outline" @click="downloadText(source, filenameOf(environment))">下载源码</Button><Button variant="outline" @click="copyCode">复制源码</Button><Button variant="outline" :disabled="!!busy" @click="resetCode">重置模板</Button></div></div>
+        <div class="border-t pt-5 text-xs leading-7 text-muted-foreground"><p>运行测试：Ctrl / ⌘ + Enter<span v-if="problem"> · 提交：Ctrl / ⌘ + Shift + Enter</span></p><p>编辑器搜索：Ctrl / ⌘ + F · 撤销：Ctrl / ⌘ + Z</p><p>代码和自定义测试保存在当前浏览器。清理浏览器数据前请下载源码。</p><a href="/learn/runtimes" class="inline-flex min-h-11 items-center text-foreground underline underline-offset-4">管理语言包</a></div>
       </div>
     </WorkspaceDialog>
   </section>

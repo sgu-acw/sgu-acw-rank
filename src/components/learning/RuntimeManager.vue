@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
-import { Download, Trash2 } from 'lucide-vue-next'
 import { LearningEngine } from '../../lib/learning/engine'
 import { size, type Manifest, type PackageState, type Progress, type RuntimeId } from '../../lib/learning/types'
 import Button from '../ui/button/Button.vue'
@@ -86,9 +85,9 @@ async function remove(id: RuntimeId) {
           </div>
           <div class="flex flex-wrap gap-2">
             <Button v-if="!ready(runtime.id) || state(runtime.id)?.version !== runtime.version" size="sm" :disabled="!!busy" @click="install(runtime.id)">
-              <Download class="mr-1.5 h-4 w-4" />{{ resumeOf(runtime.id) ? '继续下载' : state(runtime.id)?.ready ? '更新' : '下载' }}
+              {{ resumeOf(runtime.id) ? '继续下载' : state(runtime.id)?.ready ? '更新' : '下载' }}
             </Button>
-            <Button v-if="state(runtime.id)?.ready" variant="outline" size="sm" :disabled="!!busy" @click="remove(runtime.id)"><Trash2 class="mr-1.5 h-4 w-4" />移除</Button>
+            <Button v-if="state(runtime.id)?.ready" variant="outline" size="sm" :disabled="!!busy" @click="remove(runtime.id)">移除</Button>
           </div>
         </template>
         <p v-else class="text-xs text-muted-foreground">{{ runtime.reason }}</p>

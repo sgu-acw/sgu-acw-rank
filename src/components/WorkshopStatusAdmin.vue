@@ -181,13 +181,13 @@ onMounted(load)
           <div v-for="r in schedule" :key="r.id" class="flex items-start gap-3 py-3">
             <span
               class="mt-1.5 h-2 w-2 shrink-0 rounded-full"
-              :class="r.id === currentId ? 'bg-violet-500' : 'bg-muted-foreground/40'"
+              :class="r.id === currentId ? 'bg-foreground' : 'bg-muted-foreground/40'"
             />
             <div class="min-w-0 flex-1">
               <p class="text-sm font-medium">{{ r.label }}</p>
               <p class="mt-0.5 text-xs text-muted-foreground">
                 {{ fmtRange(r) }}
-                <span v-if="r.id === currentId" class="text-violet-600 dark:text-violet-400"> · 生效中</span>
+                <span v-if="r.id === currentId" class="text-foreground"> · 生效中</span>
                 <span v-else-if="isCurrent(r)"> · 被较新状态覆盖</span>
                 <span v-else>{{ r.until && Date.parse(r.until) <= clock ? ' · 已结束' : ' · 未开始' }}</span>
               </p>

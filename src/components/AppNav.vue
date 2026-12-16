@@ -210,58 +210,43 @@ function isActive(route: string): boolean {
     侧边栏那种抽屉式导航在手机上要多点一下，拇指也够不到左上角。
   -->
   <aside
-    class="fixed left-0 top-14 z-40 hidden w-64 flex-col border-r border-border/50 bg-sidebar md:flex"
+    class="fixed left-0 top-14 z-40 hidden w-64 flex-col border-r border-border/60 bg-sidebar md:flex"
     style="height: calc(100vh - 3.5rem)"
   >
-    <nav class="flex h-full flex-col overflow-y-auto px-3 py-5">
-      <div class="space-y-6">
-        <section v-for="group in navGroups" :key="group.label" class="space-y-1">
-          <p class="px-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground/55">
-            {{ group.label }}
-          </p>
+    <nav class="flex h-full flex-col overflow-y-auto px-2 py-4">
+      <div class="space-y-5">
+        <section v-for="group in navGroups" :key="group.label" class="space-y-0.5">
+          <p class="px-3 pb-1 text-xs text-muted-foreground">{{ group.label }}</p>
           <template v-for="item in group.items" :key="item.route || item.title">
             <div v-if="item.children">
               <button
                 type="button"
                 :aria-expanded="isMenuOpen(item)"
-                class="group flex min-h-10 w-full items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors duration-150 ease-[var(--ease-out)] active:scale-[0.99]"
-                :class="
-                  hasActiveChild(item)
-                    ? 'text-foreground hover:bg-accent/70'
-                    : 'text-muted-foreground hover:bg-accent/70 hover:text-foreground'
-                "
+                class="flex min-h-9 w-full items-center gap-2.5 rounded-md px-3 text-sm transition-colors"
+                :class="hasActiveChild(item) ? 'font-medium text-foreground' : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'"
                 @click="toggleMenu(item.title)"
               >
-                <component
-                  :is="item.icon"
-                  class="h-4 w-4 shrink-0 transition-colors"
-                  :class="hasActiveChild(item) ? 'text-foreground' : 'text-muted-foreground/80 group-hover:text-foreground'"
-                />
+                <component :is="item.icon" class="h-4 w-4 shrink-0" />
                 <span class="truncate">{{ item.title }}</span>
                 <ChevronRight
-                  class="ml-auto h-3.5 w-3.5 shrink-0 text-muted-foreground/70 transition-transform duration-150"
+                  class="ml-auto h-3.5 w-3.5 shrink-0 transition-transform"
                   :class="isMenuOpen(item) && 'rotate-90'"
                 />
               </button>
               <div
                 v-if="isMenuOpen(item)"
-                class="ml-4 mt-1 space-y-0.5 border-l border-border/60 pl-2.5"
+                class="ml-4 mt-0.5 space-y-0.5 border-l border-border/60 pl-2"
               >
                 <a
                   v-for="child in item.children"
                   :key="child.route"
                   :href="child.route"
                   :aria-current="isActive(child.route) ? 'page' : undefined"
-                  class="group flex min-h-9 items-center gap-2.5 rounded-lg px-2.5 text-xs font-medium transition-colors duration-150 ease-[var(--ease-out)] active:scale-[0.99]"
-                  :class="isActive(child.route) ? 'bg-accent text-accent-foreground' : 'text-muted-foreground hover:bg-accent/70 hover:text-foreground'"
+                  class="flex min-h-9 items-center gap-2.5 rounded-md px-2.5 text-xs transition-colors"
+                  :class="isActive(child.route) ? 'bg-muted font-medium text-foreground' : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'"
                 >
-                  <component
-                    :is="child.icon"
-                    class="h-3.5 w-3.5 shrink-0 transition-colors"
-                    :class="isActive(child.route) ? 'text-foreground' : 'text-muted-foreground/80 group-hover:text-foreground'"
-                  />
+                  <component :is="child.icon" class="h-3.5 w-3.5 shrink-0" />
                   <span class="truncate">{{ child.title }}</span>
-                  <span v-if="isActive(child.route)" class="ml-auto h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -269,25 +254,24 @@ function isActive(route: string): boolean {
               v-else-if="item.route"
               :href="item.route"
               :aria-current="isActive(item.route) ? 'page' : undefined"
-              class="group flex min-h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors duration-150 ease-[var(--ease-out)] active:scale-[0.99]"
-              :class="isActive(item.route) ? 'bg-accent text-accent-foreground' : 'text-muted-foreground hover:bg-accent/70 hover:text-foreground'"
+              class="flex min-h-9 items-center gap-2.5 rounded-md px-3 text-sm transition-colors"
+              :class="isActive(item.route) ? 'bg-muted font-medium text-foreground' : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'"
             >
-              <component :is="item.icon" class="h-4 w-4 shrink-0 transition-colors" :class="isActive(item.route) ? 'text-foreground' : 'text-muted-foreground/80 group-hover:text-foreground'" />
+              <component :is="item.icon" class="h-4 w-4 shrink-0" />
               <span class="truncate">{{ item.title }}</span>
-              <span v-if="isActive(item.route)" class="ml-auto h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
             </a>
           </template>
         </section>
       </div>
 
       <!-- 管理入口只保留在侧栏，不再在个人中心重复放一个入口。 -->
-      <div v-if="mounted" class="mt-auto space-y-1 border-t border-border/40 pt-4">
+      <div v-if="mounted" class="mt-auto space-y-0.5 border-t border-border/60 pt-3">
         <a
           v-if="user && isAdmin"
           href="/admin"
           :aria-current="isAdminRoute() ? 'page' : undefined"
-          class="flex min-h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors duration-150 ease-[var(--ease-out)] active:scale-[0.99]"
-          :class="isAdminRoute() ? 'bg-accent text-accent-foreground' : 'text-muted-foreground hover:bg-accent/70 hover:text-foreground'"
+          class="flex min-h-9 items-center gap-2.5 rounded-md px-3 text-sm transition-colors"
+          :class="isAdminRoute() ? 'bg-muted font-medium text-foreground' : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'"
         >
           <Settings class="h-4 w-4 shrink-0" />
           管理工作台
@@ -296,8 +280,8 @@ function isActive(route: string): boolean {
           v-if="user && isAdmin"
           href="/notifications"
           :aria-current="isActive('/notifications') ? 'page' : undefined"
-          class="flex min-h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors duration-150 ease-[var(--ease-out)] active:scale-[0.99]"
-          :class="isActive('/notifications') ? 'bg-accent text-accent-foreground' : 'text-muted-foreground hover:bg-accent/70 hover:text-foreground'"
+          class="flex min-h-9 items-center gap-2.5 rounded-md px-3 text-sm transition-colors"
+          :class="isActive('/notifications') ? 'bg-muted font-medium text-foreground' : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'"
         >
           <Bell class="h-4 w-4 shrink-0" />
           管理员站内信
@@ -306,8 +290,8 @@ function isActive(route: string): boolean {
           v-else-if="user && canPost"
           href="/posts/admin"
           :aria-current="isActive('/posts/admin') ? 'page' : undefined"
-          class="flex min-h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors duration-150 ease-[var(--ease-out)] active:scale-[0.99]"
-          :class="isActive('/posts/admin') ? 'bg-accent text-accent-foreground' : 'text-muted-foreground hover:bg-accent/70 hover:text-foreground'"
+          class="flex min-h-9 items-center gap-2.5 rounded-md px-3 text-sm transition-colors"
+          :class="isActive('/posts/admin') ? 'bg-muted font-medium text-foreground' : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'"
         >
           <FileText class="h-4 w-4 shrink-0" />
           文章管理
@@ -316,22 +300,17 @@ function isActive(route: string): boolean {
           v-if="user"
           href="/me"
           :aria-current="isActive('/me') ? 'page' : undefined"
-          class="flex min-h-10 items-center gap-2.5 rounded-lg px-3 text-sm font-medium transition-colors duration-150 ease-[var(--ease-out)] active:scale-[0.99]"
-          :class="isActive('/me') ? 'bg-accent text-accent-foreground' : 'text-muted-foreground hover:bg-accent/70 hover:text-foreground'"
+          class="flex min-h-9 items-center gap-2.5 rounded-md px-3 text-sm transition-colors"
+          :class="isActive('/me') ? 'bg-muted font-medium text-foreground' : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'"
         >
           <User class="h-4 w-4 shrink-0" />
           <span class="truncate"><MemberName :name="user.display_name" :signature="user.signature" /></span>
-          <span
-            v-if="isExternal"
-            class="ml-auto shrink-0 rounded border border-border/60 bg-muted/60 px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground"
-          >
-            校外
-          </span>
+          <span v-if="isExternal" class="ml-auto shrink-0 text-xs text-muted-foreground">校外</span>
         </a>
         <a
           v-else
           href="/login"
-          class="flex min-h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors duration-150 hover:bg-accent hover:text-accent-foreground"
+          class="flex min-h-9 items-center gap-2.5 rounded-md px-3 text-sm text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground"
         >
           <LogIn class="h-4 w-4" />
           登录 / 注册

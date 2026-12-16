@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { CalendarDays, Clock, Loader2, RefreshCw } from 'lucide-vue-next'
 import AccessGate from './AccessGate.vue'
+import RefreshButton from './ui/RefreshButton.vue'
 import { workshopApi, type WorkshopOverride } from '../lib/api'
 import { useAuth } from '../lib/auth'
 import {
@@ -42,11 +42,11 @@ const lastSeenText = computed(() => {
 })
 
 function dotClass() {
-  if (state.value === 'special') return 'bg-violet-500'
+  if (state.value === 'special') return 'bg-foreground/60'
   return stateDotClass(state.value)
 }
 function textClass() {
-  if (state.value === 'special') return 'text-violet-600 dark:text-violet-400'
+  if (state.value === 'special') return 'text-foreground'
   return stateTextClass(state.value)
 }
 
@@ -96,10 +96,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div v-if="!mounted || !ready" class="flex items-center justify-center gap-2 py-12 text-sm text-muted-foreground">
-    <Loader2 class="h-4 w-4 animate-spin" />
-    正在读取…
-  </div>
+  <p v-if="!mounted || !ready" class="py-12 text-sm text-muted-foreground">正在读取…</p>
 
   <AccessGate
     v-else-if="!isCampusMember"
@@ -113,86 +110,50 @@ onMounted(async () => {
         <h1 class="page-title">工作坊状态</h1>
         <p class="page-subtitle">实时查看活动室开门情况与近期状态排期</p>
       </div>
+      <RefreshButton :busy="busy" @click="manualRefresh" />
     </div>
 
-    <div class="surface-card p-6">
-      <div class="flex items-start justify-between gap-4">
-        <div class="flex items-center gap-3">
-          <span class="relative flex h-3 w-3">
-            <span
-              v-if="state === 'open'"
-              class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500/50"
-            />
-            <span class="relative inline-flex h-3 w-3 rounded-full" :class="dotClass()" />
-          </span>
-          <div>
-            <h1 class="text-2xl font-semibold tracking-tight" :class="textClass()">
-              {{ label }}
-            </h1>
-            <p class="mt-1 text-sm text-muted-foreground">{{ description }}</p>
-          </div>
+    <section class="surface-card space-y-4 p-4 sm:p-5">
+      <div class="flex items-center gap-3">
+        <span class="h-2.5 w-2.5 shrink-0 rounded-full" :class="dotClass()" />
+        <div class="min-w-0">
+          <p class="text-xl font-semibold tracking-tight" :class="textClass()">{{ label }}</p>
+          <p class="mt-1 text-sm text-muted-foreground">{{ description }}</p>
         </div>
-
-        <button
-          class="inline-flex shrink-0 items-center gap-2 rounded-md border border-border/40 px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground disabled:opacity-50"
-          :disabled="busy"
-          @click="manualRefresh"
-        >
-          <RefreshCw class="h-3.5 w-3.5" :class="busy ? 'animate-spin' : ''" />
-          刷新
-        </button>
       </div>
 
-      <div
-        v-if="state !== 'special'"
-        class="mt-6 flex items-center gap-2 rounded-md border border-border/40 px-4 py-3"
-      >
-        <Clock class="h-3.5 w-3.5 text-muted-foreground" />
-        <span class="text-xs text-muted-foreground">最后心跳</span>
-        <span class="ml-auto text-sm font-medium">{{ age }}</span>
-        <span class="text-xs text-muted-foreground/60">{{ lastSeenText }}</span>
-      </div>
-      <p v-else class="mt-6 text-xs text-muted-foreground/70">
+      <p v-if="state !== 'special'" class="border-t border-border/50 pt-3 text-xs text-muted-foreground">
+        最后心跳 <span class="font-mono text-foreground">{{ age }}</span> · {{ lastSeenText }}
+      </p>
+      <p v-else class="border-t border-border/50 pt-3 text-xs text-muted-foreground">
         特殊状态生效中，心跳检测暂时不显示。
       </p>
 
-      <div v-if="devices.length" class="mt-3 flex flex-wrap items-center gap-2 text-xs">
-        <span
-          v-for="device in devices"
-          :key="device.id"
-          class="inline-flex items-center gap-1.5 rounded-md border border-border/40 px-2 py-1"
-        >
-          <span
-            class="h-1.5 w-1.5 rounded-full"
-            :class="device.open ? 'bg-emerald-500' : 'bg-muted-foreground/40'"
-          />
+      <div v-if="devices.length" class="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-border/50 pt-3 text-xs">
+        <span v-for="device in devices" :key="device.id" class="inline-flex items-center gap-1.5">
+          <span class="h-1.5 w-1.5 rounded-full" :class="device.open ? 'bg-emerald-600' : 'bg-muted-foreground/40'" />
           <span class="font-medium">{{ device.id }}</span>
-          <span class="text-muted-foreground/60">{{ formatAge(device.age) }}</span>
+          <span class="text-muted-foreground">{{ formatAge(device.age) }}</span>
         </span>
       </div>
-    </div>
+    </section>
 
     <!-- 状态时间表：只读展示，管理在 /admin/status -->
-    <div v-if="schedule.length" class="rounded-lg border border-border/40 bg-card p-6">
-      <h2 class="flex items-center gap-1.5 text-sm font-semibold">
-        <CalendarDays class="h-4 w-4" />状态时间表
-      </h2>
-      <div class="mt-4 divide-y divide-border/40">
-        <div v-for="r in schedule" :key="r.id" class="flex items-start gap-3 py-3">
-          <span
-            class="mt-1.5 h-2 w-2 shrink-0 rounded-full"
-            :class="isCurrent(r) ? 'bg-violet-500' : 'bg-muted-foreground/40'"
-          />
+    <section v-if="schedule.length" class="surface-card p-4 sm:p-5">
+      <h2 class="section-title">状态时间表</h2>
+      <div class="mt-3 list-divided">
+        <div v-for="r in schedule" :key="r.id" class="flex items-start gap-3 py-2.5 first:pt-0 last:pb-0">
+          <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" :class="isCurrent(r) ? 'bg-foreground' : 'bg-muted-foreground/40'" />
           <div class="min-w-0 flex-1">
-            <p class="text-sm font-medium">{{ r.label }}</p>
-            <p class="mt-0.5 text-xs text-muted-foreground">
-              {{ fmtRange(r) }}
-              <template v-if="isCurrent(r)"> · <span class="text-violet-600 dark:text-violet-400">生效中</span></template>
+            <p class="text-sm font-medium">
+              {{ r.label }}
+              <span v-if="isCurrent(r)" class="ml-1.5 text-xs font-normal text-muted-foreground">生效中</span>
             </p>
-            <p v-if="r.note" class="mt-0.5 text-xs text-muted-foreground/80">{{ r.note }}</p>
+            <p class="mt-0.5 text-xs text-muted-foreground">{{ fmtRange(r) }}</p>
+            <p v-if="r.note" class="mt-0.5 text-xs text-muted-foreground">{{ r.note }}</p>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   </div>
 </template>

@@ -7,10 +7,7 @@
  * - 校外人员：自定义用户名 + 昵称 + 密码（免邀请码，仅开放学习与公开功能）
  */
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import { AlertCircle, CheckCircle2, Clock, Fingerprint, GraduationCap, Loader2, QrCode, UserPlus } from 'lucide-vue-next'
-import { Alert } from './ui/alert'
 import { Button } from './ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
 import { Input } from './ui/input'
 import {
   ApiError,
@@ -23,6 +20,7 @@ import {
 } from '../lib/api'
 import { useAuth } from '../lib/auth'
 import { getPasskey, passkeySupported } from '../lib/webauthn'
+import ActionNotice from './ui/ActionNotice.vue'
 
 const props = withDefaults(
   defineProps<{
@@ -340,15 +338,12 @@ async function usePasskey(silentOnCancel = false) {
 </script>
 
 <template>
-  <div v-if="checking" class="flex items-center justify-center gap-2 py-10 text-sm text-muted-foreground">
-    <Loader2 class="h-4 w-4 animate-spin" />
-    正在确认登录状态
-  </div>
+  <p v-if="checking" class="py-10 text-sm text-muted-foreground">正在确认登录状态…</p>
 
-  <Card v-else class="mx-auto w-full max-w-md">
-    <CardHeader class="space-y-3 pb-4">
+  <div v-else class="surface-card mx-auto w-full max-w-md p-5 sm:p-6">
+    <div class="space-y-3">
       <div class="flex items-center justify-between gap-2">
-        <CardTitle class="text-lg">{{ mode === 'login' ? '登录' : '注册账号' }}</CardTitle>
+        <h1 class="text-lg font-semibold tracking-tight">{{ mode === 'login' ? '登录' : '注册账号' }}</h1>
         <div class="segment-tabs" role="tablist" aria-label="登录或注册">
           <button
             v-for="tab in [
@@ -370,66 +365,48 @@ async function usePasskey(silentOnCancel = false) {
       <!-- 注册通道切换：校内成员 vs 校外人员 -->
       <div
         v-if="mode === 'register' && !totpTicket && !pendingSubmission"
-        class="grid grid-cols-2 gap-2 pt-1"
+        class="grid grid-cols-2 gap-2"
         role="radiogroup"
         aria-label="选择注册身份"
       >
         <button
           type="button"
           :aria-pressed="registerChannel === 'campus'"
-          class="flex items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium transition-colors"
-          :class="
-            registerChannel === 'campus'
-              ? 'border-primary bg-primary/10 text-foreground'
-              : 'border-border/60 bg-background text-muted-foreground hover:border-border hover:text-foreground'
-          "
+          class="choice-button"
           @click="switchChannel('campus')"
         >
-          <GraduationCap class="h-3.5 w-3.5 shrink-0" />
           校内成员
         </button>
         <button
           type="button"
           :aria-pressed="registerChannel === 'external'"
-          class="flex items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium transition-colors"
-          :class="
-            registerChannel === 'external'
-              ? 'border-primary bg-primary/10 text-foreground'
-              : 'border-border/60 bg-background text-muted-foreground hover:border-border hover:text-foreground'
-          "
+          class="choice-button"
           @click="switchChannel('external')"
         >
-          <UserPlus class="h-3.5 w-3.5 shrink-0" />
           校外人员
         </button>
       </div>
-    </CardHeader>
+    </div>
 
-    <CardContent class="space-y-4">
-      <Alert v-if="error" variant="destructive" class="flex items-start gap-2">
-        <AlertCircle class="h-4 w-4 shrink-0 translate-y-0.5" />
-        <span class="text-sm">{{ error }}</span>
-      </Alert>
+    <div class="mt-4 space-y-4">
+      <ActionNotice :message="error" variant="error" />
 
       <!-- 注册已提交，等待管理员审核 -->
       <div v-if="pendingSubmission" class="space-y-4 py-2">
-        <div class="flex items-start gap-3 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3.5">
-          <CheckCircle2 class="mt-0.5 h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
-          <div class="space-y-1 text-sm">
-            <p class="font-medium text-foreground">注册申请已提交，等待管理员审核</p>
-            <p class="text-xs leading-relaxed text-muted-foreground">
-              管理员审核通过后即可使用你刚才设置的密码登录。
-              <template v-if="!pendingSubmission.isExternal">
-                若因信息填错被驳回，邀请码名额会自动退回，核对后可重新提交。
-              </template>
-              <template v-else>
-                审核通过前暂不可登录，请耐心等待。
-              </template>
-            </p>
-          </div>
+        <div class="space-y-1">
+          <p class="text-sm font-medium text-foreground">注册申请已提交，等待管理员审核</p>
+          <p class="text-xs leading-relaxed text-muted-foreground">
+            管理员审核通过后即可使用你刚才设置的密码登录。
+            <template v-if="!pendingSubmission.isExternal">
+              若因信息填错被驳回，邀请码名额会自动退回，核对后可重新提交。
+            </template>
+            <template v-else>
+              审核通过前暂不可登录，请耐心等待。
+            </template>
+          </p>
         </div>
 
-        <dl class="grid grid-cols-2 gap-2 rounded-lg border border-border/50 bg-muted/30 p-3 text-xs">
+        <dl class="grid grid-cols-2 gap-2 rounded-md border border-border/60 p-3 text-xs">
           <div>
             <dt class="text-muted-foreground">{{ pendingSubmission.isExternal ? '用户名' : '学号' }}</dt>
             <dd class="mt-0.5 font-mono font-medium text-foreground">{{ pendingSubmission.studentId }}</dd>
@@ -440,18 +417,13 @@ async function usePasskey(silentOnCancel = false) {
           </div>
         </dl>
 
-        <div class="flex items-center gap-2 text-xs text-muted-foreground">
-          <Clock class="h-3.5 w-3.5 shrink-0" />
-          <span>如需加急审核，请联系工作坊管理员。</span>
-        </div>
+        <p class="text-xs text-muted-foreground">如需加急审核，请联系工作坊管理员。</p>
 
         <div class="flex flex-col gap-2 sm:flex-row">
-          <Button type="button" class="flex-1" @click="goToLoginAfterPending">
-            前往登录
-          </Button>
+          <Button type="button" class="flex-1" @click="goToLoginAfterPending">前往登录</Button>
           <a
             href="/"
-            class="inline-flex h-10 flex-1 items-center justify-center rounded-md border border-input bg-background px-4 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
+            class="inline-flex h-11 flex-1 items-center justify-center rounded-md border border-input bg-background px-4 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
           >
             返回首页
           </a>
@@ -473,10 +445,7 @@ async function usePasskey(silentOnCancel = false) {
           />
           <p class="text-xs text-muted-foreground">密码已通过，还差验证器上的动态码</p>
         </div>
-        <Button type="submit" class="w-full" :disabled="!totpCode.trim()">
-          <Loader2 v-if="submitting" class="mr-2 h-4 w-4 animate-spin" />
-          验证并登录
-        </Button>
+        <Button type="submit" class="w-full" :disabled="!totpCode.trim()">{{ submitting ? '验证中…' : '验证并登录' }}</Button>
         <button
           type="button"
           class="w-full text-center text-xs text-muted-foreground hover:text-foreground"
@@ -490,10 +459,10 @@ async function usePasskey(silentOnCancel = false) {
         <!-- 从桌面客户端 / 监考平台发起的通行密钥优先登录提示 -->
         <div
           v-if="mode === 'login' && passkeyPreferred"
-          class="space-y-2.5 rounded-lg border border-border bg-muted/35 p-3.5"
+          class="space-y-2.5 rounded-md border border-border/60 p-3"
         >
           <div class="space-y-0.5">
-            <p class="text-xs font-semibold text-foreground">通行密钥快速登录</p>
+            <p class="text-xs font-medium text-foreground">通行密钥快速登录</p>
             <p class="text-xs leading-relaxed text-muted-foreground">
               {{
                 canPasskey
@@ -502,26 +471,18 @@ async function usePasskey(silentOnCancel = false) {
               }}
             </p>
           </div>
-          <Button
-            v-if="canPasskey"
-            type="button"
-            class="w-full"
-            :disabled="submitting"
-            @click="usePasskey(false)"
-          >
-            <Loader2 v-if="submitting" class="mr-2 h-4 w-4 animate-spin" />
-            <Fingerprint v-else class="mr-2 h-4 w-4" />
-            使用通行密钥登录
+          <Button v-if="canPasskey" type="button" class="w-full" :disabled="submitting" @click="usePasskey(false)">
+            {{ submitting ? '验证中…' : '使用通行密钥登录' }}
           </Button>
         </div>
 
         <!-- 校外通道说明 -->
-        <div
+        <p
           v-if="isExternalRegister"
-          class="rounded-lg border border-border/60 bg-muted/35 px-3 py-2.5 text-xs leading-relaxed text-muted-foreground"
+          class="rounded-md border border-border/60 bg-muted/30 px-3 py-2.5 text-xs leading-relaxed text-muted-foreground"
         >
           无需邀请码与学号。校外账号可使用在线题库、云端 IDE、每日一题与公开题单并保存个人刷题记录；校内榜单、集训与内部活动仅对校内成员开放。
-        </div>
+        </p>
 
         <!-- 校内注册：邀请码 -->
         <div v-if="mode === 'register' && registerChannel === 'campus'" class="space-y-1.5">
@@ -553,9 +514,7 @@ async function usePasskey(silentOnCancel = false) {
           <p v-if="externalUsernameLooksWrong" class="text-xs text-destructive">
             需以英文字母开头，3-16 位，仅允许字母、数字、下划线或连字符
           </p>
-          <p v-else class="text-xs text-muted-foreground">
-            作为登录账号使用，自动统一为小写
-          </p>
+          <p v-else class="text-xs text-muted-foreground">作为登录账号使用，自动统一为小写</p>
         </div>
 
         <!-- 登录或校内注册：学号 / 用户名 -->
@@ -572,19 +531,13 @@ async function usePasskey(silentOnCancel = false) {
             spellcheck="false"
             class="font-mono"
           />
-          <p v-if="studentIdLooksWrong" class="text-xs text-destructive">
-            学号格式看起来不对，应为 11 位数字
-          </p>
-          <p v-else-if="mode === 'register'" class="text-xs text-muted-foreground">
-            入学年份、学院、专业会从学号自动识别
-          </p>
+          <p v-if="studentIdLooksWrong" class="text-xs text-destructive">学号格式看起来不对，应为 11 位数字</p>
+          <p v-else-if="mode === 'register'" class="text-xs text-muted-foreground">入学年份、学院、专业会从学号自动识别</p>
         </div>
 
         <!-- 注册时的姓名 / 昵称 -->
         <div v-if="mode === 'register'" class="space-y-1.5">
-          <label for="display-name" class="text-sm font-medium">
-            {{ isExternalRegister ? '昵称' : '姓名' }}
-          </label>
+          <label for="display-name" class="text-sm font-medium">{{ isExternalRegister ? '昵称' : '姓名' }}</label>
           <Input
             id="display-name"
             v-model="displayName"
@@ -605,21 +558,19 @@ async function usePasskey(silentOnCancel = false) {
           />
         </div>
 
-        <p
-          v-if="mode === 'register'"
-          class="text-xs leading-relaxed text-muted-foreground"
-        >
+        <p v-if="mode === 'register'" class="text-xs leading-relaxed text-muted-foreground">
           提交后需等待管理员审核通过方可登录，请如实填写信息。
         </p>
 
         <Button type="submit" class="w-full" :disabled="!canSubmit">
-          <Loader2 v-if="submitting" class="mr-2 h-4 w-4 animate-spin" />
           {{
-            mode === 'login'
-              ? '登录'
-              : isExternalRegister
-                ? '提交校外注册申请'
-                : '提交注册申请'
+            submitting
+              ? '提交中…'
+              : mode === 'login'
+                ? '登录'
+                : isExternalRegister
+                  ? '提交校外注册申请'
+                  : '提交注册申请'
           }}
         </Button>
 
@@ -631,7 +582,6 @@ async function usePasskey(silentOnCancel = false) {
           :disabled="submitting"
           @click="usePasskey(false)"
         >
-          <Fingerprint class="mr-2 h-4 w-4" />
           用通行密钥登录
         </Button>
 
@@ -643,11 +593,10 @@ async function usePasskey(silentOnCancel = false) {
           :disabled="submitting"
           @click="showQrLogin"
         >
-          <QrCode class="mr-2 h-4 w-4" />
           手机扫码登录
         </Button>
 
-        <div v-if="mode === 'login' && qrVisible" class="space-y-3 rounded-md border border-border p-4 text-center">
+        <div v-if="mode === 'login' && qrVisible" class="space-y-3 rounded-md border border-border/60 p-4 text-center">
           <p class="text-sm font-medium">用已登录工作坊账号的手机扫码</p>
           <div v-if="qrImage" class="mx-auto inline-flex rounded-sm bg-white p-3">
             <img :src="qrImage" alt="手机扫码登录二维码" class="h-48 w-48" />
@@ -655,17 +604,13 @@ async function usePasskey(silentOnCancel = false) {
           <p v-else-if="!qrMessage" class="text-sm text-muted-foreground" role="status">正在生成二维码…</p>
           <p v-if="qrMessage" class="text-sm text-destructive" role="alert">{{ qrMessage }}</p>
           <p class="text-xs text-muted-foreground">二维码两分钟内有效，扫码后需在手机上确认登录</p>
-          <Button v-if="qrMessage" type="button" variant="outline" class="w-full" @click="showQrLogin">
-            重新生成二维码
-          </Button>
+          <Button v-if="qrMessage" type="button" variant="outline" class="w-full" @click="showQrLogin">重新生成二维码</Button>
         </div>
 
-        <p v-if="blockedReason" class="text-center text-xs text-muted-foreground">
-          {{ blockedReason }}
-        </p>
+        <p v-if="blockedReason" class="text-center text-xs text-muted-foreground">{{ blockedReason }}</p>
       </form>
 
-      <div v-if="mode === 'login'" class="flex items-center justify-between border-t border-border/40 pt-3 text-xs text-muted-foreground">
+      <div v-if="mode === 'login'" class="flex items-center justify-between border-t border-border/60 pt-3 text-xs text-muted-foreground">
         <span>忘记密码请联系管理员重置</span>
         <button
           type="button"
@@ -675,6 +620,6 @@ async function usePasskey(silentOnCancel = false) {
           校外注册 →
         </button>
       </div>
-    </CardContent>
-  </Card>
+    </div>
+  </div>
 </template>

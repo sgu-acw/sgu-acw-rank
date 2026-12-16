@@ -7,7 +7,7 @@
  * 的人会再看到一次。发新公告也是同理（id 变了）。
  */
 import { computed, onMounted, ref } from 'vue'
-import { Megaphone, X } from 'lucide-vue-next'
+import { X } from 'lucide-vue-next'
 import { postApi, type PopupInfo } from '../lib/api'
 import { renderMarkdown } from '../lib/markdown'
 
@@ -55,18 +55,18 @@ onMounted(async () => {
   -->
   <div
     v-if="visible"
-    class="fixed inset-0 z-[70] flex items-center justify-center bg-background/80 p-4 backdrop-blur-sm"
+    class="fixed inset-0 z-[70] flex items-center justify-center bg-background/70 p-4"
     role="dialog"
     aria-modal="true"
     aria-label="公告"
     @click.self="dismiss"
   >
     <div
-      class="relative w-full max-w-lg rounded-lg border border-border/60 bg-background p-5"
+      class="relative w-full max-w-lg rounded-lg border border-border/60 bg-background p-5 shadow-lg"
       style="max-height: calc(100vh - 4rem)"
     >
       <button
-        class="absolute right-2 top-2 inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+        class="absolute right-1 top-1 inline-flex h-11 w-11 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
         title="关闭"
         aria-label="关闭"
         @click="dismiss"
@@ -74,8 +74,7 @@ onMounted(async () => {
         <X class="h-4 w-4" />
       </button>
 
-      <div class="mb-3 flex items-center gap-2 pr-8">
-        <Megaphone class="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-500" />
+      <div class="mb-3 pr-8">
         <h2 class="text-base font-semibold tracking-tight">{{ popup?.title }}</h2>
       </div>
 

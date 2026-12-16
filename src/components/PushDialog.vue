@@ -185,7 +185,7 @@ async function send() {
   <DialogRoot :open="open" @update:open="(v) => { if (!sending) emit('update:open', v) }">
     <DialogPortal>
       <DialogOverlay class="fixed inset-0 z-[100] bg-black/40" />
-      <DialogContent class="fixed left-1/2 top-1/2 z-[101] max-h-[85dvh] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-xl border border-border bg-popover p-6 shadow-xl">
+      <DialogContent class="fixed left-1/2 top-1/2 z-[101] max-h-[85dvh] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-lg border border-border bg-popover p-6 shadow-lg">
         <DialogTitle class="flex items-center gap-1.5 text-base font-semibold">
           <Bell class="h-4 w-4" />推送通知
         </DialogTitle>

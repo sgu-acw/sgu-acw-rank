@@ -7,7 +7,6 @@
  */
 import { computed } from 'vue'
 import type { RatingHistoryEntry } from '../lib/api'
-import { getRatingHexColor } from '../lib/cfapi'
 
 const props = defineProps<{ entries: RatingHistoryEntry[] }>()
 
@@ -38,15 +37,6 @@ const linePath = computed(() =>
   points.value.map((point, index) => `${index === 0 ? 'M' : 'L'} ${point.x},${point.y}`).join(' '),
 )
 
-const areaPath = computed(() => {
-  const list = points.value
-  if (list.length < 2) return ''
-  return `${linePath.value} L ${list[list.length - 1].x},${HEIGHT} L ${list[0].x},${HEIGHT} Z`
-})
-
-const lastRating = computed(() => props.entries.at(-1)?.rating ?? 0)
-const strokeColor = computed(() => getRatingHexColor(lastRating.value))
-
 const stats = computed(() => {
   const entries = props.entries
   if (!entries.length) return null
@@ -70,24 +60,17 @@ const stats = computed(() => {
   <div v-else class="space-y-2">
     <svg
       :viewBox="`0 0 ${WIDTH} ${HEIGHT}`"
-      class="h-32 w-full"
+      class="h-24 w-full text-muted-foreground"
       preserveAspectRatio="none"
       role="img"
       aria-label="Rating 变化折线"
     >
-      <defs>
-        <linearGradient id="ratingGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" :stop-color="strokeColor" stop-opacity="0.25" />
-          <stop offset="100%" :stop-color="strokeColor" stop-opacity="0" />
-        </linearGradient>
-      </defs>
-      <path v-if="areaPath" :d="areaPath" fill="url(#ratingGrad)" />
       <path
         v-if="points.length >= 2"
         :d="linePath"
         fill="none"
-        :stroke="strokeColor"
-        stroke-width="2"
+        stroke="currentColor"
+        stroke-width="1.5"
         stroke-linejoin="round"
       />
       <circle
@@ -95,31 +78,23 @@ const stats = computed(() => {
         :key="`${point.entry.contest_id ?? point.entry.at}-${point.entry.rating}`"
         :cx="point.x"
         :cy="point.y"
-        r="2.5"
-        :fill="strokeColor"
+        r="2"
+        fill="currentColor"
       >
         <title>
-          {{ point.entry.contest_name || '比赛' }} · {{ point.entry.rating }}（{{
-            point.entry.delta >= 0 ? '+' : ''
-          }}{{ point.entry.delta }}）
+          {{ point.entry.contest_name || '比赛' }} · {{ point.entry.rating }}（{{ point.entry.delta >= 0 ? '+' : '' }}{{ point.entry.delta }}）
         </title>
       </circle>
     </svg>
 
-    <div v-if="stats" class="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted-foreground">
+    <div v-if="stats" class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
       <span>{{ stats.contests }} 场</span>
       <span>最高 <span class="font-mono text-foreground">{{ stats.maxRating }}</span></span>
       <span v-if="stats.bestRank != null">
         最佳排名 <span class="font-mono text-foreground">#{{ stats.bestRank }}</span>
       </span>
-      <span>
-        最大涨幅
-        <span class="font-mono text-emerald-600 dark:text-emerald-500">+{{ stats.maxUp }}</span>
-      </span>
-      <span v-if="stats.maxDown < 0">
-        最大跌幅
-        <span class="font-mono text-red-600 dark:text-red-400">{{ stats.maxDown }}</span>
-      </span>
+      <span>最大涨幅 <span class="font-mono text-foreground">+{{ stats.maxUp }}</span></span>
+      <span v-if="stats.maxDown < 0">最大跌幅 <span class="font-mono text-foreground">{{ stats.maxDown }}</span></span>
     </div>
   </div>
 </template>

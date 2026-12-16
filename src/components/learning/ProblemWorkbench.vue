@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
-import { ArrowLeft, Columns2, Rows2, ChevronLeft, ChevronRight, BookOpen, Code2, Copy, Check, Loader2 } from 'lucide-vue-next'
 import { learningApi, type LearningRunDetail, type LearningRunSummary } from '../../lib/learning/api'
 import { environments, verdictLabels, type Problem, type ProblemSummary } from '../../lib/learning/types'
 import { dragHorizontal, loadSplit, saveSplit } from '../../lib/learning/resize'
@@ -9,7 +8,6 @@ import CodingWorkspace from './CodingWorkspace.vue'
 import ProblemStatement from './ProblemStatement.vue'
 import ActionNotice from '../ui/ActionNotice.vue'
 import Button from '../ui/button/Button.vue'
-import IconButton from '../ui/IconButton.vue'
 
 const { user, ensureLoaded } = useAuth()
 const problem = ref<Problem | null>(null), rows = ref<ProblemSummary[]>([])
@@ -119,18 +117,15 @@ onUnmounted(() => { serial++ })
 <template>
   <div class="space-y-4">
     <div class="flex min-w-0 flex-wrap items-center justify-between gap-2">
-      <a :href="back.href" class="learning-text-link"><ArrowLeft class="h-4 w-4" />{{ back.label }}</a>
+      <a :href="back.href" class="learning-text-link">← {{ back.label }}</a>
       <div v-if="problem && !backFrom" class="flex items-center gap-1 text-xs text-muted-foreground">
-        <a v-if="previous" :href="problemHref(previous.id)" class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md hover:bg-muted" :aria-label="`上一题：${previous.title}`"><ChevronLeft class="h-4 w-4" /></a>
+        <a v-if="previous" :href="problemHref(previous.id)" class="inline-flex min-h-11 items-center px-2 hover:text-foreground" :aria-label="`上一题：${previous.title}`">上一题</a>
         <span v-if="rows.length" class="tabular-nums">{{ position + 1 }} / {{ rows.length }}</span>
-        <a v-if="next" :href="problemHref(next.id)" class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md hover:bg-muted" :aria-label="`下一题：${next.title}`"><ChevronRight class="h-4 w-4" /></a>
+        <a v-if="next" :href="problemHref(next.id)" class="inline-flex min-h-11 items-center px-2 hover:text-foreground" :aria-label="`下一题：${next.title}`">下一题</a>
       </div>
     </div>
     <ActionNotice :message="error" variant="error" />
-    <div v-if="!problem && loading" class="space-y-4 py-2" role="status" aria-label="正在加载题目">
-      <div class="h-7 w-48 animate-pulse rounded bg-muted" />
-      <div class="h-72 animate-pulse rounded-xl bg-muted/50" />
-    </div>
+    <p v-if="!problem && loading" class="py-8 text-sm text-muted-foreground" role="status" aria-label="正在加载题目">正在加载题目…</p>
     <Button v-if="error && !problem" variant="outline" :disabled="loading" @click="load">重新加载题目</Button>
     <template v-if="problem">
       <div class="flex flex-wrap items-start justify-between gap-3">
@@ -142,24 +137,30 @@ onUnmounted(() => { serial++ })
             <span class="learning-difficulty" :data-level="problem.content.difficulty">{{ problem.content.difficulty }}</span>
           </p>
         </div>
-        <IconButton :label="split ? '切换到单列布局' : '切换到双栏布局'" :aria-pressed="split" class="hidden lg:inline-flex" @click="toggleSplit">
-          <Rows2 v-if="split" class="h-4 w-4" /><Columns2 v-else class="h-4 w-4" />
-        </IconButton>
+        <Button
+          variant="outline"
+          size="sm"
+          class="hidden lg:inline-flex"
+          :aria-pressed="split"
+          :aria-label="split ? '切换到单列布局' : '切换到双栏布局'"
+          @click="toggleSplit"
+        >
+          {{ split ? '单列' : '双栏' }}
+        </Button>
       </div>
       <div class="segment-tabs flex w-full lg:hidden" role="group" aria-label="做题面板">
-        <button type="button" class="segment-tab flex flex-1 items-center justify-center gap-1.5 py-2" :aria-selected="mobilePanel === 'statement'" @click="mobilePanel = 'statement'"><BookOpen class="h-3.5 w-3.5" />题目</button>
-        <button type="button" class="segment-tab flex flex-1 items-center justify-center gap-1.5 py-2" :aria-selected="mobilePanel === 'editor'" @click="mobilePanel = 'editor'"><Code2 class="h-3.5 w-3.5" />代码与测试</button>
+        <button type="button" class="segment-tab flex-1 py-2" :aria-selected="mobilePanel === 'statement'" @click="mobilePanel = 'statement'">题目</button>
+        <button type="button" class="segment-tab flex-1 py-2" :aria-selected="mobilePanel === 'editor'" @click="mobilePanel = 'editor'">代码与测试</button>
       </div>
       <div class="problem-panels" :class="{ 'is-split': split }" :style="splitStyle">
         <section class="statement-panel" :class="{ 'mobile-panel-hidden': mobilePanel !== 'statement' }">
-          <div class="flex items-center gap-1 border-b border-border/60 px-3 py-2">
-            <div class="flex items-center gap-1" role="tablist" aria-label="题目面板标签">
+          <div class="flex items-center gap-2 border-b border-border/60 px-3 py-2">
+            <div class="segment-tabs" role="tablist" aria-label="题目面板标签">
               <button
                 type="button"
                 role="tab"
                 :aria-selected="statementTab === 'statement'"
-                class="rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors"
-                :class="statementTab === 'statement' ? 'bg-accent text-foreground' : 'text-muted-foreground hover:text-foreground'"
+                class="segment-tab"
                 @click="statementTab = 'statement'"
               >
                 题目
@@ -169,8 +170,7 @@ onUnmounted(() => { serial++ })
                 type="button"
                 role="tab"
                 :aria-selected="statementTab === 'runs'"
-                class="rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors"
-                :class="statementTab === 'runs' ? 'bg-accent text-foreground' : 'text-muted-foreground hover:text-foreground'"
+                class="segment-tab"
                 @click="openRunsTab"
               >
                 提交记录
@@ -179,7 +179,7 @@ onUnmounted(() => { serial++ })
             <button
               v-if="statementTab === 'runs' && user"
               type="button"
-              class="ml-auto text-xs text-muted-foreground hover:text-foreground"
+              class="ml-auto text-xs text-muted-foreground hover:text-foreground disabled:opacity-50"
               :disabled="runsLoading"
               @click="loadRuns"
             >
@@ -189,48 +189,42 @@ onUnmounted(() => { serial++ })
           <ProblemStatement v-if="statementTab === 'statement'" :problem="problem" />
           <div v-else class="space-y-2.5 p-4 text-sm">
             <ActionNotice :message="runsError" variant="error" />
-            <p v-if="runsLoading && !runs.length" class="flex items-center gap-2 py-6 text-xs text-muted-foreground">
-              <Loader2 class="h-3.5 w-3.5 animate-spin" />正在加载提交记录…
-            </p>
-            <p v-else-if="!runs.length" class="py-8 text-center text-xs text-muted-foreground">
+            <p v-if="runsLoading && !runs.length" class="py-6 text-xs text-muted-foreground">正在加载提交记录…</p>
+            <p v-else-if="!runs.length" class="py-8 text-xs text-muted-foreground">
               这道题还没有提交记录，在右侧点击「提交代码」后会保存在这里。
             </p>
-            <div v-else class="space-y-2">
-              <div v-for="run in runs" :key="run.id" class="overflow-hidden rounded-lg border border-border/60">
+            <div v-else class="surface-card list-divided overflow-hidden">
+              <div v-for="run in runs" :key="run.id">
                 <button
                   type="button"
-                  class="flex w-full items-center justify-between gap-2 px-3 py-2.5 text-left transition-colors hover:bg-muted/40"
+                  class="row-action flex w-full items-center justify-between gap-2 px-3 py-2.5 text-left"
                   @click="toggleRunDetail(run.id)"
                 >
                   <div class="min-w-0 flex-1">
                     <div class="flex flex-wrap items-center gap-2">
-                      <span class="font-mono text-xs font-semibold" :class="run.verdict === 'AC' ? 'text-emerald-600 dark:text-emerald-400' : 'text-destructive'">
+                      <span class="font-mono text-xs font-semibold" :class="run.verdict === 'AC' ? 'text-emerald-700 dark:text-emerald-400' : 'text-destructive'">
                         {{ verdictLabels[run.verdict as keyof typeof verdictLabels] ?? run.verdict }}
                       </span>
                       <span class="font-mono text-xs text-muted-foreground">{{ run.passed }}/{{ run.total }}</span>
-                      <span class="text-[11px] text-muted-foreground">{{ envLabel(run.environment) }}</span>
+                      <span class="text-xs text-muted-foreground">{{ envLabel(run.environment) }}</span>
                     </div>
-                    <p class="mt-0.5 text-[11px] text-muted-foreground">
+                    <p class="mt-0.5 text-xs text-muted-foreground">
                       {{ fmtRunTime(run.created_at) }}
                       <template v-if="run.elapsed_ms > 0"> · {{ Math.round(run.elapsed_ms) }} ms</template>
                     </p>
                   </div>
-                  <span class="text-xs text-muted-foreground">{{ expandedRunId === run.id ? '收起' : '看代码' }}</span>
+                  <span class="shrink-0 text-xs text-muted-foreground">{{ expandedRunId === run.id ? '收起' : '看代码' }}</span>
                 </button>
                 <div v-if="expandedRunId === run.id" class="border-t border-border/50 bg-muted/20 p-3">
-                  <p v-if="loadingRunId === run.id" class="flex items-center gap-1.5 text-xs text-muted-foreground">
-                    <Loader2 class="h-3.5 w-3.5 animate-spin" />正在读取代码…
-                  </p>
+                  <p v-if="loadingRunId === run.id" class="text-xs text-muted-foreground">正在读取代码…</p>
                   <template v-else-if="runDetails[run.id]">
                     <div class="mb-2 flex items-center justify-between">
-                      <span class="text-[11px] text-muted-foreground">提交 #{{ run.id }}</span>
+                      <span class="text-xs text-muted-foreground">提交 #{{ run.id }}</span>
                       <button
                         type="button"
-                        class="inline-flex items-center gap-1 rounded px-2 py-0.5 text-xs text-muted-foreground hover:bg-muted hover:text-foreground"
+                        class="inline-flex min-h-11 items-center px-2 text-xs text-muted-foreground hover:text-foreground"
                         @click="copyRunSource(run.id)"
                       >
-                        <Check v-if="copiedRunId === run.id" class="h-3 w-3 text-emerald-600" />
-                        <Copy v-else class="h-3 w-3" />
                         {{ copiedRunId === run.id ? '已复制' : '复制代码' }}
                       </button>
                     </div>

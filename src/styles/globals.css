@@ -81,13 +81,10 @@
     --ring: 222.2 84% 4.9%;
     --radius: 0.5rem;
 
-    /*
-     * 缓动曲线。CSS 内置的 ease-out / ease-in-out 太弱，动起来没力度。
-     * 这几条来自 easing.dev，是常用曲线的强化版。
-     */
-    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    /* 统一用标准缓动，不再为动效单独调曲线。 */
+    --ease-out: ease;
+    --ease-in-out: ease-in-out;
+    --ease-drawer: ease;
   }
 
   /*
@@ -265,33 +262,6 @@
   }
 }
 
-@keyframes page-enter {
-  from {
-    opacity: 0;
-    transform: translateY(5px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.page-enter-active {
-  /*
-   * 不能带 both/forwards：结束态 transform: translateY(0) 会永久留在
-   * <main> 上，而带 transform 的元素会变成 fixed 子元素的包含块——
-   * 页面里所有 fixed 浮层都被锚到 main 的顶部（成员弹窗在 Edge 上
-   * 就栽在这）。尾帧本来就是无变换，去掉填充模式没有视觉差别。
-   */
-  animation: page-enter 180ms var(--ease-out);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .page-enter-active {
-    animation: none;
-  }
-}
-
 @layer components {
   /* 原生选择器保留 number/null 的 v-model 语义，共用输入框的尺寸与焦点反馈。 */
   .form-select,
@@ -308,7 +278,7 @@
     @apply min-h-11 rounded-md border border-input px-3 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50;
   }
   .choice-button[aria-pressed='true'] {
-    @apply border-primary bg-primary/10 font-medium text-foreground;
+    @apply border-primary bg-primary/5 font-medium text-foreground;
   }
 
   /* 统一页面壳层、页头、分段标签与卡片表面规范。 */
@@ -333,23 +303,44 @@
   .page-subtitle {
     @apply mt-1 text-sm text-muted-foreground;
   }
+  .section-title {
+    @apply text-sm font-medium text-foreground;
+  }
+  .section-header {
+    @apply flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1;
+  }
+  .meta {
+    @apply text-xs text-muted-foreground;
+  }
   .segment-tabs {
-    @apply inline-flex items-center rounded-lg border border-border/60 bg-muted/45 p-0.5 text-xs;
+    @apply inline-flex items-center rounded-lg border border-border/60 bg-muted/40 p-0.5 text-xs;
   }
   .segment-tab {
     @apply rounded-md px-3 py-1.5 font-medium text-muted-foreground transition-colors hover:text-foreground;
   }
   .segment-tab[aria-selected='true'],
   .segment-tab[data-active='true'] {
-    @apply bg-card text-foreground shadow-sm;
+    @apply bg-background text-foreground;
   }
   .surface-card {
-    @apply rounded-xl border border-border/60 bg-card text-card-foreground;
+    @apply rounded-lg border border-border/60 bg-card text-card-foreground;
+  }
+  .list-divided {
+    @apply divide-y divide-border/50;
+  }
+  .list-row {
+    @apply flex min-w-0 items-center gap-3 px-4 py-3;
+  }
+  .stat-label {
+    @apply text-xs text-muted-foreground;
+  }
+  .stat-value {
+    @apply mt-1 font-mono text-xl font-semibold tabular-nums text-foreground;
   }
 
   /* Link card, produced by src/plugins/remark-link-card.mjs */
   .link-card {
-    @apply my-4 flex items-start justify-between gap-4 rounded-lg border border-border/40 bg-card p-4 no-underline transition-colors;
+    @apply my-4 flex items-start justify-between gap-4 rounded-lg border border-border/60 bg-card p-4 no-underline transition-colors;
   }
   .link-card:hover {
     @apply border-border bg-muted/40;
@@ -367,33 +358,16 @@
     @apply truncate font-mono text-[11px] text-muted-foreground/60;
   }
   .link-card-arrow {
-    @apply shrink-0 text-sm text-muted-foreground/40 transition-colors;
-  }
-  .link-card:hover .link-card-arrow {
-    @apply text-primary;
+    @apply shrink-0 text-sm text-muted-foreground/40;
   }
 
-  /*
-   * 可点的行与块。
-   *
-   * 之前只有按钮有反馈，列表行、链接卡点上去什么都不动，鼠标扫过去
-   * 分不出哪块能点。这里补上统一的两档：行换底色，块提亮边框。
-   *
-   * 刻意不做阴影和位移——本站的卡片本来就是平的，靠边框分层。
-   * 悬停时浮起来会和整体语言打架。
-   */
+  /* 可点的行与块：只做底色变化，不做位移、缩放和阴影。 */
   .row-action {
-    transition:
-      background-color 140ms ease,
-      border-color 140ms ease,
-      transform 140ms var(--ease-out);
+    transition: background-color 120ms ease;
   }
 
   .surface-action {
-    transition:
-      background-color 140ms ease,
-      border-color 140ms ease,
-      transform 160ms var(--ease-out);
+    transition: background-color 120ms ease, border-color 120ms ease;
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -404,18 +378,6 @@
     .surface-action:hover {
       background-color: hsl(var(--muted) / 0.25);
       border-color: hsl(var(--border));
-    }
-  }
-
-  .row-action:active,
-  .surface-action:active {
-    transform: scale(0.995);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .row-action:active,
-    .surface-action:active {
-      transform: none;
     }
   }
 }

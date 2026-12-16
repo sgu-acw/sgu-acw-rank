@@ -6,10 +6,8 @@
  * 之外的所有设备。
  */
 import { computed, onMounted, ref } from 'vue'
-import { Loader2, LogOut, MonitorSmartphone, Trash2 } from 'lucide-vue-next'
-import { Alert } from './ui/alert'
+import { Trash2 } from 'lucide-vue-next'
 import { Button } from './ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
 import ActionNotice from './ui/ActionNotice.vue'
 import IconButton from './ui/IconButton.vue'
 import { ApiError, authApi, type SessionEntry } from '../lib/api'
@@ -85,53 +83,25 @@ onMounted(() => {
 </script>
 
 <template>
-  <Card>
-    <CardHeader class="flex flex-row items-center justify-between gap-2 space-y-0 pb-3">
-      <CardTitle class="flex items-center gap-2 text-sm">
-        <MonitorSmartphone class="h-4 w-4" />
-        登录设备与会话
-      </CardTitle>
-      <Button
-        v-if="otherCount > 0"
-        size="sm"
-        variant="outline"
-        :disabled="busy"
-        @click="revokeOthers"
-      >
-        <Loader2 v-if="busy" class="mr-1.5 h-3.5 w-3.5 animate-spin" />
-        <LogOut v-else class="mr-1.5 h-3.5 w-3.5" />
-        下线其他设备
+  <section class="space-y-3">
+    <div class="section-header">
+      <h2 class="section-title">登录设备与会话</h2>
+      <Button v-if="otherCount > 0" size="sm" variant="outline" :disabled="busy" @click="revokeOthers">
+        {{ busy ? '处理中…' : '下线其他设备' }}
       </Button>
-    </CardHeader>
-    <CardContent class="space-y-3">
-      <ActionNotice :message="notice" />
-      <Alert v-if="error" variant="destructive" class="text-sm">{{ error }}</Alert>
+    </div>
+    <ActionNotice :message="notice" />
+    <p v-if="error" class="text-sm text-destructive">{{ error }}</p>
 
-      <p v-if="loading" class="flex items-center gap-2 text-xs text-muted-foreground">
-        <Loader2 class="h-3.5 w-3.5 animate-spin" />
-        读取登录设备…
-      </p>
-
-      <div v-else-if="sessions.length === 0" class="text-xs text-muted-foreground">
-        暂无活跃会话
-      </div>
-
-      <div v-else class="space-y-2">
-        <div
-          v-for="s in sessions"
-          :key="s.id"
-          class="flex items-center gap-3 rounded-md border border-border/50 px-3 py-2.5"
-        >
-          <MonitorSmartphone class="h-4 w-4 shrink-0 text-muted-foreground" />
+    <div class="surface-card">
+      <p v-if="loading" class="px-4 py-3 text-xs text-muted-foreground">读取登录设备…</p>
+      <p v-else-if="sessions.length === 0" class="px-4 py-3 text-xs text-muted-foreground">暂无活跃会话</p>
+      <div v-else class="list-divided">
+        <div v-for="s in sessions" :key="s.id" class="flex items-center gap-3 px-4 py-2.5">
           <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-2">
               <p class="truncate text-sm font-medium">{{ s.device_label }}</p>
-              <span
-                v-if="s.is_current"
-                class="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400"
-              >
-                当前设备
-              </span>
+              <span v-if="s.is_current" class="text-xs text-emerald-700 dark:text-emerald-400">当前设备</span>
             </div>
             <p class="text-xs text-muted-foreground">
               <span v-if="s.ip" class="font-mono">{{ s.ip }}</span>
@@ -139,17 +109,11 @@ onMounted(() => {
               最近活跃 {{ fmtTime(s.last_seen_at) }} · 登录于 {{ fmtTime(s.created_at) }}
             </p>
           </div>
-          <IconButton
-            v-if="!s.is_current"
-            label="下线该设备"
-            destructive
-            :disabled="busy"
-            @click="revokeOne(s)"
-          >
+          <IconButton v-if="!s.is_current" label="下线该设备" destructive :disabled="busy" @click="revokeOne(s)">
             <Trash2 class="h-4 w-4" />
           </IconButton>
         </div>
       </div>
-    </CardContent>
-  </Card>
+    </div>
+  </section>
 </template>

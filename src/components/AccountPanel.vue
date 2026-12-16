@@ -7,11 +7,10 @@
  */
 import MemberName from './MemberName.vue'
 import { computed, defineAsyncComponent, nextTick, onMounted, ref, watch } from 'vue'
-import { LogOut, Loader2, Pencil, ScanLine, X } from 'lucide-vue-next'
+import { X } from 'lucide-vue-next'
 import { DialogClose, DialogContent, DialogOverlay, DialogPortal, DialogRoot, DialogTitle, DialogTrigger } from 'radix-vue'
 import IconButton from './ui/IconButton.vue'
 import { Button } from './ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
 import { Input } from './ui/input'
 import ActionNotice from './ui/ActionNotice.vue'
 import ContactSettingsCard from './ContactSettingsCard.vue'
@@ -20,7 +19,6 @@ import ProfileChangeCard from './ProfileChangeCard.vue'
 import PushSettings from './PushSettings.vue'
 import SecuritySettings from './SecuritySettings.vue'
 import SessionManager from './SessionManager.vue'
-import { Separator } from './ui/separator'
 import AccountBindings from './AccountBindings.vue'
 import PasswordForm from './PasswordForm.vue'
 import { ApiError, authApi } from '../lib/api'
@@ -144,57 +142,44 @@ function go(path: string) {
 </script>
 
 <template>
-  <Card :class="ready && user ? 'w-full' : 'mx-auto w-full max-w-md'">
-    <CardHeader class="flex flex-row items-center justify-between gap-2 space-y-0">
-      <CardTitle class="text-lg">个人中心</CardTitle>
-      <Button v-if="ready && user" variant="outline" size="sm" @click="handleLogout">
-        <LogOut class="mr-1.5 h-4 w-4" />
-        退出登录
-      </Button>
-    </CardHeader>
-
-    <CardContent>
-      <div v-if="loading || !ready" class="py-6 text-sm text-muted-foreground">
-        <span class="flex items-center gap-2">
-          <Loader2 class="h-4 w-4 animate-spin" />
-          正在读取…
-        </span>
+  <div class="space-y-5">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">个人中心</h1>
       </div>
+      <Button v-if="ready && user" variant="outline" size="sm" @click="handleLogout">退出登录</Button>
+    </div>
 
-      <div v-else-if="!user" class="space-y-4 py-2">
-        <p class="text-sm text-muted-foreground">
-          登录后可保存个人做题记录与管理账号安全；校内成员还可绑定 OJ 账号、参与集训与查看练习榜单。
-        </p>
-        <div class="flex flex-wrap gap-2">
-          <Button class="flex-1" @click="go('/login')">去登录</Button>
-          <Button variant="outline" class="flex-1" @click="go('/register?channel=external')">校外注册</Button>
-        </div>
+    <p v-if="loading || !ready" class="py-6 text-sm text-muted-foreground">正在读取…</p>
+
+    <div v-else-if="!user" class="surface-card space-y-4 p-4">
+      <p class="text-sm text-muted-foreground">
+        登录后可保存个人做题记录与管理账号安全；校内成员还可绑定 OJ 账号、参与集训与查看练习榜单。
+      </p>
+      <div class="flex flex-wrap gap-2">
+        <Button class="flex-1" @click="go('/login')">去登录</Button>
+        <Button variant="outline" class="flex-1" @click="go('/register?channel=external')">校外注册</Button>
       </div>
+    </div>
 
-      <div v-else key="account" class="space-y-4">
-        <div class="flex flex-wrap items-start justify-between gap-3">
-          <div class="min-w-0 flex-1">
-            <p class="min-w-0 text-xl font-semibold tracking-tight">
-              <MemberName :name="user.display_name" :signature="user.signature" />
-            </p>
-            <p class="mt-0.5 font-mono text-xs text-muted-foreground">{{ user.student_id }}</p>
-          </div>
-          <span class="rounded-md border border-border/60 bg-muted/40 px-2.5 py-1 text-xs font-medium text-muted-foreground">
-            {{ roleName }}
-          </span>
+    <template v-else>
+      <section class="space-y-3">
+        <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+          <h2 class="text-lg font-semibold tracking-tight">
+            <MemberName :name="user.display_name" :signature="user.signature" />
+          </h2>
+          <span class="font-mono text-xs text-muted-foreground">{{ user.student_id }}</span>
+          <span class="text-xs text-muted-foreground">{{ roleName }}</span>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
           <DialogRoot>
             <DialogTrigger as-child>
-              <Button type="button" variant="outline" class="lg:hidden">
-                <ScanLine class="mr-1.5 h-4 w-4" />
-                扫码登录电脑
-              </Button>
+              <Button type="button" variant="outline" size="sm" class="lg:hidden">扫码登录电脑</Button>
             </DialogTrigger>
             <DialogPortal>
               <DialogOverlay class="fixed inset-0 z-[100] bg-black/50" />
-              <DialogContent :aria-describedby="undefined" class="fixed left-1/2 top-1/2 z-[101] max-h-[85dvh] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-xl border border-border bg-background p-4 shadow-xl">
+              <DialogContent :aria-describedby="undefined" class="fixed left-1/2 top-1/2 z-[101] max-h-[85dvh] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-lg border border-border/60 bg-background p-4 shadow-lg">
                 <div class="mb-3 flex items-center justify-between gap-3">
                   <DialogTitle class="text-base font-semibold">扫码登录电脑</DialogTitle>
                   <DialogClose as-child>
@@ -205,60 +190,45 @@ function go(path: string) {
               </DialogContent>
             </DialogPortal>
           </DialogRoot>
-          <Button variant="ghost" class="text-muted-foreground" @click="openProfileChange">
-            <Pencil class="mr-1 h-3.5 w-3.5" />
-            申请改名
-          </Button>
+          <Button variant="ghost" size="sm" class="text-muted-foreground" @click="openProfileChange">申请改名</Button>
           <Button
             v-if="user.signature !== undefined"
             ref="signatureButton"
             variant="ghost"
+            size="sm"
             class="text-muted-foreground"
             :aria-expanded="editingSignature"
             :disabled="signatureBusy"
             @click="openSignature"
           >
-            <Pencil class="mr-1 h-3.5 w-3.5" />
             改签名
           </Button>
         </div>
         <ActionNotice :message="signatureNotice" />
 
-        <Separator />
-
-        <div v-if="isExternal" class="rounded-lg border border-border/50 bg-muted/30 px-3.5 py-2.5 text-xs leading-relaxed text-muted-foreground">
+        <p v-if="isExternal" class="border-y border-border/60 py-3 text-xs leading-relaxed text-muted-foreground">
           当前为校外体验账号（登录用户名：<span class="font-mono text-foreground">{{ user.student_id }}</span>），已开放题库云端记录、云端 IDE、每日一题与公开题单；校内学籍、OJ 榜单与内部活动暂不开放。
-        </div>
+        </p>
 
-        <dl v-else class="grid gap-3 text-sm sm:grid-cols-3">
-          <div class="rounded-lg bg-muted/30 px-3 py-2">
-            <dt class="text-xs text-muted-foreground">入学年份</dt>
-            <dd class="mt-0.5 font-medium">{{ formatEnrollYear(user.enroll_year) || '—' }}</dd>
+        <dl v-else class="grid gap-4 border-y border-border/60 py-3 text-sm sm:grid-cols-3">
+          <div>
+            <dt class="stat-label">入学年份</dt>
+            <dd class="mt-1">{{ formatEnrollYear(user.enroll_year) || '—' }}</dd>
           </div>
-          <div class="rounded-lg bg-muted/30 px-3 py-2">
-            <dt class="text-xs text-muted-foreground">培养层次</dt>
-            <dd class="mt-0.5 font-medium">{{ levelName }}</dd>
+          <div>
+            <dt class="stat-label">培养层次</dt>
+            <dd class="mt-1">{{ levelName }}</dd>
           </div>
-          <div class="rounded-lg bg-muted/30 px-3 py-2">
-            <dt class="text-xs text-muted-foreground">院系 / 班级</dt>
-            <dd class="mt-0.5 truncate font-medium" :title="academicLabel">{{ academicLabel }}</dd>
+          <div class="min-w-0">
+            <dt class="stat-label">院系 / 班级</dt>
+            <dd class="mt-1 truncate" :title="academicLabel">{{ academicLabel }}</dd>
           </div>
         </dl>
-      </div>
-    </CardContent>
-  </Card>
+      </section>
 
-  <div v-if="ready && user" class="mt-4 space-y-4">
-    <div ref="profileChangeEl">
-      <ProfileChangeCard ref="profileChangeRef" />
-    </div>
-
-    <Card v-if="editingSignature">
-      <CardHeader class="pb-3">
-        <CardTitle class="text-base">修改个性签名</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <form class="min-w-0 space-y-3" @submit.prevent="saveSignature">
+      <section v-if="editingSignature" class="surface-card p-4">
+        <h2 class="section-title">修改个性签名</h2>
+        <form class="mt-3 min-w-0 space-y-3" @submit.prevent="saveSignature">
           <label for="profile-signature" class="sr-only">个性签名</label>
           <p id="profile-signature-help" class="text-xs text-muted-foreground">
             最多 {{ PROFILE_SIGNATURE_MAX_LENGTH }} 个字，留空可清除。
@@ -284,26 +254,30 @@ function go(path: string) {
             <Button type="button" variant="outline" :disabled="signatureBusy" @click="closeSignature">取消</Button>
           </div>
         </form>
-      </CardContent>
-    </Card>
+      </section>
 
-    <template v-if="isCampusMember">
-      <ContactSettingsCard :key="user.id" />
-
-      <div class="surface-card p-4">
-        <HonorArchive :user-id="user.id" />
+      <div ref="profileChangeEl">
+        <ProfileChangeCard ref="profileChangeRef" />
       </div>
 
-      <!-- 账号绑定只在校内成员登录时显示。 -->
-      <AccountBindings />
+      <template v-if="isCampusMember">
+        <ContactSettingsCard :key="user.id" />
+
+        <div class="surface-card p-4">
+          <HonorArchive :user-id="user.id" />
+        </div>
+
+        <!-- 账号绑定只在校内成员登录时显示。 -->
+        <AccountBindings />
+      </template>
+
+      <SecuritySettings />
+
+      <SessionManager />
+
+      <PushSettings v-if="isCampusMember" />
+
+      <PasswordForm />
     </template>
-
-    <SecuritySettings />
-
-    <SessionManager />
-
-    <PushSettings v-if="isCampusMember" />
-
-    <PasswordForm />
   </div>
 </template>

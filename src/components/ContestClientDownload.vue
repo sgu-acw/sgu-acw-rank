@@ -6,16 +6,6 @@
  * R2 上的 latest.json 自动感知新版本，并以内置的当前版本清单作为首屏兜底。
  */
 import { computed, onMounted, onUnmounted, ref } from 'vue'
-import {
-  Check,
-  Copy,
-  Download,
-  ExternalLink,
-  HardDriveDownload,
-  Laptop,
-  ShieldCheck,
-  Terminal,
-} from 'lucide-vue-next'
 import ActionNotice from './ui/ActionNotice.vue'
 import Button from './ui/button/Button.vue'
 import RefreshButton from './ui/RefreshButton.vue'
@@ -304,10 +294,7 @@ onUnmounted(() => {
   <div class="page-shell max-w-5xl">
     <header class="page-header flex flex-wrap items-start justify-between gap-3">
       <div class="min-w-0">
-        <h1 class="page-title flex items-center gap-2">
-          <HardDriveDownload class="h-5 w-5 text-muted-foreground" />
-          竞赛客户端下载
-        </h1>
+        <h1 class="page-title">竞赛客户端下载</h1>
         <p class="page-subtitle">
           算法竞赛工作坊赛事专用桌面端 · 节点直连下载（Cloudflare R2）
         </p>
@@ -316,7 +303,7 @@ onUnmounted(() => {
         <span class="rounded-md border border-border/60 bg-muted/50 px-2.5 py-1.5 font-mono text-xs text-foreground">
           v{{ manifest.version }}
         </span>
-        <RefreshButton :loading="refreshing" label="检查更新" @click="loadManifest(false)" />
+        <RefreshButton :busy="refreshing" label="检查更新" @click="loadManifest(false)" />
       </div>
     </header>
 
@@ -325,9 +312,8 @@ onUnmounted(() => {
     <!-- 本机推荐下载卡片 -->
     <section v-if="recommendedAssets.length > 0" class="surface-card space-y-4 p-5">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2 text-sm font-medium text-foreground">
-          <Laptop class="h-4 w-4 text-muted-foreground" />
-          <span>为当前设备推荐（{{ osGroupTitle(recommendedAssets[0].os) }}）</span>
+        <div class="text-sm font-medium text-foreground">
+          为当前设备推荐（{{ osGroupTitle(recommendedAssets[0].os) }}）
         </div>
         <span class="text-xs text-muted-foreground">
           发布于 {{ formatDate(manifest.published_at) }}
@@ -352,7 +338,7 @@ onUnmounted(() => {
               download
               class="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
             >
-              <Download class="h-4 w-4" />
+              
               立即下载
             </a>
             <a
@@ -362,7 +348,7 @@ onUnmounted(() => {
               class="inline-flex h-11 items-center justify-center gap-1.5 rounded-md border border-input bg-card px-3 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
             >
               GitHub 备用
-              <ExternalLink class="h-3.5 w-3.5" />
+              
             </a>
           </div>
         </div>
@@ -392,7 +378,7 @@ onUnmounted(() => {
             rel="noreferrer"
             class="inline-flex items-center gap-1 hover:text-foreground hover:underline"
           >
-            <ShieldCheck class="h-3.5 w-3.5" />
+            
             SHA256SUMS.txt
           </a>
           <a
@@ -402,7 +388,7 @@ onUnmounted(() => {
             class="inline-flex items-center gap-1 hover:text-foreground hover:underline"
           >
             GitHub Release 说明
-            <ExternalLink class="h-3.5 w-3.5" />
+            
           </a>
         </div>
       </div>
@@ -433,8 +419,6 @@ onUnmounted(() => {
                 :title="`复制完整 SHA-256：${asset.sha256}`"
                 @click="copyText(asset.id, asset.sha256, `${asset.filename} 的 SHA-256`)"
               >
-                <Check v-if="copiedKey === asset.id" class="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
-                <Copy v-else class="h-3 w-3" />
                 <span>SHA-256: {{ asset.sha256.slice(0, 12) }}…</span>
               </button>
             </div>
@@ -444,19 +428,17 @@ onUnmounted(() => {
             <a
               :href="asset.url"
               download
-              class="inline-flex h-10 items-center justify-center gap-1.5 rounded-md bg-primary px-3.5 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+              class="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
             >
-              <Download class="h-3.5 w-3.5" />
               下载安装包
             </a>
             <a
               :href="asset.github_url"
               target="_blank"
               rel="noreferrer"
-              class="inline-flex h-10 items-center justify-center gap-1 rounded-md border border-input bg-card px-3 text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+              class="inline-flex min-h-11 items-center justify-center rounded-md border border-input bg-card px-4 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
             >
               GitHub 备用
-              <ExternalLink class="h-3 w-3" />
             </a>
           </div>
         </div>
@@ -465,10 +447,7 @@ onUnmounted(() => {
 
     <!-- 安装与首次启动说明 -->
     <section class="surface-card space-y-5 p-5">
-      <div class="flex items-center gap-2">
-        <Terminal class="h-4 w-4 text-muted-foreground" />
-        <h2 class="text-sm font-semibold tracking-tight text-foreground">安装与首次运行说明</h2>
-      </div>
+      <h2 class="section-title">安装与首次运行说明</h2>
 
       <div class="grid gap-5 md:grid-cols-3">
         <div class="space-y-1.5 text-xs leading-relaxed">
@@ -495,8 +474,6 @@ onUnmounted(() => {
                 size="sm"
                 @click="copyText('macos-cmd', MACOS_FIX_CMD, 'macOS 首次启动命令')"
               >
-                <Check v-if="copiedKey === 'macos-cmd'" class="mr-1.5 h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                <Copy v-else class="mr-1.5 h-3.5 w-3.5" />
                 {{ copiedKey === 'macos-cmd' ? '已复制' : '复制命令' }}
               </Button>
             </div>

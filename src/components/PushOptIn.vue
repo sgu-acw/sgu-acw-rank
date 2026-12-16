@@ -10,7 +10,7 @@
  * 打扰。本地记一次「暂时不看」，下次来也不会立刻又弹。
  */
 import { onMounted, ref } from 'vue'
-import { Bell, X } from 'lucide-vue-next'
+import { X } from 'lucide-vue-next'
 import { useAuth } from '../lib/auth'
 import { isSubscribed, pushPermission, pushSupported, subscribe } from '../lib/push'
 
@@ -66,7 +66,6 @@ onMounted(async () => {
       role="region"
       aria-label="开启通知"
     >
-      <Bell class="mt-0.5 h-4 w-4 shrink-0 text-primary" />
       <div class="min-w-0 flex-1">
         <p class="text-sm font-medium">开启通知</p>
         <p class="mt-0.5 text-xs leading-relaxed text-muted-foreground">
@@ -88,7 +87,7 @@ onMounted(async () => {
           </button>
         </div>
       </div>
-      <button class="shrink-0 rounded p-1 text-muted-foreground hover:text-foreground" aria-label="关闭" @click="dismiss">
+      <button class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground" aria-label="关闭" @click="dismiss">
         <X class="h-4 w-4" />
       </button>
     </div>

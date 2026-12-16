@@ -1,12 +1,10 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
-import { Search, ChevronRight, ChevronLeft, Check, X } from 'lucide-vue-next'
 import { learningApi } from '../../lib/learning/api'
 import { difficulties, type ProblemSummary } from '../../lib/learning/types'
 import { useAuth } from '../../lib/auth'
 import Input from '../ui/input/Input.vue'
 import Button from '../ui/button/Button.vue'
-import IconButton from '../ui/IconButton.vue'
 import RefreshButton from '../ui/RefreshButton.vue'
 import ActionNotice from '../ui/ActionNotice.vue'
 const { user, ensureLoaded } = useAuth()
@@ -74,25 +72,15 @@ onUnmounted(() => { serial++ })
           <template v-if="signedIn"> · 已通过 {{ solved.size }}</template>
         </p>
       </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <a href="/ide" class="learning-text-link text-sm">云端 IDE</a>
-        <a href="/learn/runtimes" class="learning-text-link text-sm">语言包</a>
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="/ide" class="learning-text-link">云端 IDE</a>
+        <a href="/learn/runtimes" class="learning-text-link">语言包</a>
         <RefreshButton :busy="loading" @click="load" />
       </div>
     </div>
 
     <ActionNotice :message="error" variant="error" />
     <ActionNotice :message="progressError" variant="info" />
-
-    <a
-      v-if="resume"
-      :href="`/learn/problem?id=${resume.id}`"
-      class="surface-card surface-action flex min-h-11 items-center gap-2 px-3.5 text-sm"
-    >
-      <span class="shrink-0 text-muted-foreground">继续上次</span>
-      <span class="truncate font-medium">{{ resume.title }}</span>
-      <ChevronRight class="ml-auto h-4 w-4 shrink-0 text-muted-foreground" />
-    </a>
 
     <div class="library-layout">
       <aside class="library-chapters" aria-label="按章节浏览">
@@ -122,10 +110,7 @@ onUnmounted(() => { serial++ })
 
       <section class="min-w-0 space-y-3" aria-label="题目列表">
         <div class="flex flex-wrap items-center gap-2">
-          <div class="relative min-w-40 flex-1">
-            <Search class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-            <Input v-model="keyword" type="search" class="w-full pl-9" aria-label="搜索题目" placeholder="搜索题名、标签或题号" />
-          </div>
+          <Input v-model="keyword" type="search" class="min-w-40 flex-1" aria-label="搜索题目" placeholder="搜索题名、标签或题号" />
           <select v-model="chapter" aria-label="章节" class="form-select w-auto lg:hidden">
             <option value="">全部章节</option>
             <option v-for="c in chapters" :key="c" :value="c">{{ c }}</option>
@@ -138,52 +123,57 @@ onUnmounted(() => { serial++ })
             <option value="">全部标签</option>
             <option v-for="t in tags" :key="t" :value="t">{{ t }}</option>
           </select>
-          <div v-if="signedIn" class="flex gap-1" role="group" aria-label="完成状态">
-            <button v-for="o in [['all', '全部'], ['todo', '未完成'], ['done', '已通过']]" :key="o[0]" type="button" class="choice-button" :aria-pressed="status === o[0]" @click="status = o[0]!">{{ o[1] }}</button>
+          <div v-if="signedIn" class="segment-tabs" role="group" aria-label="完成状态">
+            <button v-for="o in [['all', '全部'], ['todo', '未完成'], ['done', '已通过']]" :key="o[0]" type="button" class="segment-tab" :aria-selected="status === o[0]" @click="status = o[0]!">{{ o[1] }}</button>
           </div>
-          <Button v-if="activeFilters" variant="ghost" size="sm" @click="resetFilters">
-            <X class="mr-1 h-3.5 w-3.5" />清除筛选
-          </Button>
+          <Button v-if="activeFilters" variant="ghost" size="sm" @click="resetFilters">清除筛选</Button>
         </div>
 
+        <a
+          v-if="resume"
+          :href="`/learn/problem?id=${resume.id}`"
+          class="row-action flex min-h-11 items-center gap-2 rounded-lg border border-border/60 bg-card px-3.5 text-sm"
+        >
+          <span class="shrink-0 text-muted-foreground">继续上次</span>
+          <span class="truncate font-medium">{{ resume.title }}</span>
+        </a>
+
         <div class="surface-card overflow-hidden">
-          <div v-if="loading && !rows.length" class="divide-y divide-border/50" role="status" aria-label="正在加载题库">
-            <div v-for="n in 6" :key="n" class="flex gap-4 px-4 py-4">
-              <div class="h-4 w-8 animate-pulse rounded bg-muted" />
-              <div class="h-4 w-2/3 animate-pulse rounded bg-muted" />
-            </div>
-          </div>
-          <div v-else-if="!filtered.length" class="flex flex-col items-center gap-3 px-5 py-12 text-center">
+          <p v-if="loading && !rows.length" class="px-4 py-8 text-sm text-muted-foreground">正在加载题库…</p>
+          <div v-else-if="!filtered.length" class="space-y-2 px-4 py-10 text-center">
             <p class="text-sm font-medium">{{ error ? '暂时无法读取题库' : '没有找到符合条件的题目' }}</p>
             <p class="text-xs text-muted-foreground">{{ error ? '请刷新重试。' : '试试其他关键词，或清除部分筛选条件。' }}</p>
             <Button v-if="activeFilters" variant="outline" size="sm" @click="resetFilters">清除筛选</Button>
           </div>
-          <div v-else class="divide-y divide-border/50">
+          <div v-else class="list-divided">
             <a v-for="p in visible" :key="p.id" :href="`/learn/problem?id=${p.id}`" class="row-action library-row">
-              <span class="flex items-center gap-2 font-mono text-xs tabular-nums text-muted-foreground">
-                <Check v-if="solved.has(p.id)" class="h-4 w-4 text-emerald-600 dark:text-emerald-400" aria-label="已通过" />
-                <span v-else class="h-4 w-4 rounded-full border border-border" :aria-label="signedIn ? '未完成' : '题目'" />
+              <span class="flex w-12 shrink-0 items-center gap-1.5 font-mono text-xs tabular-nums text-muted-foreground">
+                <span
+                  v-if="signedIn"
+                  class="w-3 shrink-0"
+                  :class="solved.has(p.id) ? 'text-emerald-700 dark:text-emerald-400' : 'text-muted-foreground/40'"
+                  :aria-label="solved.has(p.id) ? '已通过' : '未完成'"
+                >{{ solved.has(p.id) ? '✓' : '·' }}</span>
                 {{ p.id.toString().padStart(3, '0') }}
               </span>
               <span class="min-w-0 flex-1">
                 <span class="block truncate text-sm font-medium">{{ p.title }}</span>
-                <span class="mt-0.5 flex flex-wrap gap-x-2 text-[11px] text-muted-foreground">
+                <span class="mt-0.5 flex flex-wrap gap-x-2 text-xs text-muted-foreground">
                   <span>{{ p.chapter }}</span>
                   <span v-for="t in p.tags.slice(0, 2)" :key="t">· {{ t }}</span>
                 </span>
               </span>
               <span class="learning-difficulty" :data-level="p.difficulty">{{ p.difficulty }}</span>
-              <ChevronRight class="h-4 w-4 shrink-0 text-muted-foreground/50" />
             </a>
           </div>
         </div>
 
         <div v-if="filtered.length" class="flex items-center justify-between gap-2 text-xs text-muted-foreground">
           <span>{{ (page - 1) * pageSize + 1 }}–{{ Math.min(page * pageSize, filtered.length) }} / {{ filtered.length }}</span>
-          <div class="flex items-center gap-1">
-            <IconButton label="上一页" :disabled="page === 1" @click="page--"><ChevronLeft class="h-4 w-4" /></IconButton>
+          <div class="flex items-center gap-2">
+            <Button variant="outline" size="sm" :disabled="page === 1" @click="page--">上一页</Button>
             <span class="tabular-nums">{{ page }} / {{ pageCount }}</span>
-            <IconButton label="下一页" :disabled="page === pageCount" @click="page++"><ChevronRight class="h-4 w-4" /></IconButton>
+            <Button variant="outline" size="sm" :disabled="page === pageCount" @click="page++">下一页</Button>
           </div>
         </div>
       </section>

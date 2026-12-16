@@ -7,12 +7,9 @@
  */
 import { computed, onMounted, ref } from 'vue'
 import {
-  ArrowUpRight,
   BookOpen,
   Code2,
-  Compass,
   Laptop,
-  MessageCircle,
   MonitorSmartphone,
   Puzzle,
   Terminal,
@@ -158,10 +155,7 @@ onMounted(() => {
   <div class="page-shell">
     <header class="page-header">
       <div>
-        <h1 class="page-title flex items-center gap-2">
-          <Compass class="h-5 w-5 text-muted-foreground" />
-          导航与资源
-        </h1>
+        <h1 class="page-title">导航与资源</h1>
         <p class="page-subtitle">算法竞赛常用平台、资料百科与本地工具合集</p>
       </div>
     </header>
@@ -171,52 +165,32 @@ onMounted(() => {
       :href="`https://qm.qq.com/q/${qqGroup}`"
       target="_blank"
       rel="noreferrer"
-      class="surface-card surface-action group flex items-center justify-between gap-4 p-4"
+      class="surface-card surface-action flex items-center justify-between gap-4 px-4 py-3"
     >
-      <span class="flex items-center gap-3">
-        <MessageCircle class="h-5 w-5 text-muted-foreground" />
-        <span>
-          <span class="block text-sm font-medium">校内工作坊 QQ 群</span>
-          <span class="block text-xs text-muted-foreground">校内训练与比赛通知主要在这里发</span>
-        </span>
+      <span>
+        <span class="block text-sm font-medium">校内工作坊 QQ 群</span>
+        <span class="block text-xs text-muted-foreground">校内训练与比赛通知主要在这里发</span>
       </span>
-      <span class="flex items-center gap-2 font-mono text-sm text-muted-foreground">
-        {{ qqGroup }}
-        <ArrowUpRight class="h-4 w-4 text-muted-foreground/40 transition-colors group-hover:text-primary" />
-      </span>
+      <span class="shrink-0 font-mono text-sm text-muted-foreground">{{ qqGroup }}</span>
     </a>
 
-    <div class="space-y-8">
-      <section v-for="section in sections" :key="section.title">
-        <h2 class="flex items-center gap-2 text-sm font-semibold tracking-tight">
-          <component :is="section.icon" class="h-4 w-4 text-muted-foreground" />
-          {{ section.title }}
-        </h2>
-        <div class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="space-y-5">
+      <section v-for="section in sections" :key="section.title" class="space-y-2">
+        <h2 class="section-title">{{ section.title }}</h2>
+        <div class="surface-card list-divided overflow-hidden">
           <a
             v-for="link in section.links"
             :key="link.url"
             :href="link.url"
             :target="link.internal ? undefined : '_blank'"
             :rel="link.internal ? undefined : 'noreferrer'"
-            class="surface-card surface-action group flex flex-col justify-between p-4"
+            class="row-action flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 px-4 py-2.5"
           >
-            <span class="flex items-start justify-between gap-2">
-              <span class="text-sm font-medium">{{ link.name }}</span>
-              <span
-                v-if="link.internal"
-                class="shrink-0 rounded border border-border/50 px-1.5 py-0.5 text-[10px] text-muted-foreground"
-              >
-                站内
-              </span>
-              <ArrowUpRight
-                v-else
-                class="h-3.5 w-3.5 shrink-0 text-muted-foreground/40 transition-colors group-hover:text-primary"
-              />
+            <span class="text-sm font-medium">
+              {{ link.name }}
+              <span v-if="link.internal" class="ml-1.5 text-xs font-normal text-muted-foreground">站内</span>
             </span>
-            <span v-if="link.desc" class="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-              {{ link.desc }}
-            </span>
+            <span v-if="link.desc" class="text-xs text-muted-foreground">{{ link.desc }}</span>
           </a>
         </div>
       </section>

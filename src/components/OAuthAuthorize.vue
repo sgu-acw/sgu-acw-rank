@@ -1,11 +1,10 @@
 <script setup lang="ts">
 import MemberName from './MemberName.vue'
 import { onMounted, ref } from 'vue'
-import { AlertCircle, CheckCircle2, Fingerprint, KeyRound, Loader2, ShieldCheck } from 'lucide-vue-next'
 import { ApiError, authApi, oauthApi, type OAuthAuthorizeInfo, type OAuthAuthorizeParams } from '../lib/api'
 import { getPasskey, passkeySupported } from '../lib/webauthn'
 import { Button } from './ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
+import ActionNotice from './ui/ActionNotice.vue'
 
 const loading = ref(true)
 const submitting = ref(false)
@@ -94,112 +93,68 @@ async function decide(approve: boolean) {
 </script>
 
 <template>
-  <div v-if="loading" class="flex items-center justify-center gap-2 py-12 text-sm text-muted-foreground">
-    <Loader2 class="h-4 w-4 animate-spin" />
-    正在检查工作坊登录状态与授权请求…
+  <p v-if="loading" class="py-12 text-sm text-muted-foreground">正在检查工作坊登录状态与授权请求…</p>
+
+  <div v-else-if="error && !info" class="surface-card space-y-3 p-5">
+    <h1 class="text-base font-semibold text-destructive">授权请求无效</h1>
+    <p class="text-sm text-muted-foreground">{{ error }}</p>
+    <a href="/" class="text-sm text-primary hover:underline">返回工作坊首页</a>
   </div>
 
-  <Card v-else-if="error && !info" class="border-destructive/40">
-    <CardHeader>
-      <CardTitle class="flex items-center gap-2 text-base text-destructive">
-        <AlertCircle class="h-4 w-4" />
-        授权请求无效
-      </CardTitle>
-      <p class="text-sm text-muted-foreground">{{ error }}</p>
-    </CardHeader>
-    <CardContent>
-      <a href="/" class="text-sm text-primary hover:underline">返回工作坊首页</a>
-    </CardContent>
-  </Card>
-
-  <Card v-else-if="info" class="shadow-sm">
-    <CardHeader class="space-y-2">
-      <div class="inline-flex w-fit items-center gap-1.5 rounded-full border border-border/70 bg-muted/40 px-2.5 py-1 text-xs text-muted-foreground">
-        <KeyRound class="h-3.5 w-3.5" />
-        工作坊 OAuth 一键认证
-      </div>
-      <CardTitle class="text-lg">{{ info.client.name }}</CardTitle>
+  <div v-else-if="info" class="surface-card space-y-5 p-5">
+    <header class="space-y-1">
+      <p class="text-xs text-muted-foreground">工作坊 OAuth 一键认证</p>
+      <h1 class="text-lg font-semibold tracking-tight">{{ info.client.name }}</h1>
       <p v-if="info.client.description" class="text-sm text-muted-foreground">{{ info.client.description }}</p>
-    </CardHeader>
+    </header>
 
-    <CardContent class="space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border/70 bg-muted/25 px-3.5 py-3 text-sm">
-        <div>
-          <div class="text-xs text-muted-foreground">当前登录账号</div>
-          <div class="mt-1 flex flex-wrap items-center gap-2 font-medium">
-            <span><MemberName :name="info.user_display_name" :signature="info.user_signature" /></span>
-            <span class="font-mono text-xs text-muted-foreground">{{ info.user_student_id }}</span>
-          </div>
+    <div class="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border/60 px-3 py-2.5 text-sm">
+      <div>
+        <p class="text-xs text-muted-foreground">当前登录账号</p>
+        <p class="mt-0.5 flex flex-wrap items-center gap-2 font-medium">
+          <span><MemberName :name="info.user_display_name" :signature="info.user_signature" /></span>
+          <span class="font-mono text-xs text-muted-foreground">{{ info.user_student_id }}</span>
+        </p>
+      </div>
+      <Button
+        v-if="canPasskey"
+        type="button"
+        variant="outline"
+        size="sm"
+        :disabled="switchingPasskey || submitting"
+        @click="switchAccountWithPasskey"
+      >
+        {{ switchingPasskey ? '验证中…' : '通行密钥切换' }}
+      </Button>
+    </div>
+
+    <div class="space-y-2">
+      <p class="text-xs text-muted-foreground">该应用申请获取以下信息：</p>
+      <div class="list-divided">
+        <div v-for="scope in info.scopes" :key="scope.key" class="py-2">
+          <p class="text-sm font-medium">{{ scope.label }}</p>
+          <p class="text-xs text-muted-foreground">{{ scope.description }}</p>
         </div>
-        <button
-          v-if="canPasskey"
-          type="button"
-          class="inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-background px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:opacity-50"
-          :disabled="switchingPasskey || submitting"
-          @click="switchAccountWithPasskey"
-        >
-          <Loader2 v-if="switchingPasskey" class="h-3.5 w-3.5 animate-spin" />
-          <Fingerprint v-else class="h-3.5 w-3.5" />
-          <span>通行密钥切换</span>
-        </button>
       </div>
+    </div>
 
-      <div class="space-y-2">
-        <p class="text-xs font-medium text-muted-foreground">该应用申请获取以下信息：</p>
-        <ul class="space-y-2">
-          <li
-            v-for="scope in info.scopes"
-            :key="scope.key"
-            class="flex items-start gap-2.5 rounded-md border border-border/60 px-3 py-2.5 text-sm"
-          >
-            <CheckCircle2 class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
-            <div>
-              <div class="font-medium">{{ scope.label }}</div>
-              <div class="text-xs text-muted-foreground">{{ scope.description }}</div>
-            </div>
-          </li>
-        </ul>
-      </div>
+    <ActionNotice
+      v-if="!info.eligible"
+      :message="info.ineligible_reason || '当前账号不符合该应用的授权条件'"
+      variant="error"
+    />
 
-      <div
-        v-if="!info.eligible"
-        class="rounded-md border border-destructive/40 bg-destructive/10 px-3.5 py-3 text-sm text-destructive"
-      >
-        {{ info.ineligible_reason || '当前账号不符合该应用的授权条件' }}
-      </div>
+    <ActionNotice :message="error" variant="error" />
 
-      <div
-        v-if="error"
-        class="rounded-md border border-destructive/40 bg-destructive/10 px-3.5 py-2.5 text-sm text-destructive"
-      >
-        {{ error }}
-      </div>
+    <div class="flex flex-wrap items-center gap-2 pt-1">
+      <Button v-if="info.eligible" class="flex-1" :disabled="submitting" @click="decide(true)">
+        {{ submitting ? '处理中…' : '同意并一键认证' }}
+      </Button>
+      <Button variant="outline" :class="info.eligible ? '' : 'flex-1'" :disabled="submitting" @click="decide(false)">拒绝</Button>
+    </div>
 
-      <div class="flex flex-wrap items-center gap-2 pt-1">
-        <Button
-          v-if="info.eligible"
-          class="flex-1"
-          :disabled="submitting"
-          @click="decide(true)"
-        >
-          <Loader2 v-if="submitting" class="mr-2 h-4 w-4 animate-spin" />
-          <ShieldCheck v-else class="mr-2 h-4 w-4" />
-          同意并一键认证
-        </Button>
-        <Button
-          variant="outline"
-          :class="info.eligible ? '' : 'flex-1'"
-          :disabled="submitting"
-          @click="decide(false)"
-        >
-          拒绝
-        </Button>
-      </div>
-
-      <p class="text-xs leading-relaxed text-muted-foreground">
-        授权后将跳转回
-        <span class="break-all font-mono">{{ info.redirect_uri }}</span>。工作坊仅校验本次身份，不会泄露你的密码。
-      </p>
-    </CardContent>
-  </Card>
+    <p class="text-xs leading-relaxed text-muted-foreground">
+      授权后将跳转回 <span class="break-all font-mono">{{ info.redirect_uri }}</span>。工作坊仅校验本次身份，不会泄露你的密码。
+    </p>
+  </div>
 </template>
