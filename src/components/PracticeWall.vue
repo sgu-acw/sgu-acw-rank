@@ -113,7 +113,19 @@ const columns = computed<WeekColumn[]>(() => {
   return out
 })
 
-function select(brick: Brick) {
+const wall = ref<HTMLElement | null>(null)
+const tip = ref<{ x: number; y: number; below: boolean } | null>(null)
+
+function showTip(brick: Brick, event: Event) {
+  if (!wall.value) return
+  const cell = (event.currentTarget as HTMLElement).getBoundingClientRect()
+  const bounds = wall.value.getBoundingClientRect()
+  const below = cell.top < 100
+  tip.value = {
+    x: cell.left - bounds.left + cell.width / 2,
+    y: (below ? cell.bottom + 6 : cell.top - 6) - bounds.top,
+    below,
+  }
   selected.value = brick
 }
 
@@ -121,6 +133,7 @@ function select(brick: Brick) {
 function fitCell() {
   const el = scrollRef.value
   if (!el) return
+  tip.value = null
   const width = el.clientWidth
   const weeks = columns.value.length
   if (!weeks || width <= 0) return
@@ -173,7 +186,7 @@ watch(
 </script>
 
 <template>
-  <div class="space-y-2">
+  <div ref="wall" class="relative space-y-2" @keydown.esc="tip = null">
     <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
       <span v-if="selected" class="font-mono">{{ selected.date.slice(5) }} · {{ selected.count }} 题</span>
       <span v-else>还没有练习记录</span>
@@ -189,7 +202,7 @@ watch(
       </span>
     </div>
 
-    <div v-if="columns.length" ref="scrollRef" class="overflow-x-auto pb-1">
+    <div v-if="columns.length" ref="scrollRef" class="overflow-x-auto pb-1" @scroll="tip = null">
       <div class="inline-flex flex-col gap-1">
         <!-- 月份标签：某列出现新月份时写在列顶 -->
         <div class="flex" :style="{ gap: `${GAP}px` }">
@@ -228,9 +241,11 @@ watch(
                   selected?.date === brick.date ? 'ring-1 ring-foreground/40' : '',
                 ]"
                 :style="{ width: `${cellSize}px`, height: `${cellSize}px` }"
-                @mouseenter="select(brick)"
-                @focus="select(brick)"
-                @click="select(brick)"
+                @mouseenter="showTip(brick, $event)"
+                @mouseleave="tip = null"
+                @focus="showTip(brick, $event)"
+                @blur="tip = null"
+                @click="showTip(brick, $event)"
               />
               <span
                 v-else
@@ -241,6 +256,15 @@ watch(
           </template>
         </div>
       </div>
+    </div>
+    <div
+      v-if="tip && selected"
+      role="tooltip"
+      class="pointer-events-none absolute z-20 !mt-0 w-40 max-w-full -translate-x-1/2 rounded-md bg-foreground px-2 py-1.5 text-center text-xs tabular-nums text-background shadow-sm"
+      :class="{ '-translate-y-full': !tip.below }"
+      :style="{ left: `clamp(min(5rem, 50%), ${tip.x}px, max(50%, 100% - 5rem))`, top: `${tip.y}px` }"
+    >
+      {{ selected.date }} · 完成 {{ selected.count }} 题
     </div>
   </div>
 </template>

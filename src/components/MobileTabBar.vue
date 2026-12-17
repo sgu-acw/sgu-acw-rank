@@ -3,16 +3,17 @@
  * 移动端主导航：把高频训练动作放在拇指区，低频信息收进「更多」。
  * 桌面端仍用分组侧栏；移动端不尝试缩小那套导航。
  */
+import IconButton from './ui/IconButton.vue'
 import MemberName from './MemberName.vue'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import {
+  X,
   Activity,
   Award,
   BarChart3,
   Bell,
   BookOpen,
   CalendarCheck,
-  ChevronRight,
   ClipboardList,
   Compass,
   Download,
@@ -27,7 +28,6 @@ import {
   Users,
   Terminal,
   SquareTerminal,
-  Wrench,
 } from 'lucide-vue-next'
 import { useAuth } from '../lib/auth'
 import { LEARN_LOCAL } from '../lib/api'
@@ -35,7 +35,7 @@ import { LEARN_LOCAL } from '../lib/api'
 const currentPath = ref('')
 const mounted = ref(false)
 const moreOpen = ref(false)
-const toolsOpen = ref(false)
+const morePanel = ref<HTMLDialogElement>()
 const { user, isExternal, isCampusMember, isAdmin, canPost, ensureLoaded } = useAuth()
 
 // 与 AppNav 一致：必须等客户端挂载后再展开校内入口，防止 ClientRouter 切换后
@@ -72,6 +72,7 @@ const extraLinks = computed(() => {
     ...(showCampus.value || LEARN_LOCAL ? [{ title: '荣誉殿堂', route: '/honors', icon: Award }] : []),
     { title: '博客', route: '/blog', icon: BookOpen },
     { title: '导航与资源', route: '/nav', icon: Compass },
+    { title: '竞赛客户端下载', route: '/contest-client', icon: Download },
     { title: 'Codeforces 资料', route: '/codeforces/profile', icon: User },
   ]
   return list
@@ -80,9 +81,7 @@ const extraLinks = computed(() => {
 function syncPath() {
   currentPath.value = window.location.pathname
   moreOpen.value = false
-  if (isActive('/contest-client')) {
-    toolsOpen.value = true
-  }
+  morePanel.value?.close()
 }
 
 function isActive(route: string): boolean {
@@ -115,26 +114,31 @@ const isAdminRoute = () =>
 
 const moreActive = () =>
   extraLinks.value.some((link) => isActive(link.route)) ||
-  isActive('/contest-client') ||
+  isActive('/login') || isActive('/register') ||
   isActive('/me') ||
   isActive('/notifications') ||
   isAdminRoute()
 
-function closeOnEscape(event: KeyboardEvent) {
-  if (event.key === 'Escape') moreOpen.value = false
+function showMore() {
+  morePanel.value?.showModal()
+  moreOpen.value = true
 }
 
 onMounted(() => {
   syncPath()
   mounted.value = true
   void ensureLoaded()
-  window.addEventListener('keydown', closeOnEscape)
+  window.addEventListener('resize', closeOnDesktop)
   document.addEventListener('astro:after-swap', syncPath)
   document.addEventListener('astro:page-load', syncPath)
 })
 
+function closeOnDesktop() {
+  if (window.innerWidth >= 768) morePanel.value?.close()
+}
+
 onUnmounted(() => {
-  window.removeEventListener('keydown', closeOnEscape)
+  window.removeEventListener('resize', closeOnDesktop)
   document.removeEventListener('astro:after-swap', syncPath)
   document.removeEventListener('astro:page-load', syncPath)
 })
@@ -142,16 +146,8 @@ onUnmounted(() => {
 
 <template>
   <div class="fixed inset-x-0 bottom-0 z-40 md:hidden">
-    <button
-      v-if="moreOpen"
-      type="button"
-      aria-label="关闭更多导航"
-      class="fixed inset-0 z-0 bg-background/30"
-      @click="moreOpen = false"
-    />
-
     <nav
-      class="relative z-10 flex border-t border-border/60 bg-sidebar"
+      class="mobile-tabs relative z-10 flex border-t border-border/60 bg-sidebar"
       style="padding-bottom: env(safe-area-inset-bottom)"
       aria-label="主导航"
     >
@@ -164,130 +160,106 @@ onUnmounted(() => {
         :class="isActive(tab.route) ? 'text-foreground' : 'text-muted-foreground'"
       >
         <component :is="tab.icon" class="h-5 w-5" :stroke-width="isActive(tab.route) ? 2.1 : 1.7" />
-        <span class="text-[10px] font-medium leading-none">{{ tab.title }}</span>
+        <span class="text-xs font-medium leading-none">{{ tab.title }}</span>
       </a>
 
       <button
         type="button"
         :aria-expanded="moreOpen"
-        aria-haspopup="true"
+        aria-haspopup="dialog"
+        :data-active="moreActive() || moreOpen"
         class="flex min-h-14 flex-1 flex-col items-center justify-center gap-1 py-1.5"
         :class="moreActive() || moreOpen ? 'text-foreground' : 'text-muted-foreground'"
-        @click="moreOpen = !moreOpen"
+        @click="showMore"
       >
         <MoreHorizontal class="h-5 w-5" :stroke-width="moreOpen ? 2.1 : 1.7" />
-        <span class="text-[10px] font-medium leading-none">更多</span>
+        <span class="text-xs font-medium leading-none">更多</span>
       </button>
     </nav>
 
-    <div
-      v-if="moreOpen"
-      class="absolute bottom-[calc(100%+0.5rem)] right-3 z-20 max-h-[70vh] w-64 overflow-y-auto rounded-lg border border-border/60 bg-popover p-1.5 shadow-lg"
-      role="menu"
+    <dialog
+      ref="morePanel"
+      class="more-panel rounded-t-2xl bg-popover text-foreground"
+      @close="moreOpen = false"
+      @click.self="morePanel?.close()"
       aria-label="更多页面"
     >
-      <a
-        v-if="user"
-        href="/me"
-        role="menuitem"
-        :aria-current="isActive('/me') ? 'page' : undefined"
-        class="flex min-h-11 items-center gap-2.5 rounded-md px-3 text-sm transition-colors hover:bg-muted/50"
-        :class="isActive('/me') ? 'bg-muted font-medium text-foreground' : 'text-foreground'"
-        @click="moreOpen = false"
-      >
-        <User class="h-4 w-4 shrink-0" />
-        <span class="truncate"><MemberName :name="user.display_name" :signature="user.signature" /></span>
-        <span v-if="!user.signature" class="ml-auto text-xs text-muted-foreground">{{ isExternal ? '校外账号' : '个人中心' }}</span>
-      </a>
-      <a
-        v-else
-        href="/login"
-        role="menuitem"
-        class="flex min-h-11 items-center gap-2.5 rounded-md px-3 text-sm text-foreground transition-colors hover:bg-muted/50"
-        @click="moreOpen = false"
-      >
-        <LogIn class="h-4 w-4 shrink-0" />
-        登录 / 注册
-      </a>
-      <div class="my-1 border-t border-border/60" />
-      <a
-        v-for="link in extraLinks"
-        :key="link.route"
-        :href="link.route"
-        role="menuitem"
-        :aria-current="isActive(link.route) ? 'page' : undefined"
-        class="flex min-h-11 items-center gap-2.5 rounded-md px-3 text-sm transition-colors hover:bg-muted/50"
-        :class="isActive(link.route) ? 'bg-muted font-medium text-foreground' : 'text-muted-foreground'"
-        @click="moreOpen = false"
-      >
-        <component :is="link.icon" class="h-4 w-4 shrink-0" />
-        {{ link.title }}
-      </a>
-      <div>
-        <button
-          type="button"
-          :aria-expanded="toolsOpen"
-          class="flex min-h-11 w-full items-center gap-2.5 rounded-md px-3 text-sm transition-colors hover:bg-muted/50"
-          :class="isActive('/contest-client') ? 'bg-muted font-medium text-foreground' : 'text-muted-foreground'"
-          @click="toolsOpen = !toolsOpen"
-        >
-          <Wrench class="h-4 w-4 shrink-0" />
-          <span>赛事工具</span>
-          <ChevronRight class="ml-auto h-3.5 w-3.5 shrink-0 transition-transform" :class="toolsOpen && 'rotate-90'" />
-        </button>
-        <div v-if="toolsOpen" class="ml-4 mt-0.5 space-y-0.5 border-l border-border/60 pl-2">
-          <a
-            href="/contest-client"
-            role="menuitem"
-            :aria-current="isActive('/contest-client') ? 'page' : undefined"
-            class="flex min-h-10 items-center gap-2.5 rounded-md px-2.5 text-xs transition-colors hover:bg-muted/50"
-            :class="isActive('/contest-client') ? 'bg-muted font-medium text-foreground' : 'text-muted-foreground'"
-            @click="moreOpen = false"
-          >
-            <Download class="h-3.5 w-3.5 shrink-0" />
-            竞赛客户端下载
-          </a>
+      <div class="p-3">
+        <div class="flex items-center justify-between pl-3">
+          <h2 class="section-title">更多页面</h2>
+          <IconButton label="关闭更多导航" @click="morePanel?.close()"><X class="size-5" /></IconButton>
         </div>
+        <a
+          v-if="user"
+          href="/me"
+          :aria-current="isActive('/me') ? 'page' : undefined"
+          class="flex min-h-11 items-center gap-2.5 rounded-md px-3 text-sm transition-colors hover:bg-muted/50"
+          :class="isActive('/me') ? 'bg-muted font-medium text-foreground' : 'text-foreground'"
+          @click="morePanel?.close()"
+        >
+          <User class="h-4 w-4 shrink-0" />
+          <span class="truncate"><MemberName :name="user.display_name" :signature="user.signature" /></span>
+          <span v-if="!user.signature" class="ml-auto text-xs text-muted-foreground">{{ isExternal ? '校外账号' : '个人中心' }}</span>
+        </a>
+        <a
+          v-else
+          href="/login"
+          class="flex min-h-11 items-center gap-2.5 rounded-md px-3 text-sm text-foreground transition-colors hover:bg-muted/50"
+          @click="morePanel?.close()"
+        >
+          <LogIn class="h-4 w-4 shrink-0" />
+          登录 / 注册
+        </a>
+        <div class="my-1 border-t border-border/60" />
+        <a
+          v-for="link in extraLinks"
+          :key="link.route"
+          :href="link.route"
+          :aria-current="isActive(link.route) ? 'page' : undefined"
+          class="flex min-h-11 items-center gap-2.5 rounded-md px-3 text-sm transition-colors hover:bg-muted/50"
+          :class="isActive(link.route) ? 'bg-muted font-medium text-foreground' : 'text-muted-foreground'"
+          @click="morePanel?.close()"
+        >
+          <component :is="link.icon" class="h-4 w-4 shrink-0" />
+          {{ link.title }}
+        </a>
+        <template v-if="user && isAdmin">
+          <div class="my-1 border-t border-border/60" />
+          <a
+            href="/admin"
+            :aria-current="isAdminRoute() ? 'page' : undefined"
+            class="flex min-h-11 items-center gap-2.5 rounded-md px-3 text-sm transition-colors hover:bg-muted/50"
+            :class="isAdminRoute() ? 'bg-muted font-medium text-foreground' : 'text-muted-foreground'"
+            @click="morePanel?.close()"
+          >
+            <Settings class="h-4 w-4 shrink-0" />
+            管理工作台
+          </a>
+          <a
+            href="/notifications"
+            :aria-current="isActive('/notifications') ? 'page' : undefined"
+            class="flex min-h-11 items-center gap-2.5 rounded-md px-3 text-sm transition-colors hover:bg-muted/50"
+            :class="isActive('/notifications') ? 'bg-muted font-medium text-foreground' : 'text-muted-foreground'"
+            @click="morePanel?.close()"
+          >
+            <Bell class="h-4 w-4 shrink-0" />
+            管理员站内信
+          </a>
+        </template>
+        <template v-else-if="user && canPost">
+          <div class="my-1 border-t border-border/60" />
+          <a
+            href="/posts/admin"
+            :aria-current="isActive('/posts/admin') ? 'page' : undefined"
+            class="flex min-h-11 items-center gap-2.5 rounded-md px-3 text-sm transition-colors hover:bg-muted/50"
+            :class="isActive('/posts/admin') ? 'bg-muted font-medium text-foreground' : 'text-muted-foreground'"
+            @click="morePanel?.close()"
+          >
+            <FileText class="h-4 w-4 shrink-0" />
+            文章管理
+          </a>
+        </template>
       </div>
-      <template v-if="user && isAdmin">
-        <div class="my-1 border-t border-border/60" />
-        <a
-          href="/admin"
-          role="menuitem"
-          :aria-current="isAdminRoute() ? 'page' : undefined"
-          class="flex min-h-11 items-center gap-2.5 rounded-md px-3 text-sm transition-colors hover:bg-muted/50"
-          :class="isAdminRoute() ? 'bg-muted font-medium text-foreground' : 'text-muted-foreground'"
-          @click="moreOpen = false"
-        >
-          <Settings class="h-4 w-4 shrink-0" />
-          管理工作台
-        </a>
-        <a
-          href="/notifications"
-          role="menuitem"
-          :aria-current="isActive('/notifications') ? 'page' : undefined"
-          class="flex min-h-11 items-center gap-2.5 rounded-md px-3 text-sm transition-colors hover:bg-muted/50"
-          :class="isActive('/notifications') ? 'bg-muted font-medium text-foreground' : 'text-muted-foreground'"
-          @click="moreOpen = false"
-        >
-          <Bell class="h-4 w-4 shrink-0" />
-          管理员站内信
-        </a>
-      </template>
-      <template v-else-if="user && canPost">
-        <div class="my-1 border-t border-border/60" />
-        <a
-          href="/posts/admin"
-          role="menuitem"
-          :aria-current="isActive('/posts/admin') ? 'page' : undefined"
-          class="flex min-h-11 items-center gap-2.5 rounded-md px-3 text-sm transition-colors hover:bg-muted/50"
-          :class="isActive('/posts/admin') ? 'bg-muted font-medium text-foreground' : 'text-muted-foreground'"
-          @click="moreOpen = false"
-        >
-          <FileText class="h-4 w-4 shrink-0" />
-          文章管理
-        </a>
-      </template>
-    </div>
+    </dialog>
   </div>
 </template>

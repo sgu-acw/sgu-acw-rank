@@ -21,7 +21,7 @@ const tone = computed(() => {
   <div
     v-if="props.message"
     :role="props.variant === 'error' ? 'alert' : 'status'"
-    :class="cn('rounded-md border px-3 py-2 text-sm', tone)"
+    :class="cn('action-notice rounded-md border px-3 py-2 text-sm', tone)"
   >
     <span class="min-w-0 whitespace-pre-line break-words">{{ props.message }}</span>
   </div>

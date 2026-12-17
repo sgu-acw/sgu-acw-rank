@@ -9,7 +9,7 @@
  * 题目全站统一：抽签只由日期决定，与「谁在看」无关。
  */
 import MemberName from './MemberName.vue'
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import RefreshButton from './ui/RefreshButton.vue'
 import Editorial from './Editorial.vue'
 import {
@@ -51,13 +51,17 @@ function toggleEditorial(key: string) {
   openEditorial.value = openEditorial.value === key ? null : key
 }
 
+let serial = 0
+onUnmounted(() => { serial++ })
 async function load(): Promise<void> {
+  const id = ++serial
   loading.value = true
   error.value = ''
   const [boardRes, editorialRes] = await Promise.allSettled([
     dailyApi.get(),
     dailyApi.editorials(),
   ])
+  if (id !== serial) return
   if (boardRes.status === 'fulfilled') {
     board.value = boardRes.value
   } else {
@@ -94,11 +98,11 @@ function membersSolved(entry: DailyProblemEntry): string {
 <template>
   <div class="space-y-3">
     <!-- 头部：说明 + 签到状态 + 刷新 -->
-    <div class="flex flex-wrap items-end justify-between gap-2">
+    <div class="page-header">
       <div class="min-w-0">
         <h1 v-if="!props.compact" class="page-title">每日一题</h1>
         <h2 v-else class="text-base font-semibold tracking-tight">每日一题</h2>
-        <p class="mt-0.5 text-xs text-muted-foreground">按难度分档每日抽题 · 凌晨四点刷新</p>
+        <p class="page-subtitle">每天 04:00 按难度更新</p>
         <p v-if="isCampusMember && board" class="mt-1 flex flex-wrap items-center gap-x-2 text-xs">
           <span v-if="board.checked_in_today" class="font-medium text-emerald-700 dark:text-emerald-400">今天已签到</span>
           <span v-else class="text-muted-foreground">今天还没签到</span>
@@ -109,7 +113,7 @@ function membersSolved(entry: DailyProblemEntry): string {
         </p>
       </div>
 
-      <RefreshButton v-if="!props.compact" :busy="loading" @click="load" />
+      <RefreshButton v-if="!props.compact || error" :busy="loading" @click="load" />
     </div>
 
     <ActionNotice :message="error" variant="error" />
@@ -160,7 +164,7 @@ function membersSolved(entry: DailyProblemEntry): string {
     </div>
 
     <!-- 题解展开区 -->
-    <section v-if="board && openEditorial && hasEditorial(openEditorial)" class="surface-card p-4 sm:p-5">
+    <section v-if="board && openEditorial && hasEditorial(openEditorial)" class="reveal-content surface-card p-4 sm:p-5">
       <div class="mb-3 flex flex-wrap items-baseline gap-x-2 gap-y-1">
         <h3 class="text-sm font-medium">
           <span class="mr-1.5 font-mono text-xs text-muted-foreground">{{ openEditorial }}</span>

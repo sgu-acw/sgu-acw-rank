@@ -95,14 +95,16 @@ onMounted(async () => {
     <div class="page-header">
       <div>
         <h1 class="page-title">成员名录</h1>
-        <p class="page-subtitle">全部校内成员的练习概览，点名字进入完整画像</p>
+        <p class="page-subtitle">查看校内成员的练习记录与参赛经历</p>
       </div>
       <RefreshButton :busy="loading" @click="load" />
     </div>
 
-    <div class="grid gap-2 sm:grid-cols-[minmax(0,1fr)_10rem_10rem_auto]">
+    <div class="grid grid-cols-2 gap-2 lg:grid-cols-[minmax(0,1fr)_10rem_10rem_auto]">
       <Input
         v-model="q"
+        type="search"
+        class="col-span-2 lg:col-span-1"
         placeholder="搜索姓名或学号"
         aria-label="搜索姓名或学号"
         @input="onSearchInput"
@@ -116,7 +118,7 @@ onMounted(async () => {
         <option value="">全部学院</option>
         <option v-for="name in data?.filters.colleges ?? []" :key="name" :value="name">{{ name }}</option>
       </select>
-      <Button v-if="hasFilters" variant="outline" class="sm:justify-self-start" @click="clearFilters">清除筛选</Button>
+      <Button v-if="hasFilters" variant="outline" class="col-span-2 lg:col-span-1" @click="clearFilters">清除筛选</Button>
     </div>
 
     <ActionNotice :message="error" variant="error" />
@@ -125,6 +127,7 @@ onMounted(async () => {
 
     <p v-else-if="loading && !data" class="py-6 text-sm text-muted-foreground">正在读取…</p>
 
+    <p v-else-if="error && !data" class="text-sm text-muted-foreground">请刷新重试。</p>
     <p v-else-if="!data?.entries.length" class="py-8 text-sm text-muted-foreground">
       {{ hasFilters ? '没有符合条件的成员' : '还没有成员' }}
     </p>

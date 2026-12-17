@@ -5,8 +5,9 @@
  * 校内成员看到完整内容（含工作坊 QQ 群与校内直达）；
  * 未登录与校外用户只看到公开学习入口与外部竞赛资源，不暴露内部群号。
  */
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import {
+  ArrowUpRight,
   BookOpen,
   Code2,
   Laptop,
@@ -145,10 +146,25 @@ const sections = computed(() =>
     .filter((section) => section.links.length > 0),
 )
 
+// 两列各自堆叠。窄屏恢复原顺序，让键盘焦点也按视觉顺序移动。
+const wide = ref(false)
+const columns = computed(() => wide.value
+  ? [0, 1].map(side => sections.value.filter((_, i) => i % 2 === side))
+  : [sections.value],
+)
+let desktop: ReturnType<typeof window.matchMedia>
+function syncLayout() {
+  wide.value = desktop.matches
+}
+
 onMounted(() => {
+  desktop = window.matchMedia('(min-width: 1024px)')
+  syncLayout()
+  desktop.addEventListener('change', syncLayout)
   mounted.value = true
   void ensureLoaded()
 })
+onUnmounted(() => desktop.removeEventListener('change', syncLayout))
 </script>
 
 <template>
@@ -174,26 +190,28 @@ onMounted(() => {
       <span class="shrink-0 font-mono text-sm text-muted-foreground">{{ qqGroup }}</span>
     </a>
 
-    <div class="space-y-5">
-      <section v-for="section in sections" :key="section.title" class="space-y-2">
-        <h2 class="section-title">{{ section.title }}</h2>
-        <div class="surface-card list-divided overflow-hidden">
-          <a
-            v-for="link in section.links"
-            :key="link.url"
-            :href="link.url"
-            :target="link.internal ? undefined : '_blank'"
-            :rel="link.internal ? undefined : 'noreferrer'"
-            class="row-action flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 px-4 py-2.5"
-          >
-            <span class="text-sm font-medium">
-              {{ link.name }}
-              <span v-if="link.internal" class="ml-1.5 text-xs font-normal text-muted-foreground">站内</span>
-            </span>
-            <span v-if="link.desc" class="text-xs text-muted-foreground">{{ link.desc }}</span>
-          </a>
-        </div>
-      </section>
+    <div class="grid items-start gap-6 lg:grid-cols-2">
+      <div v-for="(column, index) in columns" :key="index" class="min-w-0 space-y-6">
+        <section v-for="section in column" :key="section.title" class="space-y-2">
+          <h2 class="section-title">{{ section.title }}</h2>
+          <div class="surface-card list-divided overflow-hidden">
+            <a
+              v-for="link in section.links"
+              :key="link.url"
+              :href="link.url"
+              :target="link.internal ? undefined : '_blank'"
+              :rel="link.internal ? undefined : 'noreferrer'"
+              class="row-action flex min-h-12 items-center justify-between gap-2 px-4 py-3"
+            >
+              <span class="min-w-0 text-sm font-medium">
+                {{ link.name }}
+                <span v-if="link.desc" class="mt-0.5 block text-xs font-normal text-muted-foreground">{{ link.desc }}</span>
+              </span>
+              <ArrowUpRight v-if="!link.internal" class="row-chevron size-4 shrink-0 text-muted-foreground" aria-label="新窗口打开" />
+            </a>
+          </div>
+        </section>
+      </div>
     </div>
   </div>
 </template>

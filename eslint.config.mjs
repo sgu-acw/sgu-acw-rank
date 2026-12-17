@@ -40,6 +40,7 @@ export default tseslint.config(
         PointerEvent: 'readonly',
         Blob: 'readonly',
         ClipboardItem: 'readonly',
+        HTMLDialogElement: 'readonly',
         HTMLInputElement: 'readonly',
         HTMLTextAreaElement: 'readonly',
         HTMLSelectElement: 'readonly',

@@ -10,6 +10,8 @@
  * 打扰。本地记一次「暂时不看」，下次来也不会立刻又弹。
  */
 import { onMounted, ref } from 'vue'
+import { Button } from './ui/button'
+import IconButton from './ui/IconButton.vue'
 import { X } from 'lucide-vue-next'
 import { useAuth } from '../lib/auth'
 import { isSubscribed, pushPermission, pushSupported, subscribe } from '../lib/push'
@@ -32,6 +34,7 @@ function dismiss() {
 }
 
 async function enable() {
+  if (busy.value || state.value === 'ok') return
   busy.value = true
   try {
     const r = await subscribe()
@@ -62,7 +65,7 @@ onMounted(async () => {
   <Transition name="optin">
     <div
       v-if="visible"
-      class="fixed inset-x-0 bottom-20 z-40 mx-4 flex items-start gap-3 rounded-lg border border-border/60 bg-card p-3.5 shadow-lg md:bottom-6 md:left-auto md:right-6 md:w-80"
+      class="surface-card flex items-start gap-2 p-4"
       role="region"
       aria-label="开启通知"
     >
@@ -75,21 +78,18 @@ onMounted(async () => {
           {{ failReason }}
         </p>
         <div class="mt-2.5 flex items-center gap-2">
-          <button
-            class="min-h-9 rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground"
+          <Button
+            size="sm"
             :disabled="busy || state === 'ok'"
             @click="enable"
           >
             {{ state === 'ok' ? '已开启' : busy ? '开启中…' : '开启通知' }}
-          </button>
-          <button class="min-h-9 px-2 text-xs text-muted-foreground hover:text-foreground" @click="dismiss">
-            以后再说
-          </button>
-        </div>
+          </Button>
+</div>
       </div>
-      <button class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground" aria-label="关闭" @click="dismiss">
+      <IconButton label="关闭通知提示" :disabled="busy" @click="dismiss">
         <X class="h-4 w-4" />
-      </button>
+      </IconButton>
     </div>
   </Transition>
 </template>

@@ -53,10 +53,6 @@ async function remove(id: RuntimeId) {
         <h1 class="page-title">语言包</h1>
         <p class="page-subtitle">下载后即可在浏览器里运行对应语言的代码，支持断点续传</p>
       </div>
-      <div class="flex items-center gap-3 text-sm">
-        <a href="/learn" class="learning-text-link">题库</a>
-        <a href="/ide" class="learning-text-link">云端 IDE</a>
-      </div>
     </div>
     <ActionNotice :message="error" variant="error" />
     <ActionNotice :message="notice" variant="info" />

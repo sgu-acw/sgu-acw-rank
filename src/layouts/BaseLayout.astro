@@ -6,7 +6,6 @@ import PopupAnnouncement from '../components/PopupAnnouncement.vue'
 import ThemeToggle from '../components/ThemeToggle.vue'
 import QuickJump from '../components/QuickJump.vue'
 import NotificationBell from '../components/NotificationBell.vue'
-import PushOptIn from '../components/PushOptIn.vue'
 import ConfirmDialog from '../components/ui/ConfirmDialog.vue'
 import { ClientRouter } from 'astro:transitions'
 
@@ -152,10 +151,11 @@ const { title = '算法竞赛工作坊' } = Astro.props
       盖住。移动端没有侧边栏，所以 md 以下不加左边距。
     -->
     <main
+      transition:name="workshop-content"
       id="page-main"
       data-page-main
       tabindex="-1"
-      class="min-h-[calc(100vh-3.5rem)] min-w-0 flex-1 px-3 py-4 pb-[calc(5rem+env(safe-area-inset-bottom))] outline-none sm:px-4 md:ml-64 md:py-6 md:pb-6"
+      class="min-h-[calc(100vh-3.5rem)] min-w-0 flex-1 px-3 py-4 pb-[calc(5rem+env(safe-area-inset-bottom))] outline-none sm:px-4 md:ml-52 lg:ml-56 md:px-6 lg:px-8 md:py-7 md:pb-6"
     >
       <slot />
     </main>
@@ -173,7 +173,6 @@ const { title = '算法竞赛工作坊' } = Astro.props
   -->
   <PopupAnnouncement client:only="vue" />
   <ConfirmDialog client:only="vue" />
-  <PushOptIn client:only="vue" />
 
 </body>
 </html>

@@ -574,29 +574,22 @@ async function usePasskey(silentOnCancel = false) {
           }}
         </Button>
 
-        <Button
-          v-if="mode === 'login' && canPasskey && !passkeyPreferred"
-          type="button"
-          variant="outline"
-          class="w-full"
-          :disabled="submitting"
-          @click="usePasskey(false)"
-        >
-          用通行密钥登录
-        </Button>
+        <div v-if="mode === 'login'" class="flex flex-wrap gap-2">
+          <Button
+            v-if="canPasskey && !passkeyPreferred"
+            variant="outline"
+            class="flex-1"
+            :disabled="submitting"
+            @click="usePasskey(false)"
+          >
+            通行密钥登录
+          </Button>
+          <Button variant="outline" class="flex-1" :disabled="submitting" @click="showQrLogin">
+            手机扫码登录
+          </Button>
+        </div>
 
-        <Button
-          v-if="mode === 'login'"
-          type="button"
-          variant="outline"
-          class="w-full"
-          :disabled="submitting"
-          @click="showQrLogin"
-        >
-          手机扫码登录
-        </Button>
-
-        <div v-if="mode === 'login' && qrVisible" class="space-y-3 rounded-md border border-border/60 p-4 text-center">
+        <div v-if="mode === 'login' && qrVisible" class="reveal-content space-y-3 rounded-md border border-border/60 p-4 text-center">
           <p class="text-sm font-medium">用已登录工作坊账号的手机扫码</p>
           <div v-if="qrImage" class="mx-auto inline-flex rounded-sm bg-white p-3">
             <img :src="qrImage" alt="手机扫码登录二维码" class="h-48 w-48" />

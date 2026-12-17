@@ -41,7 +41,7 @@ interface JumpItem {
 
 const { user, isCampusMember, isAdmin, canPost, ensureLoaded } = useAuth()
 
-const open = ref(false)
+const panel = ref<HTMLDialogElement>()
 const query = ref('')
 const activeIndex = ref(0)
 const inputEl = ref<HTMLInputElement | null>(null)
@@ -139,16 +139,23 @@ watch(filtered, () => {
   activeIndex.value = 0
 })
 
+watch([activeIndex, filtered], () => {
+  panel.value?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' })
+}, { flush: 'post' })
+
 function openPalette() {
   void ensureLoaded()
   query.value = ''
   activeIndex.value = 0
-  open.value = true
-  void nextTick(() => inputEl.value?.focus())
+  panel.value?.showModal()
+  void nextTick(() => {
+    inputEl.value?.focus()
+    panel.value?.querySelector('[role="listbox"]')?.scrollTo(0, 0)
+  })
 }
 
 function closePalette() {
-  open.value = false
+  panel.value?.close()
 }
 
 function go(route: string) {
@@ -163,14 +170,14 @@ function go(route: string) {
 function onKeydown(event: KeyboardEvent) {
   if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
     event.preventDefault()
-    if (open.value) {
+    if (panel.value?.open) {
       closePalette()
     } else {
       openPalette()
     }
     return
   }
-  if (!open.value) return
+  if (!panel.value?.open || event.isComposing) return
   if (event.key === 'Escape') {
     event.preventDefault()
     closePalette()
@@ -219,67 +226,56 @@ onUnmounted(() => {
   </button>
 
   <Teleport to="body">
-    <Transition name="quick-jump">
-      <div
-        v-if="open"
-        class="fixed inset-0 z-[100] flex items-start justify-center bg-background/60 px-3 pt-[12vh]"
-        role="dialog"
-        aria-modal="true"
-        aria-label="快速跳转页面"
-        @click.self="closePalette"
-      >
-        <div class="w-full max-w-lg overflow-hidden rounded-lg border border-border/60 bg-popover shadow-lg">
-          <div class="flex items-center gap-2.5 border-b border-border/70 px-3.5 py-3">
-            <Search class="h-4 w-4 shrink-0 text-muted-foreground" />
-            <input
-              ref="inputEl"
-              v-model="query"
-              type="text"
-              placeholder="输入页面名称或关键词跳转…"
-              class="w-full bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground"
-            />
-            <kbd class="hidden rounded border border-border px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground sm:inline-block">
-              ESC
-            </kbd>
-          </div>
+    <dialog
+      ref="panel"
+      class="jump-panel fixed inset-x-0 top-[12dvh] mx-auto my-0 w-[calc(100%-1.5rem)] max-w-lg rounded-lg bg-popover text-foreground"
+      aria-label="快速跳转页面"
+      @click.self="closePalette"
+    >
+      <div class="w-full max-w-lg overflow-hidden rounded-lg border border-border/60 bg-popover shadow-lg">
+        <div class="flex items-center gap-2.5 border-b border-border/70 px-3.5 py-3">
+          <Search class="h-4 w-4 shrink-0 text-muted-foreground" />
+          <input
+            ref="inputEl"
+            v-model="query"
+            type="text"
+            role="combobox"
+            autofocus
+            aria-label="搜索页面"
+            aria-expanded="true"
+            aria-controls="jump-results"
+            :aria-activedescendant="filtered.length ? 'jump-' + activeIndex : undefined"
+            placeholder="输入页面名称或关键词跳转…"
+            class="w-full bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground"
+          />
+          <kbd class="hidden rounded border border-border px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground sm:inline-block">
+            ESC
+          </kbd>
+        </div>
 
-          <div class="max-h-[min(60vh,24rem)] overflow-y-auto p-1.5">
-            <p v-if="filtered.length === 0" class="px-3 py-8 text-center text-sm text-muted-foreground">
-              没有匹配的页面
-            </p>
-            <button
-              v-for="(item, idx) in filtered"
-              :key="item.route"
-              type="button"
-              class="flex min-h-11 w-full items-center gap-3 rounded-md px-3 py-2 text-left text-sm transition-colors"
-              :class="idx === activeIndex ? 'bg-accent text-accent-foreground' : 'text-foreground hover:bg-accent/60'"
-              @mouseenter="activeIndex = idx"
-              @click="go(item.route)"
-            >
-              <component :is="item.icon" class="h-4 w-4 shrink-0 text-muted-foreground" />
-              <span class="min-w-0 flex-1 truncate font-medium">{{ item.title }}</span>
-              <span class="shrink-0 text-xs text-muted-foreground">{{ item.group }}</span>
-            </button>
-          </div>
+        <div id="jump-results" role="listbox" aria-label="页面" class="max-h-[min(56dvh,24rem)] overflow-y-auto p-1.5">
+          <p v-if="filtered.length === 0" class="px-3 py-8 text-center text-sm text-muted-foreground">
+            没有匹配的页面
+          </p>
+          <button
+            v-for="(item, idx) in filtered"
+            :key="item.route"
+            type="button"
+            :id="'jump-' + idx"
+            role="option"
+            tabindex="-1"
+            :aria-selected="idx === activeIndex"
+            class="jump-option flex min-h-11 w-full items-center gap-3 rounded-md px-3 py-2 text-left text-sm transition-colors"
+            :class="idx === activeIndex ? 'bg-accent text-accent-foreground' : 'text-foreground hover:bg-accent/60'"
+            @mousemove="activeIndex = idx"
+            @click="go(item.route)"
+          >
+            <component :is="item.icon" class="h-4 w-4 shrink-0 text-muted-foreground" />
+            <span class="min-w-0 flex-1 truncate font-medium">{{ item.title }}</span>
+            <span class="shrink-0 text-xs text-muted-foreground">{{ item.group }}</span>
+          </button>
         </div>
       </div>
-    </Transition>
+    </dialog>
   </Teleport>
 </template>
-
-<style scoped>
-.quick-jump-enter-active,
-.quick-jump-leave-active {
-  transition: opacity 120ms ease-out;
-}
-.quick-jump-enter-from,
-.quick-jump-leave-to {
-  opacity: 0;
-}
-@media (prefers-reduced-motion: reduce) {
-  .quick-jump-enter-active,
-  .quick-jump-leave-active {
-    transition: none;
-  }
-}
-</style>

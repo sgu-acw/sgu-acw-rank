@@ -5,11 +5,12 @@
  * 顶层同时列出合集和散装题单，支持按关键词快速筛选。
  * 未登录时不显示进度条：过题进度属于个人数据。
  */
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
+import ListResults from './ui/ListResults.vue'
 import { Input } from './ui/input'
 import { ApiError, problemListApi, type ProblemListSummary } from '../lib/api'
 import { useAuth } from '../lib/auth'
-import ActionNotice from './ui/ActionNotice.vue'
+import { ChevronRight, Folder, ListChecks } from 'lucide-vue-next'
 
 const { user, ensureLoaded } = useAuth()
 
@@ -30,15 +31,21 @@ const filteredLists = computed(() => {
   )
 })
 
+let request = 0
+onUnmounted(() => { request++ })
+
 async function load() {
+  const id = ++request
   loading.value = true
   error.value = ''
   try {
-    lists.value = await problemListApi.list()
+    const result = await problemListApi.list()
+    if (id === request) lists.value = result
   } catch (err) {
+    if (id !== request) return
     error.value = err instanceof ApiError ? err.message : '加载失败，请稍后重试'
   } finally {
-    loading.value = false
+    if (id === request) loading.value = false
   }
 }
 
@@ -47,9 +54,6 @@ function percent(done: number, total: number): number {
   return Math.round((done / total) * 100)
 }
 
-function go(path: string) {
-  import('astro:transitions/client').then(({ navigate }) => navigate(path))
-}
 
 onMounted(() => {
   void Promise.all([ensureLoaded(), load()])
@@ -57,14 +61,14 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="space-y-4">
+  <div class="space-y-5">
     <div class="page-header">
       <div>
         <h1 class="page-title">题单</h1>
         <p class="page-subtitle">按算法专题整理的训练题单与合集</p>
       </div>
       <Input
-        v-if="!loading && lists.length > 3"
+        type="search"
         v-model="query"
         aria-label="筛选题单"
         placeholder="搜索题单标题或说明"
@@ -72,47 +76,39 @@ onMounted(() => {
       />
     </div>
 
-    <ActionNotice :message="error" variant="error" />
-
-    <p v-if="loading" class="py-6 text-sm text-muted-foreground">正在读取…</p>
-
-    <p v-else-if="!lists.length" class="py-8 text-sm text-muted-foreground">还没有题单</p>
-
-    <p v-else-if="!filteredLists.length" class="py-8 text-sm text-muted-foreground">没有匹配的题单</p>
-
-    <div v-else class="surface-card list-divided overflow-hidden">
-      <button
+    <ListResults
+      :loading="loading"
+      :error="error"
+      :total="lists.length"
+      :count="filteredLists.length"
+      noun="题单"
+      @retry="load"
+      @reset="query = ''"
+    >
+      <a
         v-for="item in filteredLists"
         :key="item.id"
-        type="button"
-        class="row-action w-full px-4 py-3 text-left"
-        @click="go(`/problems/view?id=${item.id}`)"
+        :href="`/problems/view?id=${item.id}`"
+        class="row-action flex min-h-16 items-center gap-3 px-4 py-4"
       >
-        <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-          <span class="text-sm font-medium">{{ item.title }}</span>
-          <span class="text-xs text-muted-foreground">
-            <template v-if="item.kind === 'collection'">{{ item.item_count }} 个题单 · {{ item.total_problems }} 题</template>
-            <template v-else>{{ item.total_problems }} 题</template>
-          </span>
-          <span
-            v-if="showProgress && item.total_problems > 0 && item.done_count >= item.total_problems"
-            class="text-xs font-medium text-emerald-700 dark:text-emerald-400"
-          >
-            已完成
-          </span>
+        <component :is="item.kind === 'collection' ? Folder : ListChecks" class="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
+        <div class="min-w-0 flex-1">
+          <h2 class="text-base font-medium">{{ item.title }}</h2>
+          <p v-if="item.description" class="mt-1 text-sm text-muted-foreground">{{ item.description }}</p>
+          <p v-if="item.kind === 'collection'" class="mt-1 text-xs text-muted-foreground">合集 · {{ item.item_count }} 个题单</p>
         </div>
-        <p v-if="item.description" class="mt-0.5 text-xs text-muted-foreground">{{ item.description }}</p>
-
-        <div v-if="showProgress && item.total_problems > 0" class="mt-2 flex max-w-md items-center gap-2">
-          <div class="h-1 flex-1 overflow-hidden rounded-full bg-muted">
-            <div
-              class="h-full rounded-full bg-primary"
-              :style="{ width: `${percent(item.done_count, item.total_problems)}%` }"
-            />
-          </div>
-          <span class="shrink-0 font-mono text-xs text-muted-foreground">{{ item.done_count }}/{{ item.total_problems }}</span>
+        <div class="shrink-0 text-right text-sm tabular-nums text-muted-foreground">
+          <template v-if="showProgress && item.total_problems > 0">
+            <span v-if="item.done_count >= item.total_problems" class="text-emerald-700 dark:text-emerald-400">已完成</span>
+            <span v-else>{{ item.done_count }} / {{ item.total_problems }}</span>
+            <div class="mt-2 h-1 w-16 overflow-hidden rounded-full bg-muted sm:w-28">
+              <div class="training-progress h-full rounded-full bg-[hsl(var(--highlight))]" :style="{ width: `${percent(item.done_count, item.total_problems)}%` }" />
+            </div>
+          </template>
+          <span v-else>{{ item.total_problems }} 题</span>
         </div>
-      </button>
-    </div>
+        <ChevronRight class="row-chevron size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+      </a>
+    </ListResults>
   </div>
 </template>

@@ -6,7 +6,8 @@
  * 提供 RSS 订阅链接和站内关键词筛选。
  */
 import MemberName from './MemberName.vue'
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
+import ListResults from './ui/ListResults.vue'
 import { Input } from './ui/input'
 import { ApiError, postApi, type PostSummary } from '../lib/api'
 import { useAuth } from '../lib/auth'
@@ -29,24 +30,27 @@ const filteredPosts = computed(() => {
   )
 })
 
-function go(slug: string) {
-  import('astro:transitions/client').then(({ navigate }) => navigate(`/post/${encodeURIComponent(slug)}`))
-}
 
 function fmtDate(iso: string): string {
   const d = new Date(iso)
   return `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}`
 }
 
+let request = 0
+onUnmounted(() => { request++ })
+
 async function load() {
+  const id = ++request
   loading.value = true
   error.value = ''
   try {
-    posts.value = await postApi.list()
+    const result = await postApi.list()
+    if (id === request) posts.value = result
   } catch (err) {
+    if (id !== request) return
     error.value = err instanceof ApiError ? err.message : '加载失败，请稍后重试'
   } finally {
-    loading.value = false
+    if (id === request) loading.value = false
   }
 }
 
@@ -64,10 +68,10 @@ onMounted(() => {
       </div>
       <div class="flex w-full items-center gap-2 sm:w-auto">
         <Input
-          v-if="!loading && posts.length > 3"
+          type="search"
           v-model="query"
           aria-label="搜索文章"
-          placeholder="搜索文章"
+          placeholder="搜索标题、摘要或作者"
           class="w-full sm:w-56"
         />
         <a
@@ -82,21 +86,20 @@ onMounted(() => {
       </div>
     </div>
 
-    <p v-if="loading" class="py-6 text-sm text-muted-foreground">正在读取…</p>
-
-    <p v-else-if="error" class="py-8 text-sm text-destructive">{{ error }}</p>
-
-    <p v-else-if="!posts.length" class="py-12 text-sm text-muted-foreground">还没有文章</p>
-
-    <p v-else-if="!filteredPosts.length" class="py-12 text-sm text-muted-foreground">没有匹配的文章</p>
-
-    <div v-else class="surface-card list-divided overflow-hidden">
+    <ListResults
+      :loading="loading"
+      :error="error"
+      :total="posts.length"
+      :count="filteredPosts.length"
+      noun="文章"
+      @retry="load"
+      @reset="query = ''"
+    >
       <a
         v-for="post in filteredPosts"
         :key="post.id"
         :href="`/post/${encodeURIComponent(post.slug)}`"
         class="row-action block px-4 py-4"
-        @click.prevent="go(post.slug)"
       >
         <h2 class="text-base font-medium tracking-tight">
           <span v-if="post.is_popup" class="mr-1.5 text-xs font-normal text-muted-foreground">公告</span>
@@ -110,6 +113,6 @@ onMounted(() => {
           <template v-if="post.author_name"> · <MemberName :name="post.author_name" :signature="post.author_signature" /></template>
         </p>
       </a>
-    </div>
+    </ListResults>
   </div>
 </template>

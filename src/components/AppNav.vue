@@ -8,7 +8,6 @@ import {
   Home,
   User,
   Activity,
-  ChevronRight,
   Compass,
   Download,
   LogIn,
@@ -22,7 +21,6 @@ import {
   Terminal,
   Users,
   SquareTerminal,
-  Wrench,
 } from 'lucide-vue-next'
 import { useAuth } from '../lib/auth'
 import { LEARN_LOCAL } from '../lib/api'
@@ -48,27 +46,17 @@ const mounted = ref(false)
 // 侧边栏底部的登录入口。未登录时显示「登录」，已登录时显示姓名并链到个人中心。
 const { user, isExternal, isCampusMember, isAdmin, canPost, ensureLoaded } = useAuth()
 
-interface NavChildItem {
+interface NavItem {
   title: string
   route: string
   icon: unknown
   campusOnly?: boolean
 }
 
-interface NavItem {
-  title: string
-  route?: string
-  icon: unknown
-  campusOnly?: boolean
-  children?: NavChildItem[]
-}
-
 interface NavGroup {
   label: string
   items: NavItem[]
 }
-
-const expandedMenus = ref<Record<string, boolean>>({})
 
 const rawNavGroups: NavGroup[] = [
   {
@@ -101,13 +89,7 @@ const rawNavGroups: NavGroup[] = [
       { title: '博客', route: '/blog', icon: BookOpen },
       { title: '导航与资源', route: '/nav', icon: Compass },
       { title: 'Codeforces 资料', route: '/codeforces/profile', icon: User },
-      {
-        title: '赛事工具',
-        icon: Wrench,
-        children: [
-          { title: '竞赛客户端下载', route: '/contest-client', icon: Download },
-        ],
-      },
+      { title: '竞赛客户端下载', route: '/contest-client', icon: Download },
     ],
   },
 ]
@@ -122,45 +104,13 @@ const navGroups = computed(() =>
   rawNavGroups
     .map((group) => ({
       ...group,
-      items: group.items
-        .filter((item) => !item.campusOnly || showCampus.value)
-        .map((item) =>
-          item.children
-            ? {
-                ...item,
-                children: item.children.filter((child) => !child.campusOnly || showCampus.value),
-              }
-            : item,
-        )
-        .filter((item) => !item.children || item.children.length > 0),
+      items: group.items.filter((item) => !item.campusOnly || showCampus.value),
     }))
     .filter((group) => group.items.length > 0),
 )
 
-function hasActiveChild(item: NavItem): boolean {
-  return Boolean(item.children?.some((child) => isActive(child.route)))
-}
-
-function isMenuOpen(item: NavItem): boolean {
-  return Boolean(expandedMenus.value[item.title])
-}
-
-function toggleMenu(title: string) {
-  expandedMenus.value = {
-    ...expandedMenus.value,
-    [title]: !expandedMenus.value[title],
-  }
-}
-
 function syncPath() {
   currentPath.value = window.location.pathname
-  for (const group of rawNavGroups) {
-    for (const item of group.items) {
-      if (item.children?.some((child) => isActive(child.route))) {
-        expandedMenus.value = { ...expandedMenus.value, [item.title]: true }
-      }
-    }
-  }
 }
 
 onMounted(() => {
@@ -210,62 +160,29 @@ function isActive(route: string): boolean {
     侧边栏那种抽屉式导航在手机上要多点一下，拇指也够不到左上角。
   -->
   <aside
-    class="fixed left-0 top-14 z-40 hidden w-64 flex-col border-r border-border/60 bg-sidebar md:flex"
+    class="fixed left-0 top-14 z-40 hidden w-52 lg:w-56 flex-col border-r border-border/60 bg-sidebar md:flex"
     style="height: calc(100vh - 3.5rem)"
   >
-    <nav class="flex h-full flex-col overflow-y-auto px-2 py-4">
-      <div class="space-y-5">
+    <nav aria-label="主导航" class="workshop-nav flex h-full flex-col px-3 py-4">
+      <div class="min-h-0 flex-1 space-y-5 overflow-y-auto pb-3">
         <section v-for="group in navGroups" :key="group.label" class="space-y-0.5">
-          <p class="px-3 pb-1 text-xs text-muted-foreground">{{ group.label }}</p>
-          <template v-for="item in group.items" :key="item.route || item.title">
-            <div v-if="item.children">
-              <button
-                type="button"
-                :aria-expanded="isMenuOpen(item)"
-                class="flex min-h-9 w-full items-center gap-2.5 rounded-md px-3 text-sm transition-colors"
-                :class="hasActiveChild(item) ? 'font-medium text-foreground' : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'"
-                @click="toggleMenu(item.title)"
-              >
-                <component :is="item.icon" class="h-4 w-4 shrink-0" />
-                <span class="truncate">{{ item.title }}</span>
-                <ChevronRight
-                  class="ml-auto h-3.5 w-3.5 shrink-0 transition-transform"
-                  :class="isMenuOpen(item) && 'rotate-90'"
-                />
-              </button>
-              <div
-                v-if="isMenuOpen(item)"
-                class="ml-4 mt-0.5 space-y-0.5 border-l border-border/60 pl-2"
-              >
-                <a
-                  v-for="child in item.children"
-                  :key="child.route"
-                  :href="child.route"
-                  :aria-current="isActive(child.route) ? 'page' : undefined"
-                  class="flex min-h-9 items-center gap-2.5 rounded-md px-2.5 text-xs transition-colors"
-                  :class="isActive(child.route) ? 'bg-muted font-medium text-foreground' : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'"
-                >
-                  <component :is="child.icon" class="h-3.5 w-3.5 shrink-0" />
-                  <span class="truncate">{{ child.title }}</span>
-                </a>
-              </div>
-            </div>
-            <a
-              v-else-if="item.route"
-              :href="item.route"
-              :aria-current="isActive(item.route) ? 'page' : undefined"
-              class="flex min-h-9 items-center gap-2.5 rounded-md px-3 text-sm transition-colors"
-              :class="isActive(item.route) ? 'bg-muted font-medium text-foreground' : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'"
-            >
-              <component :is="item.icon" class="h-4 w-4 shrink-0" />
-              <span class="truncate">{{ item.title }}</span>
-            </a>
-          </template>
+          <p v-if="group.label !== '总览'" class="px-3 pb-1 text-xs text-muted-foreground">{{ group.label }}</p>
+          <a
+            v-for="item in group.items"
+            :key="item.route"
+            :href="item.route"
+            :aria-current="isActive(item.route) ? 'page' : undefined"
+            class="flex min-h-9 items-center gap-2.5 rounded-md px-3 text-sm transition-colors"
+            :class="isActive(item.route) ? 'bg-muted font-medium text-foreground' : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'"
+          >
+            <component :is="item.icon" class="h-4 w-4 shrink-0" />
+            <span class="truncate">{{ item.title }}</span>
+          </a>
         </section>
       </div>
 
       <!-- 管理入口只保留在侧栏，不再在个人中心重复放一个入口。 -->
-      <div v-if="mounted" class="mt-auto space-y-0.5 border-t border-border/60 pt-3">
+      <div v-if="mounted" class="shrink-0 space-y-0.5 border-t border-border/60 pt-3">
         <a
           v-if="user && isAdmin"
           href="/admin"
@@ -310,6 +227,7 @@ function isActive(route: string): boolean {
         <a
           v-else
           href="/login"
+          :aria-current="isActive('/login') || isActive('/register') ? 'page' : undefined"
           class="flex min-h-9 items-center gap-2.5 rounded-md px-3 text-sm text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground"
         >
           <LogIn class="h-4 w-4" />

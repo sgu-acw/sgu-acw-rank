@@ -71,14 +71,16 @@
     --secondary: 210 40% 96.1%;
     --secondary-foreground: 222.2 47.4% 11.2%;
     --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted-foreground: 215 15% 40%;
     --accent: 210 40% 96.1%;
     --accent-foreground: 222.2 47.4% 11.2%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --ring: 216 72% 43%;
+    --highlight: 216 75% 39%;
+    --motion: 180ms cubic-bezier(.2,.7,.2,1);
     --radius: 0.5rem;
 
     /* 统一用标准缓动，不再为动效单独调曲线。 */
@@ -137,7 +139,8 @@
     --destructive-foreground: 0 0% 98%;
     --border: 240 5% 19%;
     --input: 240 5% 19%;
-    --ring: 240 5% 60%;
+    --ring: 213 94% 72%;
+    --highlight: 213 95% 76%;
     }
   }
 
@@ -163,13 +166,20 @@
     --destructive-foreground: 0 0% 98%;
     --border: 240 5% 19%;
     --input: 240 5% 19%;
-    --ring: 240 5% 60%;
+    --ring: 213 94% 72%;
+    --highlight: 213 95% 76%;
   }
 }
 
 @layer base {
   * {
     @apply border-border;
+  }
+  html {
+    scroll-padding-top: calc(4rem + env(safe-area-inset-top));
+  }
+  @media (max-width: 767px) {
+    html { scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
   }
   body {
     @apply bg-background text-foreground;
@@ -295,16 +305,16 @@
     @apply mx-auto w-full min-w-0 max-w-md;
   }
   .page-header {
-    @apply flex flex-wrap items-end justify-between gap-3;
+    @apply flex flex-wrap items-center justify-between gap-3;
   }
   .page-title {
-    @apply text-xl font-semibold tracking-tight text-foreground;
+    @apply text-[1.375rem] leading-8 font-semibold tracking-tight text-foreground sm:text-2xl;
   }
   .page-subtitle {
     @apply mt-1 text-sm text-muted-foreground;
   }
   .section-title {
-    @apply text-sm font-medium text-foreground;
+    @apply text-base font-semibold text-foreground;
   }
   .section-header {
     @apply flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1;
@@ -316,17 +326,18 @@
     @apply inline-flex items-center rounded-lg border border-border/60 bg-muted/40 p-0.5 text-xs;
   }
   .segment-tab {
-    @apply rounded-md px-3 py-1.5 font-medium text-muted-foreground transition-colors hover:text-foreground;
+    @apply inline-flex min-h-9 items-center justify-center rounded-md px-3 py-1.5 font-medium text-muted-foreground transition-colors hover:text-foreground;
   }
+  .segment-tab[aria-pressed='true'],
   .segment-tab[aria-selected='true'],
   .segment-tab[data-active='true'] {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground shadow-sm;
   }
   .surface-card {
-    @apply rounded-lg border border-border/60 bg-card text-card-foreground;
+    @apply rounded-lg border border-border bg-card text-card-foreground;
   }
   .list-divided {
-    @apply divide-y divide-border/50;
+    @apply divide-y divide-border/80;
   }
   .list-row {
     @apply flex min-w-0 items-center gap-3 px-4 py-3;
@@ -403,13 +414,104 @@
     --secondary: 210 40% 96.1%;
     --secondary-foreground: 222.2 47.4% 11.2%;
     --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted-foreground: 215 15% 40%;
     --accent: 210 40% 96.1%;
     --accent-foreground: 222.2 47.4% 11.2%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --ring: 216 72% 43%;
+    --highlight: 216 75% 39%;
+    --motion: 180ms cubic-bezier(.2,.7,.2,1);
   }
+}
+
+/* 当前页面、键盘选中项和训练进度共享强调色。 */
+.workshop-nav {
+  background: hsl(var(--muted) / .35);
+}
+.workshop-nav a {
+  min-height: 2.5rem;
+}
+.workshop-nav [aria-current],
+.more-panel [aria-current],
+.jump-option[aria-selected="true"] {
+  color: hsl(var(--highlight));
+  background: hsl(var(--highlight) / .09);
+  font-weight: 600;
+}
+.mobile-tabs > :is([aria-current], [data-active="true"]) {
+  color: hsl(var(--highlight));
+}
+.more-panel {
+  position: fixed;
+  inset: auto 0 0;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 32rem;
+  max-height: 84dvh;
+  overscroll-behavior: contain;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.more-panel::backdrop, .jump-panel::backdrop {
+  background: rgb(8 15 29 / .38);
+}
+html:has(:is(.more-panel, .jump-panel)[open]) {
+  overflow: hidden;
+}
+.row-action:focus-visible {
+  outline-offset: -2px;
+}
+.row-action:hover {
+  background-color: hsl(var(--highlight) / .05);
+}
+.row-action:active, .surface-action:active {
+  background-color: hsl(var(--highlight) / .12);
+}
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root), ::view-transition-new(root) {
+    animation: none;
+  }
+  ::view-transition-old(workshop-content) {
+    animation: 90ms ease-out workshop-fade reverse both;
+  }
+  ::view-transition-new(workshop-content) {
+    animation: var(--motion) workshop-enter both;
+  }
+  .more-panel[open] {
+    animation: workshop-sheet 220ms cubic-bezier(.2,.7,.2,1);
+  }
+  .more-panel[open]::backdrop, .jump-panel[open]::backdrop {
+    animation: workshop-fade var(--motion);
+  }
+  .jump-panel[open], .reveal-content, .action-notice {
+    animation: workshop-enter var(--motion);
+  }
+  .row-action .row-chevron, .ui-button, .mobile-tabs > * {
+    transition: color var(--motion), background-color var(--motion), translate var(--motion);
+  }
+  .row-action:is(:hover,:focus-visible) .row-chevron {
+    translate: 3px 0;
+    color: hsl(var(--highlight));
+  }
+  .ui-button:enabled:active {
+    translate: 0 1px;
+    transition-duration: 60ms;
+  }
+  .training-progress {
+    transition: width 320ms ease-out;
+  }
+  @starting-style {
+    .training-progress { width: 0 !important; }
+  }
+}
+@keyframes workshop-enter {
+  from { opacity: 0; transform: translateY(6px); }
+}
+@keyframes workshop-sheet {
+  from { opacity: .4; transform: translateY(32px); }
+}
+@keyframes workshop-fade {
+  from { opacity: 0; }
 }

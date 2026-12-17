@@ -8,7 +8,9 @@
  * 题解按公布状态分三种显示：已公布（可展开）、生成失败、还没生成。
  * 服务端只返回已公布的内容，所以这里不用做权限判断。
  */
-import { onMounted, ref } from 'vue'
+import { ChevronDown } from 'lucide-vue-next'
+import { Button } from './ui/button'
+import { onMounted, onUnmounted, ref } from 'vue'
 import Editorial from './Editorial.vue'
 import {
   ApiError,
@@ -57,15 +59,22 @@ function hasEditorial(key: string): boolean {
   return editorialFor(key)?.available === true
 }
 
+let dayRequest = 0
+let listRequest = 0
+onUnmounted(() => { dayRequest++; listRequest++ })
+
 async function load() {
+  const id = ++listRequest
   loading.value = true
   error.value = ''
   try {
-    days.value = await dailyApi.recentDays(60)
+    const result = await dailyApi.recentDays(60)
+    if (id === listRequest) days.value = result
   } catch (exc) {
+    if (id !== listRequest) return
     error.value = exc instanceof ApiError ? exc.message : '加载失败'
   } finally {
-    loading.value = false
+    if (id === listRequest) loading.value = false
   }
 }
 
@@ -75,6 +84,8 @@ onMounted(() => {
 })
 
 async function toggleDay(day: string) {
+  const id = ++dayRequest
+  error.value = ''
   if (openDay.value === day) {
     openDay.value = null
     dayEditorials.value = null
@@ -87,24 +98,27 @@ async function toggleDay(day: string) {
   dayEditorials.value = null
   dayLoading.value = true
   try {
-    dayEditorials.value = await dailyApi.editorials(day)
+    const result = await dailyApi.editorials(day)
+    if (id === dayRequest) dayEditorials.value = result
   } catch (exc) {
+    if (id !== dayRequest) return
     error.value = exc instanceof ApiError ? exc.message : '加载失败'
     openDay.value = null
   } finally {
-    dayLoading.value = false
+    if (id === dayRequest) dayLoading.value = false
   }
 }
 </script>
 
 <template>
   <div class="space-y-3">
-    <h2 class="section-title">往日</h2>
+    <h2 class="section-title">往日题目与题解</h2>
 
     <ActionNotice :message="error" variant="error" />
 
     <p v-if="loading" class="py-6 text-sm text-muted-foreground">正在读取…</p>
 
+    <Button v-else-if="error && !days.length" variant="outline" @click="load">重试</Button>
     <p v-else-if="!days.length" class="py-6 text-sm text-muted-foreground">还没有往日的记录</p>
 
     <div v-else class="surface-card overflow-hidden">
@@ -116,8 +130,8 @@ async function toggleDay(day: string) {
           :aria-expanded="openDay === item.day"
           @click="toggleDay(item.day)"
         >
-          <span class="w-24 shrink-0 text-sm font-medium">{{ formatDay(item.day) }}</span>
-          <span class="w-10 shrink-0 text-xs text-muted-foreground">{{ weekday(item.day) }}</span>
+          <span class="shrink-0 sm:w-24 text-sm font-medium">{{ formatDay(item.day) }}</span>
+          <span class="hidden w-10 shrink-0 text-xs sm:inline text-muted-foreground">{{ weekday(item.day) }}</span>
           <span class="min-w-0 flex-1 text-xs text-muted-foreground">
             {{ item.problem_count }} 道题
             <template v-if="item.editorial_count > 0"> · {{ item.editorial_count }} 篇题解</template>
@@ -129,11 +143,11 @@ async function toggleDay(day: string) {
           >
             {{ item.solved_count > 0 ? `已写 ${item.solved_count}/${item.problem_count}` : '未写' }}
           </span>
-          <span class="w-10 shrink-0 text-right text-xs text-muted-foreground">{{ openDay === item.day ? '收起' : '展开' }}</span>
+          <ChevronDown class="size-4 shrink-0 text-muted-foreground transition-transform" :class="{ 'rotate-180': openDay === item.day }" aria-hidden="true" />
         </button>
 
         <!-- 展开的那天 -->
-        <div v-if="openDay === item.day" class="border-t border-border/50 bg-muted/20">
+        <div v-if="openDay === item.day" class="reveal-content border-t border-border/50 bg-muted/20">
           <p v-if="dayLoading" class="px-4 py-3 text-xs text-muted-foreground">正在读取…</p>
 
           <template v-else-if="dayEditorials">

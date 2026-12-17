@@ -5,6 +5,7 @@
  * 所有核心数字一次请求拿齐（/practice/dashboard），同时以非阻塞方式并行拉取
  * 近期进行中的集训和开放中的线下赛报名，方便成员一眼看到待办活动。
  */
+import PushOptIn from './PushOptIn.vue'
 import MemberName from './MemberName.vue'
 import { onMounted, ref } from 'vue'
 import { Button } from './ui/button'
@@ -63,13 +64,6 @@ const publicLinks = [
   { href: '/honors', title: '荣誉殿堂', desc: '历届算法竞赛获奖记录展示' },
   { href: '/blog', title: '博客与公告', desc: '公开学习笔记、题解分享与站点公告' },
   { href: '/nav', title: '导航与资源', desc: '常用 OJ 平台、学习百科与开发工具' },
-]
-
-const externalLinks = [
-  { href: '/problems', title: '专题题单', desc: '查看公开题单与本地题库进度' },
-  { href: '/honors', title: '荣誉殿堂', desc: '历届算法竞赛获奖记录' },
-  { href: '/blog', title: '博客与公告', desc: '学习文章与题解分享' },
-  { href: '/nav', title: '导航与资源', desc: '常用 OJ 平台与算法资料' },
 ]
 
 async function load() {
@@ -155,7 +149,7 @@ onMounted(async () => {
         <div class="min-w-0">
           <h1 class="page-title">算法竞赛工作坊</h1>
           <p class="page-subtitle max-w-2xl">
-            面向算法竞赛学习的开放训练平台。浏览每日一题、专题题单、荣誉殿堂与博客文章；校外访客也可免邀请码注册，在线刷题并保存个人提交记录。
+            登录后可保存训练记录，校外人员无需邀请码即可注册。
           </p>
         </div>
         <div class="flex shrink-0 flex-wrap gap-2">
@@ -166,12 +160,12 @@ onMounted(async () => {
 
       <DailyProblem compact />
 
-      <section class="surface-card list-divided" aria-label="公开栏目">
+      <section class="grid gap-x-6 sm:grid-cols-2" aria-label="公开栏目">
         <a
           v-for="link in publicLinks"
           :key="link.href"
           :href="link.href"
-          class="row-action flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-3"
+          class="row-action flex flex-col gap-1 border-t px-2 py-4"
         >
           <span class="text-sm font-medium">{{ link.title }}</span>
           <span class="text-xs text-muted-foreground">{{ link.desc }}</span>
@@ -187,12 +181,6 @@ onMounted(async () => {
             <MemberName :name="user.display_name" :signature="user.signature" />
             <span class="ml-1.5 text-sm font-normal text-muted-foreground">校外账号</span>
           </h1>
-          <p class="page-subtitle">已开放题库云端保存、云端 IDE、每日一题与公开题单</p>
-        </div>
-        <div class="flex flex-wrap gap-2">
-          <Button v-if="LEARN_LOCAL" size="sm" @click="go('/learn')">进入题库</Button>
-          <Button v-if="LEARN_LOCAL" size="sm" variant="outline" @click="go('/ide')">云端 IDE</Button>
-          <Button size="sm" variant="ghost" @click="go('/me')">个人设置</Button>
         </div>
       </header>
 
@@ -215,19 +203,7 @@ onMounted(async () => {
       </section>
 
       <DailyProblem compact />
-
-      <section class="surface-card list-divided" aria-label="公开栏目">
-        <a
-          v-for="link in externalLinks"
-          :key="link.href"
-          :href="link.href"
-          class="row-action flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-3"
-        >
-          <span class="text-sm font-medium">{{ link.title }}</span>
-          <span class="text-xs text-muted-foreground">{{ link.desc }}</span>
-        </a>
-      </section>
-    </template>
+</template>
 
     <!-- 校内成员 -->
     <template v-else-if="isCampusMember">
@@ -249,11 +225,6 @@ onMounted(async () => {
               </span>
             </h1>
             <p v-if="(data.practice_streak ?? 0) > 0" class="page-subtitle">连续刷题 {{ data.practice_streak }} 天</p>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <Button v-if="LEARN_LOCAL" size="sm" variant="outline" @click="go('/learn')">题库</Button>
-            <Button v-if="LEARN_LOCAL" size="sm" variant="ghost" @click="go('/ide')">云端 IDE</Button>
-            <Button size="sm" variant="ghost" @click="go('/me')">个人设置</Button>
           </div>
         </header>
 
@@ -289,7 +260,6 @@ onMounted(async () => {
             <section class="space-y-3">
               <div class="section-header">
                 <h2 class="section-title">练习砖墙 · 最近一年</h2>
-                <a href="/members" class="text-xs text-muted-foreground hover:text-foreground">成员名录</a>
               </div>
               <PracticeWall :days="wallDays" />
               <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
@@ -335,7 +305,7 @@ onMounted(async () => {
             <section class="space-y-2">
               <div class="section-header">
                 <h2 class="section-title">平台账号</h2>
-                <a href="/me" class="text-xs text-muted-foreground hover:text-foreground">管理</a>
+                <a v-if="data.accounts.length" href="/me" class="text-xs text-muted-foreground hover:text-foreground">管理</a>
               </div>
               <div class="surface-card">
                 <div v-if="!data.accounts.length" class="space-y-2.5 p-4 text-sm text-muted-foreground">
@@ -368,6 +338,7 @@ onMounted(async () => {
                 </div>
               </div>
             </section>
+            <PushOptIn />
           </aside>
         </div>
       </template>
