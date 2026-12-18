@@ -5,6 +5,7 @@ defineProps<{
   label: string
   destructive?: boolean
   disabled?: boolean
+  hideTitle?: boolean
 }>()
 </script>
 
@@ -14,7 +15,7 @@ defineProps<{
     variant="ghost"
     size="icon"
     :aria-label="label"
-    :title="label"
+    :title="hideTitle ? undefined : label"
     :disabled="disabled"
     :class="destructive ? 'text-destructive hover:bg-destructive/10 hover:text-destructive' : 'text-muted-foreground'"
   >
