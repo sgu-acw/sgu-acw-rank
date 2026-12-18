@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { vCodeCopy } from '../lib/codeCopy'
 /**
  * 公告弹窗。挂在 BaseLayout，全站生效。
  *
@@ -85,7 +86,7 @@ onMounted(async () => {
       <!-- eslint-disable vue/no-v-html -->
       <div
         class="prose max-h-[60vh] max-w-none overflow-y-auto text-sm dark:prose-invert"
-        v-html="html"
+        v-code-copy="html" v-html="html"
       />
       <!-- eslint-enable vue/no-v-html -->
 

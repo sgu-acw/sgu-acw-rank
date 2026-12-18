@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import CopyButton from './ui/CopyButton.vue'
+import CopyValue from './ui/CopyValue.vue'
 import MemberName from './MemberName.vue'
 import { confirmAction } from '../lib/confirm'
 /**
@@ -8,7 +10,7 @@ import { confirmAction } from '../lib/confirm'
  * 后端——这里只是不给无权的人显示入口，每个请求失败都会照常提示。
  */
 import { computed, onMounted, ref, watch } from 'vue'
-import { AlertCircle, Check, ChevronDown, Copy, KeyRound, Link2, Loader2, MoreHorizontal, Pencil, Plus, Search, SlidersHorizontal, Trash2, Users, X } from 'lucide-vue-next'
+import { AlertCircle, ChevronDown, KeyRound, Loader2, MoreHorizontal, Pencil, Plus, Search, SlidersHorizontal, Trash2, Users, X } from 'lucide-vue-next'
 import AdminWorkspaceNav from './AdminWorkspaceNav.vue'
 import UserHonorEditor from './UserHonorEditor.vue'
 import ActionNotice from './ui/ActionNotice.vue'
@@ -102,7 +104,6 @@ const editingMajor = ref<Record<number, string>>({})
 const editingClassNo = ref<Record<number, string>>({})
 const editingEnrollYear = ref<Record<number, string>>({})
 const savingNote = ref<number | null>(null)
-const copiedCode = ref<string | null>(null)
 
 const members = computed(() => page.value?.items ?? [])
 const totalPages = computed(() => {
@@ -286,24 +287,6 @@ async function revoke(invite: Invite) {
 function inviteLink(code: string): string {
   return `${window.location.origin}/register?code=${code}`
 }
-
-async function copyText(text: string, key: string) {
-  try {
-    await navigator.clipboard.writeText(text)
-    copiedCode.value = key
-    window.setTimeout(() => {
-      if (copiedCode.value === key) copiedCode.value = null
-    }, 1500)
-  } catch {
-    // 剪贴板不可用（非 https 或未授权）时不去打扰用户，内容就在页面上。
-  }
-}
-
-/** 复制码本身，用于手抄或贴在文字里。 */
-const copyCode = (code: string) => copyText(code, code)
-
-/** 复制整条链接，用于发到群里。 */
-const copyLink = (code: string) => copyText(inviteLink(code), `link:${code}`)
 
 function startEditMember(target: AdminUser) {
   if (savingNote.value !== null) return
@@ -637,25 +620,11 @@ onMounted(async () => {
           <div v-if="!invites.length" class="p-4 text-sm text-muted-foreground">还没有邀请码</div>
           <div v-else class="divide-y divide-border/40">
             <div v-for="invite in invites" :key="invite.id" class="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 transition-colors hover:bg-muted/25">
-              <button
-                class="flex items-center gap-1.5 font-mono text-sm hover:text-primary"
-                title="点击复制邀请码"
-                @click="copyCode(invite.code)"
-              >
-                {{ invite.code }}
-                <Copy v-if="copiedCode !== invite.code" class="h-3 w-3 text-muted-foreground/50" />
-                <Check v-else class="h-3 w-3 text-emerald-500" />
-              </button>
-
-              <button
-                class="flex items-center gap-1 text-xs text-muted-foreground hover:text-primary"
-                title="复制邀请链接，成员点开即自动填入"
-                @click="copyLink(invite.code)"
-              >
-                <Link2 class="h-3 w-3" />
-                链接
-                <Check v-if="copiedCode === `link:${invite.code}`" class="h-3 w-3 text-emerald-500" />
-              </button>
+              <div class="flex items-center">
+                <code class="text-sm">{{ invite.code }}</code>
+                <CopyButton label="复制邀请码" :text="invite.code" />
+              </div>
+              <CopyButton label="复制邀请链接" :text="inviteLink(invite.code)" manual show-label />
 
               <span class="text-xs" :class="inviteState(invite).tone">{{ inviteState(invite).text }}</span>
 
@@ -857,7 +826,7 @@ onMounted(async () => {
             <div v-for="member in members" :key="member.id" class="space-y-2 px-4 py-3 transition-colors hover:bg-muted/25">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="text-sm font-medium"><MemberName :name="member.display_name" :signature="member.signature" /></span>
-                <span class="font-mono text-xs text-muted-foreground">{{ member.student_id }}</span>
+                <CopyValue :text="member.student_id" label="复制学号" />
                 <span
                   v-if="formatEnrollYear(member.enroll_year)"
                   class="text-xs text-muted-foreground"

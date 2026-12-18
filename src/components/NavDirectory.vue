@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import CopyButton from './ui/CopyButton.vue'
 /**
  * 导航与常用学习资源。
  *
@@ -176,19 +177,23 @@ onUnmounted(() => desktop.removeEventListener('change', syncLayout))
       </div>
     </header>
 
-    <a
-      v-if="showCampus"
-      :href="`https://qm.qq.com/q/${qqGroup}`"
-      target="_blank"
-      rel="noreferrer"
-      class="surface-card surface-action flex items-center justify-between gap-4 px-4 py-3"
-    >
-      <span>
-        <span class="block text-sm font-medium">校内工作坊 QQ 群</span>
-        <span class="block text-xs text-muted-foreground">校内训练与比赛通知主要在这里发</span>
-      </span>
-      <span class="shrink-0 font-mono text-sm text-muted-foreground">{{ qqGroup }}</span>
-    </a>
+    <div v-if="showCampus" class="surface-card flex flex-wrap items-center justify-between gap-x-4 px-4 py-3">
+      <a
+        :href="`https://qm.qq.com/q/${qqGroup}`"
+        target="_blank"
+        rel="noreferrer"
+        class="group flex min-h-11 flex-col justify-center"
+      >
+        <span class="flex items-center gap-1 text-sm font-medium group-hover:underline">
+          校内工作坊 QQ 群 <ArrowUpRight class="size-4" aria-hidden="true" />
+        </span>
+        <span class="text-xs text-muted-foreground">校内训练与比赛通知主要在这里发</span>
+      </a>
+      <div class="flex items-center">
+        <span class="font-mono text-sm text-muted-foreground">{{ qqGroup }}</span>
+        <CopyButton :text="qqGroup" label="复制群号" />
+      </div>
+    </div>
 
     <div class="grid items-start gap-6 lg:grid-cols-2">
       <div v-for="(column, index) in columns" :key="index" class="min-w-0 space-y-6">

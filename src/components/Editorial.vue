@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import CopyButton from './ui/CopyButton.vue'
+import { vCodeCopy } from '../lib/codeCopy'
 /**
  * 一道题的题解。
  *
@@ -30,21 +32,6 @@ const showBody = ref(false)
 const showCode = ref(false)
 /** 当前看哪个语言的代码。 */
 const lang = ref<'cpp20' | 'py3' | 'java17'>('cpp20')
-const copiedCode = ref(false)
-
-async function copyCurrentCode() {
-  if (!currentCode.value) return
-  try {
-    await navigator.clipboard.writeText(currentCode.value)
-    copiedCode.value = true
-    window.setTimeout(() => {
-      copiedCode.value = false
-    }, 2000)
-  } catch {
-    /* 剪贴板权限受限时忽略 */
-  }
-}
-
 const bodyHtml = computed(() => renderMarkdown(props.editorial.body))
 
 /**
@@ -148,7 +135,7 @@ const publishLabel = computed(() => {
           </button>
 
           <!-- eslint-disable-next-line vue/no-v-html -- 见上 -->
-          <div class="editorial-body mt-1" v-html="bodyHtml" />
+          <div class="editorial-body mt-1" v-code-copy="bodyHtml" v-html="bodyHtml" />
         </template>
       </div>
 
@@ -178,14 +165,7 @@ const publishLabel = computed(() => {
                 {{ item.label }}
               </button>
             </div>
-            <button
-              v-if="currentCode"
-              type="button"
-              class="ml-auto text-xs text-muted-foreground hover:text-foreground"
-              @click="copyCurrentCode"
-            >
-              {{ copiedCode ? '已复制' : '复制代码' }}
-            </button>
+            <CopyButton v-if="currentCode" class="ml-auto" :text="currentCode" label="复制代码" show-label />
           </div>
 
           <pre

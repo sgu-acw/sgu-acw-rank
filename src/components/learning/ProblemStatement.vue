@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { vCodeCopy } from '../../lib/codeCopy'
 import { computed } from 'vue'
 /* eslint-disable vue/no-v-html -- 题面由管理员编辑，沿用站内 Markdown 与 KaTeX 渲染器。 */
 import { renderMarkdown } from '../../lib/markdown'
@@ -20,7 +21,7 @@ const samples = computed(() => props.problem.content.tests.filter(t => t.sample)
     </p>
     <section v-for="block in blocks" :key="block.title" class="mt-4">
       <h2 class="mb-2 text-sm font-semibold">{{ block.title }}</h2>
-      <div class="problem-prose" v-html="block.html" />
+      <div class="problem-prose" v-code-copy="block.html" v-html="block.html" />
     </section>
     <section v-if="samples.length" class="mt-5 border-t border-border/60 pt-4">
       <h2 class="text-sm font-semibold">样例</h2>

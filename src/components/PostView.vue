@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import CopyButton from './ui/CopyButton.vue'
+import { vCodeCopy } from '../lib/codeCopy'
 /**
  * 文章详情。
  *
@@ -6,7 +8,6 @@
  */
 import MemberName from './MemberName.vue'
 import { computed, onMounted, ref } from 'vue'
-import { Button } from './ui/button'
 import { ApiError, formatAttachmentSize, postApi, postAttachmentUrl, type PostDetail } from '../lib/api'
 import { useAuth } from '../lib/auth'
 import { renderMarkdown } from '../lib/markdown'
@@ -14,7 +15,7 @@ import { renderMarkdown } from '../lib/markdown'
 const post = ref<PostDetail | null>(null)
 const loading = ref(true)
 const error = ref('')
-const copiedLink = ref(false)
+const shareUrl = () => window.location.href
 const { user, ready, isCampusMember, ensureLoaded } = useAuth()
 const showCampusHint = computed(() => post.value?.campus_attachments && ready.value && !isCampusMember.value)
 const loginLink = computed(() => `/login?next=${encodeURIComponent(`/post/${encodeURIComponent(slug.value)}#attachments`)}`)
@@ -38,18 +39,6 @@ const readingMinutes = computed(() => {
 function fmtDate(iso: string): string {
   const d = new Date(iso)
   return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`
-}
-
-async function copyShareLink() {
-  try {
-    await navigator.clipboard.writeText(window.location.href)
-    copiedLink.value = true
-    window.setTimeout(() => {
-      copiedLink.value = false
-    }, 2000)
-  } catch {
-    /* 剪贴板权限受限时忽略 */
-  }
 }
 
 onMounted(async () => {
@@ -80,11 +69,9 @@ onMounted(async () => {
     </div>
 
     <article v-else-if="post">
-      <div class="mb-4 flex items-center justify-between gap-2">
-        <a href="/blog" class="text-xs text-muted-foreground hover:text-foreground">← 博客</a>
-        <Button size="sm" variant="ghost" @click="copyShareLink">
-          {{ copiedLink ? '已复制链接' : '复制链接' }}
-        </Button>
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <a href="/blog" class="shrink-0 text-xs text-muted-foreground hover:text-foreground">← 博客</a>
+        <CopyButton label="复制链接" :text="shareUrl" show-label manual />
       </div>
 
       <h1 class="page-title">
@@ -98,7 +85,7 @@ onMounted(async () => {
       </p>
 
       <!-- eslint-disable-next-line vue/no-v-html -->
-      <div class="prose mt-6 max-w-none dark:prose-invert" v-html="html" />
+      <div class="prose mt-6 max-w-none dark:prose-invert" v-code-copy="html" v-html="html" />
 
       <section v-if="post.attachments?.length || showCampusHint" id="attachments"
         aria-labelledby="post-files-title" class="mt-8 min-w-0 scroll-mt-20 border-t border-border/60 pt-5">

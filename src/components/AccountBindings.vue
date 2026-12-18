@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import CopyButton from './ui/CopyButton.vue'
+import CopyValue from './ui/CopyValue.vue'
 import { confirmAction } from '../lib/confirm'
 /**
  * 平台账号绑定。
@@ -42,40 +44,6 @@ function flash(message: string) {
   window.setTimeout(() => {
     if (notice.value === message) notice.value = ''
   }, 3000)
-}
-
-//: 刚复制过的账号 id。用来把按钮图标换成对勾，给一个「按下去了」的反馈。
-const copiedId = ref<number | null>(null)
-
-/**
- * 复制验证码。
- *
- * navigator.clipboard 只在 https 或 localhost 下可用，而且用户拒绝授权时
- * 会抛错。所以失败时退回到「选中这段文字」，让人自己按 Ctrl+C——
- * 总好过点了没反应。
- */
-async function copyToken(account: PlatformAccount) {
-  const token = account.verify_token
-  if (!token) return
-
-  try {
-    await navigator.clipboard.writeText(token)
-    copiedId.value = account.id
-    window.setTimeout(() => {
-      if (copiedId.value === account.id) copiedId.value = null
-    }, 1500)
-  } catch {
-    // 退路：把验证码选中，用户直接按 Ctrl+C 就行。
-    const el = document.querySelector(`[data-token="${account.id}"]`)
-    if (el) {
-      const range = document.createRange()
-      range.selectNodeContents(el)
-      const selection = window.getSelection()
-      selection?.removeAllRanges()
-      selection?.addRange(range)
-    }
-    flash('已选中验证码，按 Ctrl+C 复制')
-  }
 }
 
 async function load() {
@@ -264,7 +232,7 @@ onUnmounted(() => {
         <div v-for="account in accounts" :key="account.id" class="space-y-2 px-4 py-3">
           <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
             <span class="text-sm font-medium">{{ PLATFORM_META[account.platform].label }}</span>
-            <span class="font-mono text-xs text-muted-foreground">{{ account.identifier }}</span>
+            <CopyValue :text="account.identifier" label="复制平台账号" />
             <span v-if="account.verified_at" class="text-xs text-emerald-700 dark:text-emerald-400">已验证</span>
             <span v-else class="text-xs text-muted-foreground">待验证</span>
             <span v-if="account.sync_flag" class="text-xs text-amber-700 dark:text-amber-400">
@@ -311,16 +279,8 @@ onUnmounted(() => {
               {{ PLATFORM_META[account.platform].hint }}
             </p>
             <div class="flex flex-wrap items-center gap-2">
-              <button
-                :data-token="account.id"
-                type="button"
-                class="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-border/60 bg-muted/40 px-2 font-mono text-sm transition-colors hover:bg-muted"
-                :title="`复制 ${account.verify_token}`"
-                @click="copyToken(account)"
-              >
-                {{ account.verify_token }}
-                <span class="text-xs text-muted-foreground">{{ copiedId === account.id ? '已复制' : '复制' }}</span>
-              </button>
+              <code class="break-all rounded-md bg-muted px-2 py-1 text-sm">{{ account.verify_token }}</code>
+              <CopyButton label="复制验证码" :text="account.verify_token" show-label />
               <Button variant="ghost" size="sm" @click="renew(account)">换一个</Button>
             </div>
           </div>

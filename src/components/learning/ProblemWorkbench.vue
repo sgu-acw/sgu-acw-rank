@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import CopyButton from '../ui/CopyButton.vue'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { learningApi, type LearningRunDetail, type LearningRunSummary } from '../../lib/learning/api'
 import { environments, verdictLabels, type Problem, type ProblemSummary } from '../../lib/learning/types'
@@ -19,7 +20,6 @@ const runsError = ref('')
 const expandedRunId = ref<number | null>(null)
 const runDetails = ref<Record<number, LearningRunDetail>>({})
 const loadingRunId = ref<number | null>(null)
-const copiedRunId = ref<number | null>(null)
 const fraction = ref(loadSplit('workbench', 0.42)), backFrom = ref('')
 
 const envLabel = (env: string) => environments.find(e => e.id === env)?.label ?? env
@@ -57,18 +57,6 @@ async function toggleRunDetail(id: number) {
   } finally {
     if (loadingRunId.value === id) loadingRunId.value = null
   }
-}
-
-async function copyRunSource(id: number) {
-  const src = runDetails.value[id]?.source
-  if (!src) return
-  try {
-    await navigator.clipboard.writeText(src)
-    copiedRunId.value = id
-    window.setTimeout(() => {
-      if (copiedRunId.value === id) copiedRunId.value = null
-    }, 2000)
-  } catch { /* ignore */ }
 }
 
 function fmtRunTime(iso: string) {
@@ -220,13 +208,7 @@ onUnmounted(() => { serial++ })
                   <template v-else-if="runDetails[run.id]">
                     <div class="mb-2 flex items-center justify-between">
                       <span class="text-xs text-muted-foreground">提交 #{{ run.id }}</span>
-                      <button
-                        type="button"
-                        class="inline-flex min-h-11 items-center px-2 text-xs text-muted-foreground hover:text-foreground"
-                        @click="copyRunSource(run.id)"
-                      >
-                        {{ copiedRunId === run.id ? '已复制' : '复制代码' }}
-                      </button>
+                      <CopyButton label="复制代码" :text="runDetails[run.id].source" show-label />
                     </div>
                     <pre class="max-h-72 overflow-auto rounded-md bg-muted p-3 font-mono text-xs leading-relaxed">{{ runDetails[run.id].source }}</pre>
                   </template>

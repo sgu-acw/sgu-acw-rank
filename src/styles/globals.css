@@ -193,6 +193,19 @@
     scrollbar-color: hsl(var(--border)) transparent;
   }
 
+  /* 仅限操作区。内容链接、表格数据、文章和编辑器仍可自由选取。 */
+  :where(button, [role="button"], [role="tab"], [role="switch"], summary,
+    nav, .more-panel, .segment-tabs, .choice-button, .cm-gutters,
+    .cursor-grab, [data-drag-handle], .learning-text-link, a[download],
+    [role="tooltip"], [role="separator"], .ui-chrome) {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  :where(input, textarea, [contenteditable="true"], pre, code) {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
   /*
    * 键盘焦点要看得见，鼠标点击不要留框。
    *
@@ -332,6 +345,9 @@
   .segment-tab[aria-selected='true'],
   .segment-tab[data-active='true'] {
     @apply bg-background text-foreground shadow-sm;
+  }
+  .code-toolbar + pre {
+    margin-top: 0;
   }
   .surface-card {
     @apply rounded-lg border border-border bg-card text-card-foreground;

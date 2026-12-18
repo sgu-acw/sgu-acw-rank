@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import CopyButton from './ui/CopyButton.vue'
 /**
  * 个人中心的安全设置：两步验证（TOTP）+ 通行密钥（passkey）。
  *
@@ -28,21 +29,7 @@ const totpCode = ref('')
 const totpDisable = ref(false)
 const totpBusy = ref(false)
 const totpError = ref('')
-const copiedSecret = ref(false)
 const notice = ref('')
-
-async function copySecret() {
-  if (!totpSetup.value) return
-  try {
-    await navigator.clipboard.writeText(totpSetup.value.secret)
-    copiedSecret.value = true
-    window.setTimeout(() => {
-      copiedSecret.value = false
-    }, 2000)
-  } catch {
-    /* 无剪贴板权限时忽略 */
-  }
-}
 
 async function beginTotp() {
   if (totpBusy.value) return
@@ -188,9 +175,7 @@ onMounted(async () => {
           <img :src="`data:image/svg+xml;charset=utf-8,${encodeURIComponent(totpSetup.qr)}`" alt="两步验证设置二维码" class="mx-auto h-48 w-48 rounded bg-white p-2" />
           <div class="flex items-center justify-center gap-2">
             <p class="break-all text-center font-mono text-xs text-muted-foreground">{{ totpSetup.secret }}</p>
-            <Button type="button" size="sm" variant="ghost" class="shrink-0" @click="copySecret">
-              {{ copiedSecret ? '已复制' : '复制' }}
-            </Button>
+            <CopyButton label="复制认证器密钥" :text="totpSetup.secret" />
           </div>
           <Input v-model="totpCode" placeholder="认证器里的 6 位数字" inputmode="numeric" maxlength="12" autocomplete="one-time-code" class="font-mono tracking-widest" />
           <div class="flex gap-2">

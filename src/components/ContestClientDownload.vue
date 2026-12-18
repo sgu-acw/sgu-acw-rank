@@ -7,7 +7,7 @@
  */
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import ActionNotice from './ui/ActionNotice.vue'
-import Button from './ui/button/Button.vue'
+import CopyButton from './ui/CopyButton.vue'
 import RefreshButton from './ui/RefreshButton.vue'
 
 type OsKey = 'windows' | 'macos' | 'linux'
@@ -162,7 +162,6 @@ const manifest = ref<ReleaseManifest>(FALLBACK_MANIFEST)
 const refreshing = ref(false)
 const detectedOs = ref<OsKey | null>(null)
 const osFilter = ref<OsFilter>('all')
-const copiedKey = ref('')
 const notice = ref<{ message: string; variant: 'success' | 'info' | 'error' }>({
   message: '',
   variant: 'success',
@@ -259,19 +258,6 @@ async function loadManifest(silent = false) {
     if (seq === activeRequest) {
       refreshing.value = false
     }
-  }
-}
-
-async function copyText(key: string, text: string, label: string) {
-  try {
-    await navigator.clipboard.writeText(text)
-    copiedKey.value = key
-    flashNotice(`已复制 ${label}`, 'success')
-    setTimeout(() => {
-      if (copiedKey.value === key) copiedKey.value = ''
-    }, 2000)
-  } catch {
-    flashNotice('剪贴板写入失败，请手动选中复制', 'error')
   }
 }
 
@@ -413,14 +399,11 @@ onUnmounted(() => {
             <div class="flex flex-wrap items-center gap-x-3 gap-y-1 pt-0.5 font-mono text-[11px] text-muted-foreground">
               <span class="break-all">{{ asset.filename }}</span>
               <span>{{ formatBytes(asset.size) }}</span>
-              <button
-                type="button"
-                class="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground"
-                :title="`复制完整 SHA-256：${asset.sha256}`"
-                @click="copyText(asset.id, asset.sha256, `${asset.filename} 的 SHA-256`)"
-              >
+              <div v-if="/^[a-f0-9]{64}$/i.test(asset.sha256)" class="inline-flex max-w-full flex-wrap items-center">
                 <span>SHA-256: {{ asset.sha256.slice(0, 12) }}…</span>
-              </button>
+                <CopyButton :label="`复制 ${asset.filename} 的完整 SHA-256`" :text="asset.sha256" manual />
+              </div>
+              <span v-else>暂无完整 SHA-256</span>
             </div>
           </div>
 
@@ -449,7 +432,7 @@ onUnmounted(() => {
     <section class="surface-card space-y-5 p-5">
       <h2 class="section-title">安装与首次运行说明</h2>
 
-      <div class="grid gap-5 md:grid-cols-3">
+      <div class="grid grid-cols-1 gap-5 lg:grid-cols-3 [overflow-wrap:anywhere]">
         <div class="space-y-1.5 text-xs leading-relaxed">
           <h3 class="font-medium text-foreground">Windows</h3>
           <p class="text-muted-foreground">
@@ -469,13 +452,7 @@ onUnmounted(() => {
           <div class="rounded-md border border-border/70 bg-muted/40 p-2.5">
             <pre class="overflow-x-auto font-mono text-[11px] leading-relaxed text-foreground"><code>{{ MACOS_FIX_CMD }}</code></pre>
             <div class="mt-2 flex justify-end">
-              <Button
-                variant="outline"
-                size="sm"
-                @click="copyText('macos-cmd', MACOS_FIX_CMD, 'macOS 首次启动命令')"
-              >
-                {{ copiedKey === 'macos-cmd' ? '已复制' : '复制命令' }}
-              </Button>
+              <CopyButton label="复制命令" :text="MACOS_FIX_CMD" show-label />
             </div>
           </div>
           <p class="text-muted-foreground">

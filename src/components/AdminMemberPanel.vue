@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import CopyValue from './ui/CopyValue.vue'
 /**
  * 成员资料里「仅管理员可见」的那一段。
  *
@@ -181,9 +182,7 @@ onMounted(load)
                 <span class="text-xs font-medium">
                   {{ PLATFORM_META[account.platform]?.label ?? account.platform }}
                 </span>
-                <span class="font-mono text-[11px] text-muted-foreground">
-                  {{ account.identifier }}
-                </span>
+                <CopyValue :text="account.identifier" label="复制平台账号" />
 
                 <!-- 有没有问题，一眼看出来 -->
                 <span

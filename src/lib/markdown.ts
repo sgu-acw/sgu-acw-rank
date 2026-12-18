@@ -110,15 +110,30 @@ export function renderMarkdown(source: string): string {
     return PLACEHOLDER(math.length - 1)
   }
 
-  // 先换成占位符再渲染：直接把 KaTeX 产出的 HTML 交给 markdown-it 的话，
-  // 会被 html:false 转义成可见的标签文本。卡片同理。
-  let text = source.replace(
-    CARD_BLOCK,
-    (_match, title: string, url: string, desc: string) => stash(renderCard(title, url, desc.trim())),
-  )
-  text = text.replace(BLOCK_MATH, (_match, body: string) => stash(renderMath(body, true)))
-  text = text.replace(INLINE_MATH, (_match, body: string) => stash(renderMath(body, false)))
+  // 代码中的 shell 变量、美元符号和卡片示例必须可以按原文复制。
+  // 只预处理代码块之外的行，保留 Markdown 的围栏、缩进和换行。
+  function prepare(block: string) {
+    return block.replace(
+      CARD_BLOCK,
+      (_match, title: string, url: string, desc: string) => stash(renderCard(title, url, desc.trim())),
+    )
+      .replace(BLOCK_MATH, (_match, body: string) => stash(renderMath(body, true)))
+      .replace(INLINE_MATH, (_match, body: string) => stash(renderMath(body, false)))
+  }
 
+  if (!source.includes('$') && !source.includes(':::card')) return md.render(source)
+  const lines = source.split(/\r\n?|\n/)
+  const parts: string[] = []
+  let cursor = 0
+  for (const token of md.parse(source, {})) {
+    if (!token.map || (token.type !== 'fence' && token.type !== 'code_block')) continue
+    const [start, end] = token.map
+    if (start > cursor) parts.push(prepare(lines.slice(cursor, start).join('\n')))
+    parts.push(lines.slice(start, end).join('\n'))
+    cursor = end
+  }
+  if (cursor < lines.length) parts.push(prepare(lines.slice(cursor).join('\n')))
+  const text = parts.join('\n')
   const html = md.render(text)
 
   return html.replace(PLACEHOLDER_RE, (_match, index: string) => math[Number(index)] ?? '')

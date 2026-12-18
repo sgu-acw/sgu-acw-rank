@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import CopyValue from './ui/CopyValue.vue'
 /**
  * 首页的个人数据面板。
  *
@@ -319,7 +320,7 @@ onMounted(async () => {
                     class="flex flex-wrap items-center gap-x-2 gap-y-1 px-3 py-2.5 text-sm"
                   >
                     <span class="font-medium">{{ account.label }}</span>
-                    <span class="font-mono text-xs text-muted-foreground">{{ account.identifier }}</span>
+                    <CopyValue :text="account.identifier" label="复制平台账号" />
                     <span v-if="account.rating" class="font-mono text-xs text-muted-foreground">
                       {{ account.rating }}
                       <template v-if="account.max_rating && account.max_rating !== account.rating">

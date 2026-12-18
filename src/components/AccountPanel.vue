@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import CopyValue from './ui/CopyValue.vue'
 /**
  * 个人中心。查看个人资料、修改签名和管理账号安全。
  *
@@ -168,7 +169,7 @@ function go(path: string) {
           <h2 class="text-lg font-semibold tracking-tight">
             <MemberName :name="user.display_name" :signature="user.signature" />
           </h2>
-          <span class="font-mono text-xs text-muted-foreground">{{ user.student_id }}</span>
+          <CopyValue :text="user.student_id" label="复制登录账号" />
           <span class="text-xs text-muted-foreground">{{ roleName }}</span>
         </div>
 
