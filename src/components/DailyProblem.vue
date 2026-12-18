@@ -8,6 +8,7 @@
  *
  * 题目全站统一：抽签只由日期决定，与「谁在看」无关。
  */
+import CopyButton from './ui/CopyButton.vue'
 import MemberName from './MemberName.vue'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import RefreshButton from './ui/RefreshButton.vue'
@@ -98,7 +99,7 @@ function membersSolved(entry: DailyProblemEntry): string {
 <template>
   <div class="space-y-3">
     <!-- 头部：说明 + 签到状态 + 刷新 -->
-    <div class="page-header">
+    <div class="ui-chrome page-header">
       <div class="min-w-0">
         <h1 v-if="!props.compact" class="page-title">每日一题</h1>
         <h2 v-else class="text-base font-semibold tracking-tight">每日一题</h2>
@@ -127,7 +128,7 @@ function membersSolved(entry: DailyProblemEntry): string {
     <!-- 题目列表：一题一格，细线分隔 -->
     <div
       v-else-if="board"
-      class="surface-card grid gap-px overflow-hidden bg-border/50"
+      class="ui-chrome surface-card grid gap-px overflow-hidden bg-border/50"
       :class="props.compact ? 'sm:grid-cols-2' : board.problems.length >= 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-2 lg:grid-cols-3'"
     >
       <div v-for="problem in board.problems" :key="problem.key" class="flex min-w-0 flex-col gap-2 bg-card p-4">
@@ -136,15 +137,18 @@ function membersSolved(entry: DailyProblemEntry): string {
           <span v-if="problem.solved" class="text-xs font-medium text-emerald-700 dark:text-emerald-400">已通过</span>
         </div>
 
-        <a
-          :href="problem.url"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-sm font-medium underline-offset-4 hover:underline"
-        >
-          <span class="mr-1.5 font-mono text-xs text-muted-foreground">{{ problem.key }}</span>
-          {{ problem.name || '（题名待抓取）' }}
-        </a>
+        <div class="-my-2 flex items-center justify-between gap-1">
+          <a
+            :href="problem.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="min-w-0 break-words text-sm font-medium underline-offset-4 hover:underline"
+          >
+            <span class="mr-1.5 font-mono text-xs text-muted-foreground">{{ problem.key }}</span>
+            {{ problem.name || '（题名待抓取）' }}
+          </a>
+          <CopyButton class="-mr-2" :text="problem.key" :label="`复制题号 ${problem.key}`" manual />
+        </div>
 
         <div class="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 text-xs text-muted-foreground">
           <span v-if="problem.rating" class="font-mono">{{ problem.rating }} 分</span>
@@ -164,7 +168,7 @@ function membersSolved(entry: DailyProblemEntry): string {
     </div>
 
     <!-- 题解展开区 -->
-    <section v-if="board && openEditorial && hasEditorial(openEditorial)" class="reveal-content surface-card p-4 sm:p-5">
+    <section v-if="board && openEditorial && hasEditorial(openEditorial)" class="select-text reveal-content surface-card p-4 sm:p-5">
       <div class="mb-3 flex flex-wrap items-baseline gap-x-2 gap-y-1">
         <h3 class="text-sm font-medium">
           <span class="mr-1.5 font-mono text-xs text-muted-foreground">{{ openEditorial }}</span>

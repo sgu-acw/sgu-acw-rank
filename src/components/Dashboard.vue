@@ -141,7 +141,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="space-y-6">
+  <div class="ui-chrome space-y-6">
     <p v-if="loading" class="py-10 text-sm text-muted-foreground">正在读取…</p>
 
     <!-- 未登录：开放学习入口 -->
@@ -320,7 +320,7 @@ onMounted(async () => {
                     class="flex flex-wrap items-center gap-x-2 gap-y-1 px-3 py-2.5 text-sm"
                   >
                     <span class="font-medium">{{ account.label }}</span>
-                    <CopyValue :text="account.identifier" label="复制平台账号" />
+                    <CopyValue :text="account.identifier" label="复制平台账号" manual />
                     <span v-if="account.rating" class="font-mono text-xs text-muted-foreground">
                       {{ account.rating }}
                       <template v-if="account.max_rating && account.max_rating !== account.rating">

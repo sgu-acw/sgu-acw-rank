@@ -186,7 +186,7 @@ watch(
 </script>
 
 <template>
-  <div ref="wall" class="relative space-y-2" @keydown.esc="tip = null">
+  <div ref="wall" class="ui-chrome relative space-y-2" @keydown.esc="tip = null">
     <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
       <span v-if="selected" class="font-mono">{{ selected.date.slice(5) }} · {{ selected.count }} 题</span>
       <span v-else>还没有练习记录</span>

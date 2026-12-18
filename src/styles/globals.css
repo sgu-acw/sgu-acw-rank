@@ -196,12 +196,13 @@
   /* 仅限操作区。内容链接、表格数据、文章和编辑器仍可自由选取。 */
   :where(button, [role="button"], [role="tab"], [role="switch"], summary,
     nav, .more-panel, .segment-tabs, .choice-button, .cm-gutters,
+    .section-title, .stat-label, .stat-value, .page-header,
     .cursor-grab, [data-drag-handle], .learning-text-link, a[download],
     [role="tooltip"], [role="separator"], .ui-chrome) {
     -webkit-user-select: none;
     user-select: none;
   }
-  :where(input, textarea, [contenteditable="true"], pre, code) {
+  :where(input, textarea, [contenteditable="true"], pre, code, .action-notice) {
     -webkit-user-select: text;
     user-select: text;
   }
