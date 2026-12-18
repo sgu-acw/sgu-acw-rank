@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import CopyButton from './ui/CopyButton.vue'
 import CopyValue from './ui/CopyValue.vue'
+import CopyButton from './ui/CopyButton.vue'
 import MemberName from './MemberName.vue'
 import { confirmAction } from '../lib/confirm'
 /**
@@ -620,10 +620,7 @@ onMounted(async () => {
           <div v-if="!invites.length" class="p-4 text-sm text-muted-foreground">还没有邀请码</div>
           <div v-else class="divide-y divide-border/40">
             <div v-for="invite in invites" :key="invite.id" class="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 transition-colors hover:bg-muted/25">
-              <div class="flex items-center">
-                <code class="text-sm">{{ invite.code }}</code>
-                <CopyButton label="复制邀请码" :text="invite.code" />
-              </div>
+              <CopyValue label="复制邀请码" :text="invite.code" />
               <CopyButton label="复制邀请链接" :text="inviteLink(invite.code)" manual show-label />
 
               <span class="text-xs" :class="inviteState(invite).tone">{{ inviteState(invite).text }}</span>
@@ -826,7 +823,7 @@ onMounted(async () => {
             <div v-for="member in members" :key="member.id" class="space-y-2 px-4 py-3 transition-colors hover:bg-muted/25">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="text-sm font-medium"><MemberName :name="member.display_name" :signature="member.signature" /></span>
-                <CopyValue :text="member.student_id" label="复制学号" />
+                <span class="break-all font-mono text-xs text-muted-foreground">{{ member.student_id }}</span>
                 <span
                   v-if="formatEnrollYear(member.enroll_year)"
                   class="text-xs text-muted-foreground"

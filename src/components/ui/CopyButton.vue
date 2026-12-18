@@ -41,12 +41,24 @@ async function copy() {
 
 <template>
   <div class="inline-flex min-w-0 max-w-full flex-wrap items-center align-middle">
-    <Button v-if="showLabel" variant="ghost" size="sm" :disabled="state === 'busy'" @click="copy">
+    <Button
+      v-if="$slots.default"
+      variant="ghost"
+      class="relative h-auto min-h-6 min-w-0 whitespace-normal break-all px-0 py-0 text-left font-mono text-xs font-normal text-muted-foreground underline-offset-4 hover:bg-transparent hover:underline [@media(pointer:coarse)]:min-h-11"
+      :aria-label="`${label} ${text}`"
+      :title="label"
+      :disabled="state === 'busy'"
+      @click="copy"
+    >
+      <span :class="{ 'invisible': state === 'done' }"><slot /></span>
+      <Check v-if="state === 'done'" aria-hidden="true" class="absolute size-3.5 text-emerald-700 dark:text-emerald-400" />
+    </Button>
+    <Button v-else-if="showLabel" variant="ghost" size="sm" class="px-2 text-xs" :disabled="state === 'busy'" @click="copy">
       {{ state === 'done' ? '已复制' : label }}
     </Button>
     <IconButton v-else :label="state === 'done' ? '已复制' : label" :disabled="state === 'busy'" @click="copy">
-      <Check v-if="state === 'done'" class="size-4 text-emerald-700 dark:text-emerald-400" />
-      <Copy v-else class="size-4" />
+      <Check v-if="state === 'done'" class="size-3.5 text-emerald-700 dark:text-emerald-400" />
+      <Copy v-else class="size-3.5" />
     </IconButton>
     <span class="sr-only" role="status">{{ state === 'done' ? '已复制' : '' }}</span>
     <ActionNotice v-if="state === 'failed'" variant="error" message="复制失败，请选中内容手动复制。" />

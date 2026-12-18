@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import CopyValue from './ui/CopyValue.vue'
 /**
  * 题单里的一道题。详情页和管理页共用。
  *
@@ -74,7 +73,9 @@ const emit = defineEmits<{
         >
           {{ problem.name || problem.key }}
         </a>
-        <CopyValue v-if="problem.platform !== LEARN_PLATFORM" :text="problem.key" label="复制题号" />
+        <span v-if="problem.platform !== LEARN_PLATFORM" class="shrink-0 font-mono text-xs text-muted-foreground">
+          {{ problem.key }}
+        </span>
         <span class="shrink-0 text-xs text-muted-foreground">{{ platformLabel(problem.platform) }}</span>
         <span
           v-if="difficultyLabel(problem.platform, problem.rating)"

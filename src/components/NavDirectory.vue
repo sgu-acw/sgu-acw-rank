@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import CopyButton from './ui/CopyButton.vue'
+import CopyValue from './ui/CopyValue.vue'
 /**
  * 导航与常用学习资源。
  *
@@ -189,10 +189,7 @@ onUnmounted(() => desktop.removeEventListener('change', syncLayout))
         </span>
         <span class="text-xs text-muted-foreground">校内训练与比赛通知主要在这里发</span>
       </a>
-      <div class="flex items-center">
-        <span class="font-mono text-sm text-muted-foreground">{{ qqGroup }}</span>
-        <CopyButton :text="qqGroup" label="复制群号" />
-      </div>
+      <CopyValue :text="qqGroup" label="复制群号" />
     </div>
 
     <div class="grid items-start gap-6 lg:grid-cols-2">

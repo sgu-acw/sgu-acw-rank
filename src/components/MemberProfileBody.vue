@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import CopyValue from './ui/CopyValue.vue'
 /**
  * 成员资料的内容。被两个地方复用：
  *
@@ -142,7 +141,7 @@ onMounted(() => ensureLoaded())
           <h1 class="text-lg font-semibold tracking-tight">
             <MemberName :name="member.display_name" :signature="member.signature" />
           </h1>
-          <CopyValue :text="member.student_id" label="复制学号" />
+          <span class="break-all font-mono text-xs text-muted-foreground">{{ member.student_id }}</span>
           <span v-if="formatEnrollYear(member.enroll_year)" class="text-xs text-muted-foreground">
             {{ formatEnrollYear(member.enroll_year) }}
           </span>
@@ -218,7 +217,7 @@ onMounted(() => ensureLoaded())
           <div v-for="platform in stats.platforms" :key="platform.account_id" class="px-4 py-3">
             <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
               <span class="text-sm font-medium">{{ PLATFORM_META[platform.platform].label }}</span>
-              <CopyValue :text="platform.identifier" label="复制平台账号" />
+              <span class="break-all font-mono text-xs text-muted-foreground">{{ platform.identifier }}</span>
               <a
                 v-if="profileUrl(platform.platform, platform.identifier)"
                 :href="profileUrl(platform.platform, platform.identifier)!"

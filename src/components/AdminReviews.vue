@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import CopyValue from './ui/CopyValue.vue'
 /**
  * 管理员审核工作台：统一处理新用户注册审核与成员改名/资料修改申请。
  */
@@ -420,7 +419,7 @@ onMounted(async () => {
                 <span v-else class="text-sm font-semibold">
                   <MemberName :name="item.current_display_name" :signature="item.signature" />
                 </span>
-                <CopyValue :text="item.student_id" :label="item.role === 'external' ? '复制用户名' : '复制学号'" />
+                <span class="font-mono text-xs text-muted-foreground">{{ item.student_id }}</span>
 
                 <span class="ml-auto text-xs text-muted-foreground">
                   {{ formatTime(item.created_at) }}

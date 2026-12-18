@@ -8,7 +8,6 @@
  *
  * 题目全站统一：抽签只由日期决定，与「谁在看」无关。
  */
-import CopyButton from './ui/CopyButton.vue'
 import MemberName from './MemberName.vue'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import RefreshButton from './ui/RefreshButton.vue'
@@ -137,18 +136,15 @@ function membersSolved(entry: DailyProblemEntry): string {
           <span v-if="problem.solved" class="text-xs font-medium text-emerald-700 dark:text-emerald-400">已通过</span>
         </div>
 
-        <div class="-my-2 flex items-center justify-between gap-1">
-          <a
-            :href="problem.url"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="min-w-0 break-words text-sm font-medium underline-offset-4 hover:underline"
-          >
-            <span class="mr-1.5 font-mono text-xs text-muted-foreground">{{ problem.key }}</span>
-            {{ problem.name || '（题名待抓取）' }}
-          </a>
-          <CopyButton class="-mr-2" :text="problem.key" :label="`复制题号 ${problem.key}`" manual />
-        </div>
+        <a
+          :href="problem.url"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="min-w-0 break-words text-sm font-medium underline-offset-4 hover:underline"
+        >
+          <span class="mr-1.5 font-mono text-xs text-muted-foreground">{{ problem.key }}</span>
+          {{ problem.name || '（题名待抓取）' }}
+        </a>
 
         <div class="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 text-xs text-muted-foreground">
           <span v-if="problem.rating" class="font-mono">{{ problem.rating }} 分</span>
