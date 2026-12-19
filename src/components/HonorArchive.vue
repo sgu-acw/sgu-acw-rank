@@ -89,7 +89,7 @@ onUnmounted(() => { sequence++ })
 </script>
 
 <template>
-  <section class="min-w-0" aria-label="历史获奖记录" :aria-busy="loading">
+  <section class="ui-chrome min-w-0" aria-label="历史获奖记录" :aria-busy="loading">
     <header class="page-header mb-4">
       <div>
         <component

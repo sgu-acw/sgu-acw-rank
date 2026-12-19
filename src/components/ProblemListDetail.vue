@@ -186,7 +186,7 @@ onMounted(async () => {
           </span>
         </div>
 
-        <p v-if="data.description" class="mt-1.5 text-sm text-muted-foreground">{{ data.description }}</p>
+        <p v-if="data.description" class="select-text mt-1.5 text-sm text-muted-foreground">{{ data.description }}</p>
 
         <div v-if="showProgress && data.total_problems > 0" class="mt-3 flex max-w-md items-center gap-2">
           <div class="h-1 flex-1 overflow-hidden rounded-full bg-muted">
@@ -213,7 +213,7 @@ onMounted(async () => {
               <span class="text-sm font-medium">{{ child.title }}</span>
               <span class="text-xs text-muted-foreground">{{ child.total_problems }} 题</span>
             </div>
-            <p v-if="child.description" class="mt-0.5 text-xs text-muted-foreground">{{ child.description }}</p>
+            <p v-if="child.description" class="select-text mt-0.5 text-xs text-muted-foreground">{{ child.description }}</p>
             <div v-if="showProgress && child.total_problems > 0" class="mt-2 flex max-w-sm items-center gap-2">
               <div class="h-1 flex-1 overflow-hidden rounded-full bg-muted">
                 <div class="h-full rounded-full bg-primary" :style="{ width: `${percent(child.done_count, child.total_problems)}%` }" />

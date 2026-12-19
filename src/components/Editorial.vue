@@ -97,7 +97,7 @@ const publishLabel = computed(() => {
             class="flex gap-2 rounded-md border border-border/60 bg-muted/20 px-3 py-2 text-xs leading-relaxed"
           >
             <!-- eslint-disable-next-line vue/no-v-html -- markdown-it 开了 html:false，只会有自己产出的标签 -->
-            <span v-html="hintsHtml[index]" />
+            <span class="select-text" v-html="hintsHtml[index]" />
           </li>
         </ol>
 

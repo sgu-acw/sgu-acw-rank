@@ -193,16 +193,24 @@
     scrollbar-color: hsl(var(--border)) transparent;
   }
 
-  /* 仅限操作区。内容链接、表格数据、文章和编辑器仍可自由选取。 */
+  /* 列表、面板和控件按界面处理。正文、可复用数据与编辑区单独开放选择。
+     不在 body 上禁选，也不拦截快捷键或浏览器复制事件。 */
   :where(button, [role="button"], [role="tab"], [role="switch"], summary,
-    nav, .more-panel, .segment-tabs, .choice-button, .cm-gutters,
+    nav, dialog, [role="dialog"], [role="listbox"], label, legend, th,
+    .action-notice, [role="status"], [role="tablist"],
+    :has(> .admin-workspace-nav),
+    .more-panel, .segment-tabs, .choice-button, .cm-gutters,
+    .page-shell, .page-shell-auth, .page-shell-reading, .section-header,
+    .surface-action, .list-divided, .row-action, .workspace-toolbar,
     .section-title, .stat-label, .stat-value, .page-header,
     .cursor-grab, [data-drag-handle], .learning-text-link, a[download],
     [role="tooltip"], [role="separator"], .ui-chrome) {
     -webkit-user-select: none;
     user-select: none;
   }
-  :where(input, textarea, [contenteditable="true"], pre, code, .action-notice) {
+  :where(:has(> .admin-workspace-nav) td, input, textarea, [contenteditable]:not([contenteditable="false"]),
+    .cm-content, pre, code, [role="log"], [role="alert"],
+    .prose, .editorial-body, .problem-prose) {
     -webkit-user-select: text;
     user-select: text;
   }

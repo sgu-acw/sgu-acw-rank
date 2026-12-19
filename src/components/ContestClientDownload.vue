@@ -432,7 +432,7 @@ onUnmounted(() => {
     <section class="surface-card space-y-5 p-5">
       <h2 class="section-title">安装与首次运行说明</h2>
 
-      <div class="grid grid-cols-1 gap-5 lg:grid-cols-3 [overflow-wrap:anywhere]">
+      <div class="select-text grid grid-cols-1 gap-5 lg:grid-cols-3 [overflow-wrap:anywhere]">
         <div class="space-y-1.5 text-xs leading-relaxed">
           <h3 class="font-medium text-foreground">Windows</h3>
           <p class="text-muted-foreground">

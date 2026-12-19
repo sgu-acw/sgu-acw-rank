@@ -305,7 +305,7 @@ function formatTime(iso: string | null): string {
         <ul class="space-y-1 text-xs text-foreground">
           <li v-for="line in formatDiffLines(pendingRequest)" :key="line">{{ line }}</li>
         </ul>
-        <p v-if="pendingRequest.reason" class="text-xs text-muted-foreground">说明：{{ pendingRequest.reason }}</p>
+        <p v-if="pendingRequest.reason" class="select-text text-xs text-muted-foreground">说明：{{ pendingRequest.reason }}</p>
 
         <div class="pt-1">
           <Button size="sm" variant="outline" :disabled="cancellingId === pendingRequest.id" @click="cancelRequest(pendingRequest)">
@@ -408,7 +408,7 @@ function formatTime(iso: string | null): string {
               </span>
             </div>
             <p class="text-foreground/90">{{ formatDiffLines(item).join('；') || '资料变更' }}</p>
-            <p v-if="item.review_note" class="text-muted-foreground">审核备注：{{ item.review_note }}</p>
+            <p v-if="item.review_note" class="select-text text-muted-foreground">审核备注：{{ item.review_note }}</p>
           </div>
         </div>
       </div>

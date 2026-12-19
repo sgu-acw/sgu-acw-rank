@@ -164,7 +164,7 @@ function membersSolved(entry: DailyProblemEntry): string {
     </div>
 
     <!-- 题解展开区 -->
-    <section v-if="board && openEditorial && hasEditorial(openEditorial)" class="select-text reveal-content surface-card p-4 sm:p-5">
+    <section v-if="board && openEditorial && hasEditorial(openEditorial)" class="reveal-content surface-card p-4 sm:p-5">
       <div class="mb-3 flex flex-wrap items-baseline gap-x-2 gap-y-1">
         <h3 class="text-sm font-medium">
           <span class="mr-1.5 font-mono text-xs text-muted-foreground">{{ openEditorial }}</span>

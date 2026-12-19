@@ -30,7 +30,7 @@ const TABS = [
 </script>
 
 <template>
-  <div class="space-y-3">
+  <div class="admin-workspace-nav space-y-3">
     <div class="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <h1 class="text-xl font-semibold tracking-tight">管理工作台</h1>
       <!-- 页面操作单独成组，手机端会完整占一行，避免和标题争夺宽度。 -->

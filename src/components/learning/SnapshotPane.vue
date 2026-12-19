@@ -40,7 +40,7 @@ function remove(s: Snapshot) { if (!props.disabled) { removeSnapshot(props.bucke
         <div v-if="selected === s.ts" class="pb-4">
           <div class="mb-3 flex flex-wrap items-center justify-between gap-2"><p class="text-xs text-muted-foreground">与当前代码比较 · 红色为历史，绿色为当前</p><Button variant="outline" :disabled="disabled" @click="restore(s)">恢复此版本</Button></div>
           <p v-if="!diff?.lines.length" class="text-xs text-muted-foreground">与当前代码一致。</p>
-          <div v-else class="max-h-72 overflow-auto rounded-md bg-muted/40 p-3 font-mono text-xs leading-6">
+          <div v-else class="select-text max-h-72 overflow-auto rounded-md bg-muted/40 p-3 font-mono text-xs leading-6">
             <div v-for="(line, i) in diff.lines" :key="i" class="whitespace-pre-wrap break-all" :class="line.kind === 'add' ? 'text-emerald-600 dark:text-emerald-400' : line.kind === 'remove' ? 'text-rose-600 dark:text-rose-400' : 'text-muted-foreground'"><span class="mr-3 inline-block w-6 select-none text-right opacity-60">{{ line.kind === 'add' ? line.right : line.left }}</span>{{ line.kind === 'add' ? '+' : line.kind === 'remove' ? '−' : ' ' }} {{ line.text }}</div>
             <p v-if="diff.truncated" class="mt-2 text-muted-foreground">差异较长，预览已截断；恢复会载入完整代码。</p>
           </div>

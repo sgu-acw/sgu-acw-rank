@@ -456,7 +456,7 @@ onMounted(async () => {
                     {{ diff.after }}
                   </span>
                 </div>
-                <p v-if="item.reason" class="pt-1 text-muted-foreground">
+                <p v-if="item.reason" class="select-text pt-1 text-muted-foreground">
                   申请说明：{{ item.reason }}
                 </p>
               </div>
@@ -503,7 +503,7 @@ onMounted(async () => {
                   <span v-if="item.reviewer_student_id" class="font-mono">({{ item.reviewer_student_id }})</span>
                 </span>
                 <span v-if="item.reviewed_at">处理时间：{{ formatTime(item.reviewed_at) }}</span>
-                <span v-if="item.review_note" class="text-foreground/80">
+                <span v-if="item.review_note" class="select-text text-foreground/80">
                   备注：{{ item.review_note }}
                 </span>
               </div>

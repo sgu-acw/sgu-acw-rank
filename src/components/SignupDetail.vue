@@ -180,7 +180,7 @@ onMounted(async () => {
           <template v-for="(p, i) in signup.required_platforms" :key="p"><template v-if="i">、</template><span class="font-medium">{{ PLATFORM_META[p]?.label ?? p }}</span></template>
         </p>
         <p v-if="signup.required_years.length" class="text-sm text-muted-foreground">入学年级：{{ signup.required_years.join('、') }} 级</p>
-        <p v-if="signup.description" class="whitespace-pre-wrap pt-1 text-sm leading-relaxed text-muted-foreground">{{ signup.description }}</p>
+        <p v-if="signup.description" class="select-text whitespace-pre-wrap pt-1 text-sm leading-relaxed text-muted-foreground">{{ signup.description }}</p>
       </header>
 
       <!-- 已报名：先看自己的答案 -->

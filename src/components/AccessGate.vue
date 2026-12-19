@@ -43,7 +43,7 @@ const openLinks = [
 </script>
 
 <template>
-  <div class="mx-auto w-full max-w-2xl py-4">
+  <div class="ui-chrome mx-auto w-full max-w-2xl py-4">
     <div class="surface-card space-y-5 p-5 sm:p-6">
       <div class="space-y-1">
         <h1 class="text-base font-semibold tracking-tight text-foreground">{{ props.title }}</h1>

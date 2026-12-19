@@ -514,7 +514,7 @@ onMounted(load)
                 >
                   <Lightbulb class="mt-0.5 h-3 w-3 shrink-0 text-amber-500" />
                   <!-- eslint-disable-next-line vue/no-v-html -- 见 Editorial.vue 的说明 -->
-                  <span v-html="renderInline(hint)" />
+                  <span class="select-text" v-html="renderInline(hint)" />
                 </li>
               </ol>
             </div>

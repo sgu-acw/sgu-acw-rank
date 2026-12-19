@@ -150,7 +150,7 @@ onMounted(async () => {
               <span v-if="isCurrent(r)" class="ml-1.5 text-xs font-normal text-muted-foreground">生效中</span>
             </p>
             <p class="mt-0.5 text-xs text-muted-foreground">{{ fmtRange(r) }}</p>
-            <p v-if="r.note" class="mt-0.5 text-xs text-muted-foreground">{{ r.note }}</p>
+            <p v-if="r.note" class="select-text mt-0.5 text-xs text-muted-foreground">{{ r.note }}</p>
           </div>
         </div>
       </div>

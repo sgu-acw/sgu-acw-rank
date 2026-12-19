@@ -118,7 +118,7 @@ onUnmounted(() => { disposed = true; clearInterval(timer); document.removeEventL
           </div>
           <span class="font-mono text-xs text-muted-foreground">进行中 {{ elapsedPercent }}%</span>
         </div>
-        <p v-if="camp.description" class="whitespace-pre-wrap break-words pt-1 text-sm leading-relaxed text-muted-foreground">{{ camp.description }}</p>
+        <p v-if="camp.description" class="select-text whitespace-pre-wrap break-words pt-1 text-sm leading-relaxed text-muted-foreground">{{ camp.description }}</p>
       </header>
 
       <CampResultNotice :status="camp" />

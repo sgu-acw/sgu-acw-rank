@@ -174,7 +174,7 @@ onMounted(async () => {
           <p class="text-xs text-muted-foreground">用认证器扫下面的码，或复制密钥手动添加</p>
           <img :src="`data:image/svg+xml;charset=utf-8,${encodeURIComponent(totpSetup.qr)}`" alt="两步验证设置二维码" class="mx-auto h-48 w-48 rounded bg-white p-2" />
           <div class="flex items-center justify-center gap-2">
-            <p class="break-all text-center font-mono text-xs text-muted-foreground">{{ totpSetup.secret }}</p>
+            <p class="select-text break-all text-center font-mono text-xs text-muted-foreground">{{ totpSetup.secret }}</p>
             <CopyButton label="复制认证器密钥" :text="totpSetup.secret" />
           </div>
           <Input v-model="totpCode" placeholder="认证器里的 6 位数字" inputmode="numeric" maxlength="12" autocomplete="one-time-code" class="font-mono tracking-widest" />

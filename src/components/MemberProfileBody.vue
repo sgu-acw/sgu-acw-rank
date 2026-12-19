@@ -129,7 +129,7 @@ onMounted(() => ensureLoaded())
 </script>
 
 <template>
-  <div class="space-y-5">
+  <div class="ui-chrome space-y-5">
     <ActionNotice :message="error" variant="error" />
 
     <p v-if="loading" class="py-8 text-sm text-muted-foreground">正在读取…</p>
