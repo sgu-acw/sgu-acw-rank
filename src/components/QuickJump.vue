@@ -73,7 +73,6 @@ const items = computed<JumpItem[]>(() => {
       : []),
     { title: '博客', route: '/blog', group: '工作坊', keywords: 'blog posts articles boke', icon: BookOpen },
     { title: '导航与资源', route: '/nav', group: '工作坊', keywords: 'nav links resources daohang', icon: Compass },
-    { title: 'Codeforces 资料', route: '/codeforces/profile', group: '工作坊', keywords: 'codeforces cf profile', icon: User },
     { title: '竞赛客户端下载', route: '/contest-client', group: '赛事工具', keywords: 'contest client download jiankao kehuduan xiazai r2', icon: Download },
   ]
 

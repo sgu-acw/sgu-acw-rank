@@ -73,7 +73,6 @@ const extraLinks = computed(() => {
     { title: '博客', route: '/blog', icon: BookOpen },
     { title: '导航与资源', route: '/nav', icon: Compass },
     { title: '竞赛客户端下载', route: '/contest-client', icon: Download },
-    { title: 'Codeforces 资料', route: '/codeforces/profile', icon: User },
   ]
   return list
 })

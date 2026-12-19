@@ -88,7 +88,6 @@ const rawNavGroups: NavGroup[] = [
       { title: '线下赛报名', route: '/signups', icon: ClipboardList, campusOnly: true },
       { title: '博客', route: '/blog', icon: BookOpen },
       { title: '导航与资源', route: '/nav', icon: Compass },
-      { title: 'Codeforces 资料', route: '/codeforces/profile', icon: User },
       { title: '竞赛客户端下载', route: '/contest-client', icon: Download },
     ],
   },
